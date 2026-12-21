@@ -62,4 +62,4 @@ Cloudflare 미리보기와 pages.dev 보조 주소에는 `_headers`로 noindex�
 
 - 2026-12-21 Cloudflare Pages 프로젝트 `noleunja`를 slim8020 GitHub 계정의 이 리포지토리에 연결했다. 빌드 `python3 scripts/build_homepage.py`, 출력 `homepage-site`, production branch `master`.
 - 첫 배포 커밋 `ac37b64`. https://noleunja.com/ 200, canonical 일치, 색인 허용. noleunja.pages.dev는 noindex. 리포지토리 소스 파일은 배포되지 않았고, 없는 경로는 404, blog.noleunja.com은 200으로 유지된다.
-- www.noleunja.com은 연결하지 않았다.
+- www.noleunja.com도 같은 프로젝트에 연결했다(CNAME www → noleunja.pages.dev, 200). 리디렉션 없이 같은 페이지를 제공하며 canonical은 https://noleunja.com/이다.
