@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/site/
+/preview/
+.DS_Store
+.superpowers/

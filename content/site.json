@@ -1,0 +1,47 @@
+{
+  "name": "노른자랩",
+  "englishName": "NOLEUNJA LAB",
+  "url": "https://blog.noleunja.com",
+  "homepage": "https://noleunja.com",
+  "description": "웹·모바일·앱의 품질 프로세스와 테스트 기법, AI 활용과 QREL 개발의 고민을 기록합니다.",
+  "featured": "test-automation-priorities",
+  "authors": {
+    "noleunja-lab": {
+      "name": "노른자랩",
+      "type": "Organization",
+      "description": "Software Quality Engineering을 다루는 B2B 소프트웨어 품질 전문 브랜드입니다."
+    }
+  },
+  "topics": {
+    "quality-strategy": {
+      "name": "품질 전략·프로세스",
+      "description": "품질 목표를 정하고, 제품의 위험을 개발 과정의 판단과 연결합니다.",
+      "details": "품질 목표, 위험 분석, 결함 관리, 릴리스 기준과 품질 지표를 다룹니다."
+    },
+    "test-methods": {
+      "name": "방법론·기법",
+      "description": "문제에 맞는 테스트 접근법과 설계 기법을 탐구합니다.",
+      "details": "탐색적 테스트, 경계값 분석, 동등 분할, 상태 전이 등 기법의 적용 조건과 한계를 다룹니다."
+    },
+    "automation-api": {
+      "name": "자동화·API",
+      "description": "반복 검증의 자동화와 API의 기대 동작을 설계합니다.",
+      "details": "자동화 대상 선정, 유지보수, 테스트 데이터와 API 기능 검증을 다룹니다."
+    },
+    "ai-quality": {
+      "name": "AI와 품질",
+      "description": "AI를 품질 활동에 활용하고, 그 결과를 검토하는 방법을 찾습니다.",
+      "details": "테스트 아이디어와 초안 생성, 누락·오류 검토, 사람의 판단과 효과 측정을 다룹니다."
+    },
+    "non-functional-quality": {
+      "name": "비기능 품질",
+      "description": "성능·부하, 접근성·보안 등 다양한 품질 특성을 검증합니다.",
+      "details": "측정 환경과 기준, 점검 범위, 결과 해석과 확인하지 못한 한계를 함께 다룹니다."
+    },
+    "qrel": {
+      "name": "QREL 개발기",
+      "description": "통합 AI QA 플랫폼을 만들며 만나는 문제와 선택을 기록합니다.",
+      "details": "제품으로 QA 흐름을 연결하는 과정의 제약, 대안, 선택 이유와 검증 결과를 공유합니다."
+    }
+  }
+}

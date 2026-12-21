@@ -1,0 +1,110 @@
+{
+  "cases": 8,
+  "failures": [],
+  "results": [
+    {
+      "bodyFont": null,
+      "documentWidth": 320,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 320,
+      "path": "/",
+      "errors": []
+    },
+    {
+      "bodyFont": 17,
+      "documentWidth": 320,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 320,
+      "path": "/about/",
+      "errors": []
+    },
+    {
+      "bodyFont": 17,
+      "documentWidth": 320,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 320,
+      "path": "/editorial-policy/",
+      "errors": []
+    },
+    {
+      "bodyFont": null,
+      "documentWidth": 320,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 320,
+      "path": "/404.html",
+      "errors": []
+    },
+    {
+      "bodyFont": null,
+      "documentWidth": 1425,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 1440,
+      "path": "/",
+      "errors": []
+    },
+    {
+      "bodyFont": 18,
+      "documentWidth": 1425,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 1440,
+      "path": "/about/",
+      "errors": []
+    },
+    {
+      "bodyFont": 18,
+      "documentWidth": 1425,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 1440,
+      "path": "/editorial-policy/",
+      "errors": []
+    },
+    {
+      "bodyFont": null,
+      "documentWidth": 1440,
+      "focusTarget": "main",
+      "h1Count": 1,
+      "missingAnchors": [],
+      "overlap": [],
+      "smallTargets": [],
+      "summaryBeforeToc": true,
+      "width": 1440,
+      "path": "/404.html",
+      "errors": []
+    }
+  ]
+}
