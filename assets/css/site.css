@@ -173,9 +173,6 @@ pre code { font-size: inherit; }
 .copy-status { font-size: 12px; color: var(--slate); }
 .references { border-top: 1px solid var(--line); padding-top: 32px; }
 .references li p { color: var(--slate); font-size: 14px; margin: 6px 0; }
-.article-notes { background: var(--mist); border-radius: 6px; padding: 24px 28px; margin-top: 36px; font-size: 14px; }
-.article-notes h2 { font-size: 16px; margin-bottom: 10px; }
-.article-notes p + p { margin-top: 10px; }
 .author-note { display: flex; gap: 18px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 14px; }
 .author-note .small-yolk { flex-shrink: 0; margin-top: 4px; }
 .author-note p { color: var(--slate); margin-top: 8px; }
@@ -292,8 +289,6 @@ pre code { font-size: inherit; }
   .answer-box h2 { font-size: 16px; }
   .answer-box dl { grid-template-columns: 1fr; gap: 6px; }
   .answer-box dd + dt { margin-top: 6px; }
-  .article-notes { padding: 22px; }
-  .article-notes h2 { font-size: 16px; }
   th, td { padding: 12px; font-size: 14px; }
   .information { padding-block: 40px 56px; }
   .information h1 { font-size: 36px; }

@@ -18,7 +18,7 @@ PAGE_SIZE = 12
 ARTICLE_TYPES = {'concept', 'practice', 'performance', 'quality-check', 'ai-application', 'decision-log'}
 PLATFORMS = {'웹', '모바일 웹', 'Android 앱', 'iOS 앱', '데스크톱 앱', '플랫폼 공통'}
 ID = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
-RESERVED_IDS = {'main', 'article-title', 'answer-title', 'article-toc', 'references', 'ai-note', 'author-note', 'related'}
+RESERVED_IDS = {'main', 'article-title', 'answer-title', 'article-toc', 'references', 'author-note', 'related'}
 BODY_TAGS = set('section div p h2 h3 a strong em ul ol li table caption thead tbody tr th td figure figcaption img pre code blockquote span dl dt dd br hr details summary time'.split())
 BODY_ATTRS = set('id class href src alt width height scope colspan rowspan loading decoding datetime aria-label role tabindex start'.split())
 VOID_TAGS = {'img', 'br', 'hr', 'meta', 'link', 'input', 'source', 'wbr'}
@@ -360,17 +360,7 @@ class Site:
         toc = '<aside class="toc"><nav aria-label="글 목차"><h2>이 글의 내용</h2><a href="#answer-title">핵심 답변</a>%s<a href="#references">참고 자료</a></nav></aside>' % ''.join('<a href="#%s" class="toc-%s">%s</a>' % (esc(identifier), level, esc(label)) for level, identifier, label in a['_headings'])
         answer = '<section class="answer-box" aria-labelledby="answer-title"><h2 id="answer-title">핵심 답변</h2><p>%s</p><dl><dt>대상 독자</dt><dd>%s</dd><dt>적용 범위</dt><dd>%s</dd></dl></section>' % (esc(a['summary']), esc(a['audience']), esc(a['scope']))
         sources = '<section class="references" aria-labelledby="references"><h2 id="references">참고 자료</h2><ol>%s</ol></section>' % ''.join('<li><a href="%s">%s</a><p>%s</p><small>자료 확인: %s</small></li>' % (esc(s['url']), esc(s['title']), esc(s['supports']), esc(s['accessedAt'])) for s in a['sources'])
-        ai = a['aiAssistance']
-        if draft:
-            review = '사람의 사실 확인과 편집 검토 전인 초안입니다. 실제 발행 글이 아닙니다.'
-        else:
-            reviewer = a['reviewer']
-            label = {'self': '자체 검토', 'peer': '별도 검토', 'ai': 'AI 검토'}[reviewer['mode']]
-            review = '%s: %s. 확인 범위: %s. 검토일: %s.' % (label, reviewer['name'], reviewer['scope'], timestamp(a['reviewedAt']).strftime('%Y.%m.%d'))
-            if reviewer['mode'] == 'ai':
-                review += ' 사람의 별도 검토는 수행하지 않았습니다.'
-        human_note = '<p>사람이 확인한 범위: %s</p>' % esc(ai['humanReview']) if not draft and a['reviewer']['mode'] != 'ai' else ''
-        note = '<footer class="article-notes"><section id="ai-note"><h2>작성·AI 활용 안내</h2><p>%s</p><p>%s</p></section>%s</footer>' % (esc(('AI 활용: ' if ai['used'] else 'AI 미사용: ') + ai['tasks']), esc(review), human_note)
+        note = ''
         if a.get('changeLog'):
             note += '<section class="change-log"><h2>수정 이력</h2><ul>%s</ul></section>' % ''.join('<li>%s — %s</li>' % (esc(c['date']), esc(c['summary'])) for c in a['changeLog'])
         if author:
