@@ -1,0 +1,43 @@
+{
+  "slug": "quality-team-roles-and-accountability",
+  "status": "published",
+  "title": "QA 조직의 역할과 책임을 빈칸 없이 설계하기",
+  "description": "QA 조직의 책임은 테스트 실행 목록보다 품질 결정의 연결에서 설계해야 합니다. 기대 결과, 검증 범위, 수정, 출시 위험을 누가 판단하는지 정하고 작은 팀에서도 누락된 책임을 보이게 만듭니다.",
+  "category": "quality-strategy",
+  "topics": [
+    "QA 조직의 역할과 책임을 빈칸 없이 설계하기"
+  ],
+  "platforms": [
+    "플랫폼 공통"
+  ],
+  "articleType": "concept",
+  "audience": "소프트웨어 개발·테스트·제품 품질을 담당하는 실무자와 팀 리더",
+  "question": "QA 조직의 역할과 책임을 빈칸 없이 설계하기",
+  "summary": "QA 조직의 책임은 테스트 실행 목록보다 품질 결정의 연결에서 설계해야 합니다. 기대 결과, 검증 범위, 수정, 출시 위험을 누가 판단하는지 정하고 작은 팀에서도 누락된 책임을 보이게 만듭니다.",
+  "scope": "QA 조직의 역할과 책임을 빈칸 없이 설계하기에 관한 개념 안내와 적용 설계입니다. 가상 예시는 실제 실행·측정 결과가 아니며 조직의 도입 성과를 주장하지 않습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "ISTQB®·CTFL v4.0.1 작성진 (2024) 1.4.4, 1.5의 좁은 근거와 본문 적용 제안의 구분, 가상 예시의 기대 결과 및 메타데이터 검토"
+  },
+  "reviewedAt": "2026-12-22T08:07:00+09:00",
+  "publishedAt": "2026-12-22T08:07:33.824241+09:00",
+  "sources": [
+    {
+      "title": "ISTQB®·CTFL v4.0.1 작성진 (2024) — 1.4.4, 1.5",
+      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "accessedAt": "2026-12-21",
+      "supports": "테스트에는 관리와 실행 역할이 있습니다. 구체적인 가상 정책·절차·체크리스트는 이 글의 제안이며 실증 효과의 근거로 사용하지 않습니다."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "공식 출처 확인, 개념 안내 초안과 가상 예시 작성, 근거 범위·표현·메타데이터를 AI로 검토했습니다. 실제 제품 실행이나 성과 측정은 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "quality-starts-with-risk"
+  ],
+  "assets": []
+}

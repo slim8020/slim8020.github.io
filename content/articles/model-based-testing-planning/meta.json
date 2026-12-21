@@ -1,0 +1,43 @@
+{
+  "slug": "model-based-testing-planning",
+  "status": "published",
+  "title": "모델 기반 테스트를 도입하기 전에 정할 것",
+  "description": "모델 기반 테스트는 선택한 동작 모델에서 테스트를 도출하고 연결을 관리하는 접근입니다. 모델의 목적과 추상화 범위, 커버리지 기준, 실행 결과의 해석을 먼저 정해야 합니다.",
+  "category": "test-methods",
+  "topics": [
+    "모델 기반 테스트를 도입하기 전에 정할 것"
+  ],
+  "platforms": [
+    "플랫폼 공통"
+  ],
+  "articleType": "concept",
+  "audience": "소프트웨어 개발·테스트·제품 품질을 담당하는 실무자와 팀 리더",
+  "question": "모델 기반 테스트를 도입하기 전에 정할 것",
+  "summary": "모델 기반 테스트는 선택한 동작 모델에서 테스트를 도출하고 연결을 관리하는 접근입니다. 모델의 목적과 추상화 범위, 커버리지 기준, 실행 결과의 해석을 먼저 정해야 합니다.",
+  "scope": "모델 기반 테스트를 도입하기 전에 정할 것에 관한 개념 안내와 적용 설계입니다. 가상 예시는 실제 실행·측정 결과가 아니며 조직의 도입 성과를 주장하지 않습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "ISTQB® — Certified Tester Model-Based Tester Model-Based Testing 설명의 좁은 근거와 본문 적용 제안의 구분, 가상 예시의 기대 결과 및 메타데이터 검토"
+  },
+  "reviewedAt": "2026-12-22T08:07:00+09:00",
+  "publishedAt": "2026-12-22T08:07:33.835819+09:00",
+  "sources": [
+    {
+      "title": "ISTQB® — Certified Tester Model-Based Tester — Model-Based Testing 설명",
+      "url": "https://istqb.org/certifications/certified-tester-model-based-tester-ct-mbt/",
+      "accessedAt": "2026-12-21",
+      "supports": "모델에서 테스트 산출물을 도출합니다. 구체적인 가상 정책·절차·체크리스트는 이 글의 제안이며 실증 효과의 근거로 사용하지 않습니다."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "공식 출처 확인, 개념 안내 초안과 가상 예시 작성, 근거 범위·표현·메타데이터를 AI로 검토했습니다. 실제 제품 실행이나 성과 측정은 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "validation-in-ai-development"
+  ],
+  "assets": []
+}
