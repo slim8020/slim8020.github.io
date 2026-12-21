@@ -61,7 +61,7 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.output / 'topics').exists())
         self.assertFalse((self.output / 'authors').exists())
         locations = {node.text for node in ET.parse(self.output / 'sitemap.xml').getroot().findall('{*}url/{*}loc')}
-        self.assertEqual(locations, {'https://blog.noleunja.com/about/', 'https://blog.noleunja.com/editorial-policy/'})
+        self.assertEqual(locations, {'https://blog.noleunja.com/about/'})
         check_links(self.output)
 
     def test_drafts_reviewed_and_future_posts_are_not_published(self):

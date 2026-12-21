@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 PATHS = ['/', '/articles/', '/topics/', '/topics/automation-api/',
-         '/articles/test-automation-priorities/', '/about/', '/editorial-policy/', '/404.html']
+         '/articles/test-automation-priorities/', '/about/', '/404.html']
 
 METRICS = r'''(() => {
   const rect = element => element.getBoundingClientRect();
