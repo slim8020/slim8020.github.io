@@ -255,6 +255,9 @@ class Site:
         banner = ''
         if self.preview:
             banner = '<div class="preview-banner"><strong>로컬 미리보기</strong><span>미발행 글 포함 · 검색 제외</span></div>'
+        # Cloudflare Web Analytics, production only so local previews are not counted.
+        token = self.settings.get('analyticsToken')
+        analytics = '' if self.preview or not token else '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="%s"></script>' % esc(json.dumps({'token': token}))
         document = '''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%(title)s</title><meta name="description" content="%(description)s">%(robots)s%(canonical)s
@@ -267,11 +270,11 @@ class Site:
 <header class="site-header"><div class="container header-inner">%(brand)s<nav aria-label="주요 메뉴">%(links)s</nav></div></header>
 <main id="main" tabindex="-1">%(body)s</main>
 <footer class="site-footer"><div class="container footer-inner"><div>%(brand)s<p>소프트웨어 품질을 설계하는 기술.</p></div><nav aria-label="하단 메뉴"><a href="/editorial-policy/">편집·AI 활용 원칙</a><a href="/feed.xml">RSS</a><a href="%(homepage)s">noleunja.com ↗</a></nav><p class="footer-note">Software Quality Engineering<br>생각을 검증하고, 품질을 개선합니다.</p></div></footer>
-</body></html>''' % {
+%(analytics)s</body></html>''' % {
             'title': esc(title), 'description': esc(description), 'robots': robots, 'canonical': canonical,
             'schema': structured, 'brand': brand(), 'links': ''.join(links), 'body': body, 'banner': banner,
             'url': esc(self.canonical(path)), 'ogtype': 'article' if schema and any(node.get('@type') == 'BlogPosting' for node in schema.get('@graph', [])) else 'website',
-            'homepage': esc(self.settings['homepage']),
+            'homepage': esc(self.settings['homepage']), 'analytics': analytics,
         }
         target = self.output / (path.lstrip('/') + 'index.html' if path.endswith('/') else path.lstrip('/'))
         target.parent.mkdir(parents=True, exist_ok=True)
