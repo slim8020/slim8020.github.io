@@ -57,3 +57,9 @@ Cloudflare 미리보기와 pages.dev 보조 주소에는 `_headers`로 noindex�
 - 실제 브라우저 320·390·768·1440px에서 가로 넘침·고유 H1·앵커·44px 조작 영역 확인. 태블릿의 짧은 메뉴 링크를 44px로 보완 후 재검사 통과.
 - FAQ 펼치기와 키보드 본문 건너뛰기 통과. [모바일 화면](qa/homepage-390.png), [데스크톱 화면](qa/homepage-1440.png), [검수 결과](qa/homepage-browser.json).
 - 별도 코드 검토에서도 수정이 필요한 사항이 발견되지 않았다. 제품 자체의 실행·외부 연동을 테스트했다는 의미는 아니다.
+
+## 배포 기록
+
+- 2026-12-21 Cloudflare Pages 프로젝트 `noleunja`를 slim8020 GitHub 계정의 이 리포지토리에 연결했다. 빌드 `python3 scripts/build_homepage.py`, 출력 `homepage-site`, production branch `master`.
+- 첫 배포 커밋 `ac37b64`. https://noleunja.com/ 200, canonical 일치, 색인 허용. noleunja.pages.dev는 noindex. 리포지토리 소스 파일은 배포되지 않았고, 없는 경로는 404, blog.noleunja.com은 200으로 유지된다.
+- www.noleunja.com은 연결하지 않았다.
