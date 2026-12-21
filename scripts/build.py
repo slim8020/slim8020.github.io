@@ -179,9 +179,12 @@ def load_articles(source, settings, preview):
             require(author and published, '발행 글에 실제 작성자와 발행 시각이 필요합니다.')
             reviewer = meta.get('reviewer')
             require(isinstance(reviewer, dict) and all(text(reviewer.get(k)) for k in ('name', 'mode', 'scope')), '발행 글에 실제 검토 정보가 필요합니다.')
-            require(reviewer['mode'] in {'self', 'peer'}, '검토 방식은 self 또는 peer입니다.')
+            require(reviewer['mode'] in {'self', 'peer', 'ai'}, '검토 방식은 self, peer 또는 ai입니다.')
             require(timestamp(meta.get('reviewedAt')) <= now, '검토 시각은 미래일 수 없습니다.')
-            require(text(ai.get('humanReview')), '실제로 수행한 사람 검토 범위가 필요합니다.')
+            if reviewer['mode'] == 'ai':
+                require(ai['used'] and ai.get('humanReview') in (None, ''), 'AI 단독 검토를 사람 검토로 표시할 수 없습니다.')
+            else:
+                require(text(ai.get('humanReview')), '실제로 수행한 사람 검토 범위가 필요합니다.')
             require(not re.search(r'\{\{|\}\}', json.dumps(meta)), '발행 메타데이터에 자리표시자가 있습니다.')
         if meta.get('modifiedAt'):
             modified = timestamp(meta['modifiedAt'])
@@ -359,8 +362,12 @@ class Site:
             review = '사람의 사실 확인과 편집 검토 전인 초안입니다. 실제 발행 글이 아닙니다.'
         else:
             reviewer = a['reviewer']
-            review = '%s: %s. 확인 범위: %s. 검토일: %s.' % ('자체 검토' if reviewer['mode'] == 'self' else '별도 검토', reviewer['name'], reviewer['scope'], timestamp(a['reviewedAt']).strftime('%Y.%m.%d'))
-        note = '<footer class="article-notes"><section id="ai-note"><h2>작성·AI 활용 안내</h2><p>%s</p><p>%s</p></section>%s</footer>' % (esc(('AI 활용: ' if ai['used'] else 'AI 미사용: ') + ai['tasks']), esc(review), '<p>사람이 확인한 범위: %s</p>' % esc(ai.get('humanReview', '')) if not draft else '')
+            label = {'self': '자체 검토', 'peer': '별도 검토', 'ai': 'AI 검토'}[reviewer['mode']]
+            review = '%s: %s. 확인 범위: %s. 검토일: %s.' % (label, reviewer['name'], reviewer['scope'], timestamp(a['reviewedAt']).strftime('%Y.%m.%d'))
+            if reviewer['mode'] == 'ai':
+                review += ' 사람의 별도 검토는 수행하지 않았습니다.'
+        human_note = '<p>사람이 확인한 범위: %s</p>' % esc(ai['humanReview']) if not draft and a['reviewer']['mode'] != 'ai' else ''
+        note = '<footer class="article-notes"><section id="ai-note"><h2>작성·AI 활용 안내</h2><p>%s</p><p>%s</p></section>%s</footer>' % (esc(('AI 활용: ' if ai['used'] else 'AI 미사용: ') + ai['tasks']), esc(review), human_note)
         if a.get('changeLog'):
             note += '<section class="change-log"><h2>수정 이력</h2><ul>%s</ul></section>' % ''.join('<li>%s — %s</li>' % (esc(c['date']), esc(c['summary'])) for c in a['changeLog'])
         if author:
@@ -384,7 +391,7 @@ class Site:
     def information(self):
         about = '<p class="section-label">NOLEUNJA LAB</p><h1>품질을 함께 고민하는<br>노른자랩입니다.</h1><p class="lead">Software Quality Engineering.<br>소프트웨어 품질을 설계하고 검증하는 지식과 방법을 기록합니다.</p><section><h2>무엇을 다루나요?</h2><p>웹·모바일·앱의 품질 프로세스, 테스트 방법론과 기법, 자동화·API, AI 활용, 비기능 품질을 다룹니다. QREL을 만들며 내린 판단과 고민도 함께 기록합니다.</p></section><section><h2>누구를 위한 기록인가요?</h2><p>품질 문제를 해결하는 QA·QE 엔지니어, 개발자, 품질 책임자와 기술 의사결정자를 위한 블로그입니다.</p></section><section><h2>방법과 조건을 함께 설명합니다.</h2><p>한 가지 방법이 모든 상황에 통하지는 않습니다. 왜 선택했는지, 어디까지 확인했는지, 무엇을 더 살펴봐야 하는지 함께 설명하겠습니다.</p><a href="/editorial-policy/">편집·AI 활용 원칙 읽기</a></section><section><h2>공식 홈페이지</h2><p>노른자랩의 공식 홈페이지는 <a href="%s">noleunja.com</a>입니다. 이곳은 소프트웨어 품질에 관한 지식과 경험을 나누는 기술 블로그입니다.</p></section>' % esc(self.settings['homepage'])
         self.layout('/about/', '노른자랩 소개 — 노른자랩', '소프트웨어 품질을 설계하는 노른자랩의 전문 분야와 블로그를 소개합니다.', '<div class="container information prose">%s</div>' % about, nav='about')
-        policy = '<p class="section-label">노른자랩의 편집 원칙</p><h1>근거와 조건을<br>함께 남깁니다.</h1><p class="lead">글을 읽는 사람이 판단할 수 있도록,<br>작성 과정과 확인한 범위를 설명합니다.</p><section><h2>AI는 초안을 돕고, 발행에는 검토가 필요합니다.</h2><p>AI를 구조 정리, 초안 작성, 교정 등에 활용할 수 있습니다. AI가 썼다는 이유로 사실을 확인했다고 간주하지 않으며, 글마다 실제 사용 범위와 사람의 확인 범위를 표시합니다.</p></section><section><h2>주장에는 확인 가능한 근거를 붙입니다.</h2><p>공식 자료와 원문을 확인하고, 직접 실험한 내용은 환경과 절차를 설명합니다. 실행하지 않은 코드와 측정하지 않은 수치를 검증된 결과처럼 표현하지 않습니다.</p></section><section><h2>사실과 예시, 계획과 결과를 구분합니다.</h2><p>설명을 위한 예시는 실제 사례와 구분합니다. QREL 개발기는 설계 의도, 구현 상태, 검증한 결과를 나누어 설명하고, 공개할 수 있는 범위에서 경험을 공유합니다.</p></section><section><h2>작성자와 검토 정보를 정확히 표시합니다.</h2><p>실제 작성 책임 주체와 자체·별도 검토 여부를 기록합니다. AI만 확인한 결과에 사람 검토 완료 표시를 붙이지 않습니다. 검토 전 초안은 운영 사이트에 발행하지 않습니다.</p></section><section><h2>의미 있는 수정은 이력으로 남깁니다.</h2><p>근거와 설명이 바뀌면 실제 수정일과 변경 내용을 기록합니다. 최초 발행일을 바꾸어 새 글처럼 보이게 하지 않습니다.</p></section><section><h2>오류 제보</h2><p>글에 오류가 있으면 해당 글의 URL과 문제가 되는 설명, 참고할 수 있는 근거를 함께 알려 주세요. 연락 경로는 <a href="%s">공식 홈페이지</a>에서 확인할 수 있습니다.</p></section>' % esc(self.settings['homepage'])
+        policy = '<p class="section-label">노른자랩의 편집 원칙</p><h1>근거와 조건을<br>함께 남깁니다.</h1><p class="lead">글을 읽는 사람이 판단할 수 있도록,<br>작성 과정과 확인한 범위를 설명합니다.</p><section><h2>AI는 초안을 돕고, 발행에는 검토가 필요합니다.</h2><p>AI를 구조 정리, 초안 작성, 자료 대조와 교정 등에 활용할 수 있습니다. 글마다 실제 사용·검토 범위를 표시하며, AI 검토로 게시한 글은 그 사실과 사람의 별도 검토 여부를 분명하게 안내합니다.</p></section><section><h2>주장에는 확인 가능한 근거를 붙입니다.</h2><p>공식 자료와 원문을 확인하고, 직접 실험한 내용은 환경과 절차를 설명합니다. 실행하지 않은 코드와 측정하지 않은 수치를 검증된 결과처럼 표현하지 않습니다.</p></section><section><h2>사실과 예시, 계획과 결과를 구분합니다.</h2><p>설명을 위한 예시는 실제 사례와 구분합니다. QREL 개발기는 설계 의도, 구현 상태, 검증한 결과를 나누어 설명하고, 공개할 수 있는 범위에서 경험을 공유합니다.</p></section><section><h2>작성자와 검토 정보를 정확히 표시합니다.</h2><p>실제 작성 책임 주체와 사람의 자체·별도 검토 또는 AI 검토 여부를 기록합니다. AI만 확인한 결과에 사람 검토 완료 표시를 붙이지 않습니다. 게시 지시와 명시한 검토를 거치지 않은 초안은 운영 사이트에 발행하지 않습니다.</p></section><section><h2>의미 있는 수정은 이력으로 남깁니다.</h2><p>근거와 설명이 바뀌면 실제 수정일과 변경 내용을 기록합니다. 최초 발행일을 바꾸어 새 글처럼 보이게 하지 않습니다.</p></section><section><h2>오류 제보</h2><p>글에 오류가 있으면 해당 글의 URL과 문제가 되는 설명, 참고할 수 있는 근거를 함께 알려 주세요. 연락 경로는 <a href="%s">공식 홈페이지</a>에서 확인할 수 있습니다.</p></section>' % esc(self.settings['homepage'])
         self.layout('/editorial-policy/', '편집·AI 활용 원칙 — 노른자랩', '노른자랩의 AI 활용, 근거 확인, 작성·검토 정보와 수정 원칙입니다.', '<div class="container information prose">%s</div>' % policy)
         self.layout('/404.html', '페이지를 찾을 수 없습니다 — 노른자랩', '주소를 확인하거나 노른자랩 홈에서 글을 찾아보세요.', '<div class="container error-page"><span class="error-number">404</span><h1>이 페이지는<br>찾을 수 없습니다.</h1><p>주소가 바뀌었거나 아직 공개되지 않은 페이지입니다.</p><a class="button" href="/">노른자랩 홈으로</a></div>', noindex=True)
 

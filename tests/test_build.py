@@ -136,6 +136,35 @@ class BuildTests(unittest.TestCase):
         with self.assertRaises(BuildError):
             build(self.source, self.output)
 
+    def test_ai_review_is_disclosed_without_inventing_human_review(self):
+        self.article(
+            reviewer={'name': 'Codex (AI)', 'mode': 'ai', 'scope': '원문과 개념 대조'},
+            aiAssistance={'used': True, 'tasks': '초안 작성과 원문 대조', 'humanReview': None},
+        )
+        build(self.source, self.output)
+        page = (self.output / 'articles/a-post/index.html').read_text()
+        self.assertIn('AI 검토: Codex (AI)', page)
+        self.assertIn('사람의 별도 검토는 수행하지 않았습니다.', page)
+        self.assertNotIn('사람이 확인한 범위:', page)
+        self.assertNotIn('별도 검토: Codex', page)
+        self.assertNotIn('noindex', page)
+        self.assertNotIn('noindex', (self.output / 'index.html').read_text())
+        self.assertIn('https://blog.noleunja.com/', (self.output / 'sitemap.xml').read_text())
+        check_links(self.output)
+
+    def test_ai_only_review_rejects_human_review_claims(self):
+        self.article(
+            reviewer={'name': 'Codex (AI)', 'mode': 'ai', 'scope': '자료 대조'},
+            aiAssistance={'used': True, 'tasks': 'AI 작성', 'humanReview': '사람 검토 완료'},
+        )
+        with self.assertRaises(BuildError):
+            build(self.source, self.output)
+
+    def test_human_review_modes_still_require_human_review_scope(self):
+        self.article(aiAssistance={'used': True, 'tasks': '구조 정리', 'humanReview': None})
+        with self.assertRaises(BuildError):
+            build(self.source, self.output)
+
     def test_unsafe_html_and_urls_fail_without_destroying_last_build(self):
         directory, original = self.article()
         build(self.source, self.output)
