@@ -1,0 +1,47 @@
+{
+  "slug": "qrel-ui-size-spacing-measurement",
+  "status": "published",
+  "title": "UI 컴포넌트의 크기와 간격 측정: QREL Cockpit 검증 설계",
+  "description": "미러링 화면에서 보이는 픽셀 길이만으로 실제 UI의 dp나 글꼴 정보를 확정할 수는 없습니다. 원본 해상도·표시 배율·밀도·측정 경계를 기록하고, 알려진 합성 화면으로 오차를 확인하는 측정 설계안을 제안합니다.",
+  "category": "qrel",
+  "topics": [
+    "QREL Cockpit",
+    "UI 측정",
+    "미러링"
+  ],
+  "platforms": [
+    "플랫폼 공통"
+  ],
+  "articleType": "concept",
+  "audience": "제품의 요구사항과 검증 근거를 연결하려는 QA·개발·제품 담당자",
+  "question": "미러링 화면의 UI 크기·간격 측정은 어떤 조건에서 신뢰할 수 있을까?",
+  "summary": "미러링 화면에서 보이는 픽셀 길이만으로 실제 UI의 dp나 글꼴 정보를 확정할 수는 없습니다. 원본 해상도·표시 배율·밀도·측정 경계를 기록하고, 알려진 합성 화면으로 오차를 확인하는 측정 설계안을 제안합니다.",
+  "scope": "QREL Cockpit의 UI 측정 요구를 위한 설계 제안입니다. Android 단위와 명시한 가정의 계산 예시를 다루며 실기기 측정·기능 구현 완료·폰트 식별 성능은 확인하지 않았습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "기록한 공식 원문과 개념 대조, 가상 사례의 입력·계산·기대 결과 및 제안·실측 구분 검토"
+  },
+  "reviewedAt": "2026-12-22T07:57:53+09:00",
+  "publishedAt": "2026-12-22T07:59:50.331684+09:00",
+  "sources": [
+    {
+      "title": "Android Developers — Support different pixel densities",
+      "url": "https://developer.android.com/training/multiscreen/screendensities",
+      "accessedAt": "2026-12-21",
+      "supports": "dp와 화면 밀도 및 글자 크기 단위 sp의 구분. 미러링 측정식·오차 예시는 명시한 가정에서의 계산입니다."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "기획 문서에 따라 공식 원문을 확인하고 개념 안내·가상 예시·체크리스트를 작성·교정했습니다. 실제 제품 실험이나 사람 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "qrel-analysis-design-execution-verdict",
+    "validation-in-ai-development",
+    "quality-starts-with-risk"
+  ],
+  "assets": []
+}
