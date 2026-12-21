@@ -1,8 +1,17 @@
-# 노른자랩 기술 블로그
+# 노른자랩 공식 홈페이지·기술 블로그
 
 **NOLEUNJA LAB · Software Quality Engineering**
 
 HTML·CSS·JavaScript로 제공하는 정적 블로그입니다. Python 표준 라이브러리로 글·주제 허브·작성자·목차·검색 메타데이터·사이트맵·RSS를 함께 생성합니다. npm 설치나 브라우저에서 실행되는 프레임워크가 필요하지 않습니다.
+
+공식 홈페이지 `noleunja.com`도 이 저장소의 `homepage/`에서 관리합니다. QREL 제품 소개를 담은 한 페이지이며 Cloudflare Pages용 산출물은 `homepage-site/`입니다. 블로그의 `site/`와 별도로 빌드·배포합니다.
+
+```sh
+python3 scripts/build_homepage.py
+python3 scripts/serve.py --homepage --port 4176
+```
+
+홈페이지의 공개 범위·QREL 설명 근거·Cloudflare Pages 설정은 [공식 홈페이지 안내](docs/10-homepage.md)를 참고합니다.
 
 ## 실행
 

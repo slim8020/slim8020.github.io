@@ -14,6 +14,7 @@ HTML·CSS·JavaScript로 구성하는 blog.noleunja.com의 기준 문서다. 기
 8. [운영·글 발행 안내](07-operations.md): 실행, 글 추가, 검토·발행, 배포 대상과 기존 URL 정책.
 9. [데스크톱·모바일 UI 검수](08-ui-review.md): 실제 브라우저 검사, 수정 내용, 캡처와 회귀 검사 방법.
 10. [GitHub Pages 배포](09-deployment.md): 운영 배포 흐름, 커스텀 도메인과 배포 확인 절차.
+11. [공식 홈페이지·QREL 소개](10-homepage.md): noleunja.com 한 페이지의 제품 설명 근거, 별도 빌드와 Cloudflare Pages 설정.
 
 문서의 제안과 확정 사항을 구분한다. 브랜드 기본 정보와 HTML·CSS·JS 구성, AI 콘텐츠 활용, SEO·GEO 우선순위는 사용자 요구사항이다. 사용자가 제시한 콘텐츠 범위도 기록한다. 색상, 문구, 카테고리 편성, 화면 구성은 제안이다.
 

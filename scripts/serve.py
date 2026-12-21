@@ -47,14 +47,17 @@ def create_server(directory, port=4174):
 
 def main():
     parser = argparse.ArgumentParser(description='노른자랩 로컬 정적 서버')
-    parser.add_argument('--preview', action='store_true', help='초안을 포함한 preview/ 실행')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--preview', action='store_true', help='초안을 포함한 preview/ 실행')
+    mode.add_argument('--homepage', action='store_true', help='공식 홈페이지 homepage-site/ 실행')
     parser.add_argument('--port', type=int, default=4174)
     args = parser.parse_args()
     try:
-        server = create_server(ROOT / ('preview' if args.preview else 'site'), args.port)
+        directory = 'homepage-site' if args.homepage else ('preview' if args.preview else 'site')
+        server = create_server(ROOT / directory, args.port)
     except (ValueError, OSError) as error:
         parser.exit(1, '실행 실패: %s\n' % error)
-    print('노른자랩 %s: http://127.0.0.1:%d' % ('미리보기' if args.preview else '운영 산출물', server.server_port), flush=True)
+    print('노른자랩 %s: http://127.0.0.1:%d' % (directory, server.server_port), flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
