@@ -35,7 +35,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check assets/js/site.js
-          node --test tests/site.test.cjs
+          node --test tests/site.test.cjs tests/middleware.test.mjs
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

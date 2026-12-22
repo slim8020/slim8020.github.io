@@ -13,10 +13,10 @@ class HomepageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'public'
             build_homepage(output)
-            self.assertEqual(check_links(output), 2)
+            self.assertEqual(check_links(output), 3)
             self.assertEqual({p.relative_to(output).as_posix() for p in output.rglob('*') if p.is_file()}, {
-                'index.html', '404.html', 'styles.css', 'favicon.svg',
-                'robots.txt', 'sitemap.xml', '_headers',
+                'index.html', 'en/index.html', '404.html', 'styles.css', 'favicon.svg',
+                'robots.txt', 'sitemap.xml', '_headers', '_routes.json',
             })
             page = (output / 'index.html').read_text()
             self.assertIn('<link rel="canonical" href="https://noleunja.com/">', page)
@@ -29,7 +29,14 @@ class HomepageTests(unittest.TestCase):
             self.assertEqual({item['@type'] for item in graph}, {'Organization', 'WebSite', 'SoftwareApplication'})
             self.assertTrue(all('offers' not in item and 'aggregateRating' not in item for item in graph))
             urls = ET.parse(output / 'sitemap.xml').findall('.//{*}loc')
-            self.assertEqual([u.text for u in urls], ['https://noleunja.com/'])
+            self.assertEqual([u.text for u in urls], ['https://noleunja.com/', 'https://noleunja.com/en/'])
+            english = (output / 'en/index.html').read_text()
+            self.assertIn('<html lang="en">', english)
+            self.assertIn('<link rel="canonical" href="https://noleunja.com/en/">', english)
+            for html_page in (page, english):
+                self.assertIn('hreflang="x-default" href="https://noleunja.com/"', html_page)
+            self.assertIn('href="/?lang=en"', page)
+            self.assertIn('href="/?lang=ko"', english)
             self.assertIn('noindex', (output / '404.html').read_text())
             headers = (output / '_headers').read_text()
             self.assertIn('https://:project.pages.dev/*', headers)

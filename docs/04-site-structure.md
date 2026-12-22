@@ -235,3 +235,13 @@
 - [ ] 기존 URL의 유지·이전·폐기 기준을 검토하고 필요한 배포 설정을 확인한다.
 
 위 항목은 향후 구현 검증 기준이며, 현재 완료를 표시한 체크리스트가 아니다.
+
+## 영문 페이지와 접속 지역별 언어 (2026-12-22)
+
+- 영문 블로그는 `/en/` 아래에 같은 구조로 만든다: `/en/`, `/en/articles/{slug}/`, `/en/topics/`, `/en/topics/{id}/`, `/en/authors/{id}/`, `/en/about/`, `/en/feed.xml`. 404와 sitemap.xml은 루트 하나를 두 언어가 함께 쓴다.
+- 영문 원고는 `content/en/articles/{slug}/`의 `meta.json`(제목·설명·대상·질문·요약·범위·세부 주제·출처 제목/설명만)과 `body.html`이다. 나머지 메타데이터는 한국어 원문을 따른다. 영문 사이트 설명·주제·작성자는 `content/en/site.json`.
+- 빌드는 영문 본문이 원문과 태그·속성·ID 순서가 같은지 검사한다(내부 링크만 `/en/articles/`로 바뀜). `python3 scripts/check_translation.py [slug…]`는 여기에 한글 잔존 검사를 더한다.
+- 번역본이 있는 페이지만 `hreflang` ko/en/x-default(한국어)를 서로 연결한다. 번역이 없는 한국어 글은 한국어로만 제공한다.
+- 언어 전환 링크는 짝 페이지로 가고, 짝이 없거나 홈이면 `/?lang=en|ko`를 거쳐 선택을 쿠키에 저장한다.
+- 국가 분기: `functions/_middleware.js`(Cloudflare Pages Functions, `_routes.json`으로 `/`만 실행). 한국 외 접속은 `/en/`으로 302. `lang` 쿠키(Domain=noleunja.com, 1년)가 있으면 그 선택이 우선이다. 검색 크롤러는 분기하지 않아 두 언어 모두 색인된다.
+- 블로그도 Cloudflare Pages(`noleunja-blog`, 빌드 `python3 scripts/build.py`, 출력 `site`)로 옮긴다. GitHub Actions는 검사만 수행한다.

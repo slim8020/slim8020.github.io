@@ -17,6 +17,8 @@ class BuildTests(unittest.TestCase):
         self.source.mkdir()
         settings = json.loads((Path(__file__).parents[1] / 'content/site.json').read_text())
         (self.source / 'site.json').write_text(json.dumps(settings))
+        (self.source / 'en').mkdir()
+        shutil.copyfile(Path(__file__).parents[1] / 'content/en/site.json', self.source / 'en/site.json')
         self.output = self.root / 'output'
 
     def tearDown(self):
@@ -51,6 +53,57 @@ class BuildTests(unittest.TestCase):
             '<p>이 설명은 기능 검증에 한정합니다.</p></section>')
         return directory, data
 
+    def translation(self, slug='a-post', body=None):
+        directory = self.source / 'en/articles' / slug
+        directory.mkdir(parents=True)
+        (directory / 'meta.json').write_text(json.dumps({
+            'slug': slug, 'title': 'How to judge an API test', 'description': 'Checking API behavior by input and response.',
+            'audience': 'QA engineers', 'question': 'What should an API test check?', 'summary': 'Define inputs with expected results.',
+            'scope': 'Functional verification only.', 'topics': ['API'],
+            'sources': [{'title': 'An overview of HTTP', 'supports': 'Requests and responses'}]}))
+        (directory / 'body.html').write_text(body or (
+            '<section id="problem"><h2 id="problem-title">Problem and conditions</h2>'
+            '<p>Define inputs and expected results.</p></section>'
+            '<section id="limits"><h2 id="limits-title">Limits</h2>'
+            '<p>This covers functional verification only.</p></section>'))
+
+    def test_english_translation_is_published_with_hreflang_and_switch(self):
+        self.article()
+        self.translation()
+        build(self.source, self.output)
+        page = (self.output / 'en/articles/a-post/index.html').read_text()
+        self.assertIn('<html lang="en">', page)
+        self.assertIn('How to judge an API test', page)
+        self.assertIn('All platforms', page)
+        self.assertIn('<link rel="canonical" href="https://blog.noleunja.com/en/articles/a-post/">', page)
+        self.assertIn('hreflang="x-default" href="https://blog.noleunja.com/articles/a-post/"', page)
+        self.assertIn('href="/articles/a-post/" hreflang="ko"', page)
+        korean = (self.output / 'articles/a-post/index.html').read_text()
+        self.assertIn('href="/en/articles/a-post/" hreflang="en"', korean)
+        self.assertIn('href="/?lang=en"', (self.output / 'index.html').read_text())
+        self.assertIn('href="/?lang=ko"', (self.output / 'en/index.html').read_text())
+        locations = {node.text for node in ET.parse(self.output / 'sitemap.xml').getroot().findall('{*}url/{*}loc')}
+        self.assertIn('https://blog.noleunja.com/en/articles/a-post/', locations)
+        self.assertTrue((self.output / 'en/feed.xml').is_file())
+        about = (self.output / 'en/about/index.html').read_text()
+        self.assertIn('>About</a>', about)
+        self.assertIn('<h1>Thinking about quality', about)
+        self.assertIn('"include": ["/"]', (self.output / '_routes.json').read_text())
+
+    def test_untranslated_article_has_no_english_twin(self):
+        self.article()
+        build(self.source, self.output)
+        self.assertFalse((self.output / 'en/articles/a-post').exists())
+        korean = (self.output / 'articles/a-post/index.html').read_text()
+        self.assertNotIn('hreflang="en" href=', korean)
+        self.assertIn('href="/?lang=en"', korean)
+
+    def test_translation_must_keep_original_structure(self):
+        self.article()
+        self.translation(body='<section id="problem"><h2 id="problem-title">Problem</h2><p>Merged.</p></section>')
+        with self.assertRaises(BuildError):
+            build(self.source, self.output)
+
     def test_empty_site_is_noindex_without_fake_navigation(self):
         build(self.source, self.output)
         home = (self.output / 'index.html').read_text()
@@ -61,7 +114,7 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.output / 'topics').exists())
         self.assertFalse((self.output / 'authors').exists())
         locations = {node.text for node in ET.parse(self.output / 'sitemap.xml').getroot().findall('{*}url/{*}loc')}
-        self.assertEqual(locations, {'https://blog.noleunja.com/about/'})
+        self.assertEqual(locations, {'https://blog.noleunja.com/about/', 'https://blog.noleunja.com/en/about/'})
         check_links(self.output)
 
     def test_drafts_reviewed_and_future_posts_are_not_published(self):

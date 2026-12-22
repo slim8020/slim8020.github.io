@@ -9,7 +9,7 @@ try:
 except ImportError:
     from build import ROOT, BuildError, check_links, require
 
-PUBLIC_FILES = {'index.html', '404.html', 'styles.css', 'robots.txt', 'sitemap.xml', '_headers'}
+PUBLIC_FILES = {'index.html', 'en/index.html', '404.html', 'styles.css', 'robots.txt', 'sitemap.xml', '_headers', '_routes.json'}
 IDENTITY = '<meta name="generator" content="NOLEUNJA LAB homepage">'
 
 
@@ -21,7 +21,7 @@ def build_homepage(output, source=ROOT / 'homepage'):
     if output.exists():
         index = output / 'index.html'
         require(index.is_file() and IDENTITY in index.read_text(encoding='utf-8'), '홈페이지 산출물 외의 경로는 덮어쓰지 않습니다.')
-        require(all(not p.is_symlink() and p.is_file() and p.name in PUBLIC_FILES | {'favicon.svg'} for p in output.iterdir()), '출력 경로에 별도 파일이 있습니다.')
+        require(all(not p.is_symlink() and (p.is_dir() or p.relative_to(output).as_posix() in PUBLIC_FILES | {'favicon.svg'}) for p in output.rglob('*')), '출력 경로에 별도 파일이 있습니다.')
     output.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix='.homepage-build-', dir=output.parent))
     backup = staging.with_name(staging.name + '-previous')
@@ -29,11 +29,12 @@ def build_homepage(output, source=ROOT / 'homepage'):
         for name in PUBLIC_FILES:
             entry = source / name
             require(entry.is_file() and not entry.is_symlink(), '필수 홈페이지 파일을 확인하세요: ' + name)
+            (staging / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(entry, staging / name)
         icon = ROOT / 'assets/brand/favicon.svg'
         require(icon.is_file() and not icon.is_symlink(), '공통 favicon을 확인하세요.')
         shutil.copyfile(icon, staging / 'favicon.svg')
-        require(IDENTITY in (staging / 'index.html').read_text(encoding='utf-8'), '홈페이지 식별 정보가 없습니다.')
+        require(all(IDENTITY in (staging / name).read_text(encoding='utf-8') for name in ('index.html', 'en/index.html')), '홈페이지 식별 정보가 없습니다.')
         check_links(staging)
         if output.exists():
             output.rename(backup)
@@ -55,4 +56,4 @@ if __name__ == '__main__':
         build_homepage(ROOT / 'homepage-site')
     except (BuildError, OSError) as error:
         raise SystemExit('홈페이지 빌드 실패: %s' % error)
-    print('공식 홈페이지: homepage-site/ (HTML 2개, 공개 파일 7개)')
+    print('공식 홈페이지: homepage-site/ (HTML 3개, 공개 파일 9개)')

@@ -45,6 +45,7 @@ button { font: inherit; cursor: pointer; }
 .header-inner nav a { padding-block: 12px; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .header-inner nav a:hover, .header-inner nav [aria-current] { text-decoration: underline; text-decoration-color: var(--yolk); text-decoration-thickness: 3px; text-underline-offset: 9px; }
 .header-inner nav .external { color: var(--slate); }
+.header-inner nav .lang-switch { font-weight: 600; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 23px; border: 2px solid transparent; border-radius: 5px; background: var(--yolk); color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
 .button:hover { border-color: var(--ink); text-decoration: none; }
 .text-link { font-size: 14px; font-weight: 600; }
@@ -232,6 +233,9 @@ pre code { font-size: inherit; }
     min-height: 44px;
   }
   .header-inner nav .external { margin-left: auto; }
+  /* Language switch sits beside the logo so the menu stays on one row. */
+  .header-inner { position: relative; }
+  .header-inner nav .lang-switch { position: absolute; top: 24px; right: 0; }
   .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 44px 30px; }
   .discipline { font-size: 12px; margin-bottom: 22px; }
   .hero h1 { font-size: 43px; }

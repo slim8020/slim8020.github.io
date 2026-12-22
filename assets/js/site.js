@@ -18,6 +18,7 @@ if ('IntersectionObserver' in window && tocLinks.length) {
   headings.forEach(heading => observer.observe(heading));
 }
 
+const english = document.documentElement?.lang === 'en';
 if (navigator.clipboard?.writeText) {
   document.querySelectorAll('.prose pre').forEach(pre => {
     const code = pre.querySelector('code');
@@ -25,16 +26,16 @@ if (navigator.clipboard?.writeText) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-button';
-    button.textContent = '코드 복사';
+    button.textContent = english ? 'Copy code' : '코드 복사';
     const status = document.createElement('p');
     status.className = 'copy-status';
     status.setAttribute('role', 'status');
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
-        status.textContent = '코드를 복사했습니다.';
+        status.textContent = english ? 'Code copied.' : '코드를 복사했습니다.';
       } catch {
-        status.textContent = '복사할 수 없습니다. 코드를 직접 선택해 복사해 주세요.';
+        status.textContent = english ? 'Could not copy. Please select the code and copy it manually.' : '복사할 수 없습니다. 코드를 직접 선택해 복사해 주세요.';
       }
     });
     pre.append(button);
