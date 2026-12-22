@@ -427,6 +427,8 @@ class Site:
             ko, en = (path, self.other.p(bare)) if self.prefix == '' else (self.other.p(bare), path)
             alternates = ''.join('<link rel="alternate" hreflang="%s" href="%s">' % (code, esc(self.canonical(url))) for code, url in (('ko', ko), ('en', en), ('x-default', ko)))
         robots = '<meta name="robots" content="noindex, follow">' if not indexing else '<meta name="robots" content="index, follow, max-image-preview:large">'
+        if indexing and path == '/' and self.settings.get('naverVerification'):
+            robots += '<meta name="naver-site-verification" content="%s">' % esc(self.settings['naverVerification'])
         canonical = '<link rel="canonical" href="%s">' % esc(self.canonical(path)) if not self.preview and path != '/404.html' else ''
         structured = '<script type="application/ld+json">%s</script>' % json_script(schema) if schema and indexing else ''
         banner = '<div class="preview-banner">%s</div>' % t['preview'] if self.preview else ''

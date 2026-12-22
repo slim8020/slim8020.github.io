@@ -4,6 +4,7 @@
   "url": "https://blog.noleunja.com",
   "homepage": "https://noleunja.com",
   "analyticsToken": "85b9c0c6235f4a6b91f7a24f9a8d85fa",
+  "naverVerification": "28df3d2e4e002b20f5a3e742568f26f3b351324e",
   "description": "웹·모바일·앱의 품질 프로세스와 테스트 기법, AI 활용과 QREL 개발의 고민을 기록합니다.",
   "featured": "test-automation-priorities",
   "authors": {

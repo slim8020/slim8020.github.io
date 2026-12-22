@@ -81,6 +81,8 @@ class BuildTests(unittest.TestCase):
         korean = (self.output / 'articles/a-post/index.html').read_text()
         self.assertIn('href="/en/articles/a-post/" hreflang="en"', korean)
         self.assertIn('href="/?lang=en"', (self.output / 'index.html').read_text())
+        self.assertIn('naver-site-verification', (self.output / 'index.html').read_text())
+        self.assertNotIn('naver-site-verification', (self.output / 'en/index.html').read_text())
         self.assertIn('href="/?lang=ko"', (self.output / 'en/index.html').read_text())
         locations = {node.text for node in ET.parse(self.output / 'sitemap.xml').getroot().findall('{*}url/{*}loc')}
         self.assertIn('https://blog.noleunja.com/en/articles/a-post/', locations)
