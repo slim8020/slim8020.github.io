@@ -1,4 +1,14 @@
-# GitHub Pages 배포
+# 배포 (Cloudflare Pages)
+
+2026-12-22부터 블로그도 Cloudflare Pages로 배포한다. 아래 GitHub Pages 절차는 이전 기록이다.
+
+- 블로그: Pages 프로젝트 `noleunja-blog`, 빌드 `python3 scripts/build.py && rm site/.build-output`, 출력 `site`, production branch `master`, 도메인 blog.noleunja.com(CNAME → noleunja-blog.pages.dev, 프록시).
+- 홈페이지: Pages 프로젝트 `noleunja`, 빌드 `python3 scripts/build_homepage.py`, 출력 `homepage-site`, 도메인 noleunja.com·www.noleunja.com.
+- 두 프로젝트 모두 저장소 루트의 `functions/_middleware.js`(국가별 언어 분기)를 쓰고, 빌드 출력의 `_routes.json`으로 `/`에서만 실행한다.
+- GitHub Actions(`check.yml`)는 테스트와 빌드 검사만 하고 배포하지 않는다.
+- 배포 후 확인: `/?lang=en`이 302 → `/en/`과 `lang` 쿠키, `/en/` 200, 커스텀 도메인 응답에 noindex가 없음, `*.pages.dev`는 noindex.
+
+## (이전) GitHub Pages 배포
 
 대상 저장소: `slim8020/slim8020.github.io`
 
