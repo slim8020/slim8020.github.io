@@ -1,0 +1,46 @@
+{
+  "slug": "visual-regression-baseline-governance",
+  "status": "published",
+  "title": "Visual Regression Testing: 기준 이미지와 변경 승인 설계",
+  "description": "화면 차이를 결함과 의도한 변경으로 어떻게 구분할까요?",
+  "category": "automation-api",
+  "topics": [
+    "시각 회귀",
+    "기준 이미지"
+  ],
+  "platforms": [
+    "웹",
+    "모바일 웹"
+  ],
+  "articleType": "concept",
+  "audience": "자동화·품질 검증의 범위와 근거를 설계하는 개발자·QA·제품 담당자",
+  "question": "화면 차이를 결함과 의도한 변경으로 어떻게 구분할까요?",
+  "summary": "Visual Regression Testing은 승인한 기준 화면과 현재 렌더링을 비교해 시각적 변화를 찾는 방법입니다. 픽셀 차이는 검토할 신호이며 자동으로 결함을 뜻하지 않습니다. 기준을 누가 승인했고 어떤 환경에서 생성했는지 남겨야 차이의 의미를 판단할 수 있습니다.",
+  "scope": "실행 실습이 아닌 개념·설계 안내입니다. 가상 입력과 예상 결과를 사용하며 도구 직접 실행·비교 측정 및 QREL의 현재 구현 상태는 검증하지 않았습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "연결한 공식 원문과 기술 주장 대조, 가상 입력·예상 결과의 일관성, 실행·구현 사실과 설계 제안의 구분 및 HTML·메타데이터 자체 검토 최종 원고는 다른 AI 에이전트가 정의·가상 기대 결과·계산·출처 및 구현 상태 표현을 교차 검토했습니다."
+  },
+  "reviewedAt": "2026-12-22T12:11:44.450123+09:00",
+  "publishedAt": "2026-12-22T12:11:44.450127+09:00",
+  "sources": [
+    {
+      "title": "Playwright — Visual comparisons",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "accessedAt": "2026-12-21",
+      "supports": "스크린샷 비교 및 기준 이미지와 동일한 렌더링 환경을 유지하라는 공식 안내."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "로드맵에 따른 개념 원고 작성, 공식 원문 확인, 가상 예시·점검 기록 설계와 자체 교정. 도구 실험·벤치마크 및 사람의 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "validation-in-ai-development",
+    "test-automation-priorities"
+  ],
+  "assets": []
+}

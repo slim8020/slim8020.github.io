@@ -1,0 +1,46 @@
+{
+  "slug": "mock-stub-test-double-boundaries",
+  "status": "published",
+  "title": "Mock과 Stub: 테스트 대역이 증명하는 범위 정하기",
+  "description": "의존성을 대체한 테스트의 합격을 어디까지 믿을 수 있을까요?",
+  "category": "automation-api",
+  "topics": [
+    "Mock",
+    "Stub",
+    "테스트 대역"
+  ],
+  "platforms": [
+    "플랫폼 공통"
+  ],
+  "articleType": "concept",
+  "audience": "자동화·품질 검증의 범위와 근거를 설계하는 개발자·QA·제품 담당자",
+  "question": "의존성을 대체한 테스트의 합격을 어디까지 믿을 수 있을까요?",
+  "summary": "Stub은 정해진 응답을 제공해 조건을 만들고, Mock은 기대한 상호작용이 일어났는지 확인하는 용도로 구분해 사용할 수 있습니다. 라이브러리마다 이름은 달라질 수 있으므로 무엇을 대체했고 어떤 호출을 검사했는지를 적는 편이 정확합니다. 대역의 성공은 실제 연동의 성공과 같은 증거가 아닙니다.",
+  "scope": "실행 실습이 아닌 개념·설계 안내입니다. 가상 입력과 예상 결과를 사용하며 도구 직접 실행·비교 측정 및 QREL의 현재 구현 상태는 검증하지 않았습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "연결한 공식 원문과 기술 주장 대조, 가상 입력·예상 결과의 일관성, 실행·구현 사실과 설계 제안의 구분 및 HTML·메타데이터 자체 검토 최종 원고는 다른 AI 에이전트가 정의·가상 기대 결과·계산·출처 및 구현 상태 표현을 교차 검토했습니다."
+  },
+  "reviewedAt": "2026-12-22T12:11:44.451046+09:00",
+  "publishedAt": "2026-12-22T12:11:44.451049+09:00",
+  "sources": [
+    {
+      "title": "pytest — monkeypatch",
+      "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html",
+      "accessedAt": "2026-12-21",
+      "supports": "테스트 중 의존성과 환경을 대체하고 종료 후 변경을 되돌리는 기능."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "로드맵에 따른 개념 원고 작성, 공식 원문 확인, 가상 예시·점검 기록 설계와 자체 교정. 도구 실험·벤치마크 및 사람의 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "validation-in-ai-development",
+    "test-automation-priorities"
+  ],
+  "assets": []
+}

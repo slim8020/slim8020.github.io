@@ -1,0 +1,46 @@
+{
+  "slug": "unit-integration-test-boundaries",
+  "status": "published",
+  "title": "Unit Test와 Integration Test: 의존성 경계로 구분하기",
+  "description": "단위 테스트의 통과 뒤에 어떤 실제 연결을 추가로 확인해야 할까요?",
+  "category": "automation-api",
+  "topics": [
+    "단위 테스트",
+    "통합 테스트",
+    "의존성"
+  ],
+  "platforms": [
+    "플랫폼 공통"
+  ],
+  "articleType": "concept",
+  "audience": "자동화·품질 검증의 범위와 근거를 설계하는 개발자·QA·제품 담당자",
+  "question": "단위 테스트의 통과 뒤에 어떤 실제 연결을 추가로 확인해야 할까요?",
+  "summary": "단위 테스트는 작은 동작을 격리해 규칙의 실패를 빠르게 찾고, 통합 테스트는 구성 요소 사이의 연결이 실제 조건에서 맞는지 확인하도록 배치할 수 있습니다. 팀마다 단위의 크기는 다를 수 있으므로 “어떤 의존성이 실제이며 어떤 것이 대체됐는가”를 함께 기록해야 비교가 가능합니다.",
+  "scope": "실행 실습이 아닌 개념·설계 안내입니다. 가상 입력과 예상 결과를 사용하며 도구 직접 실행·비교 측정 및 QREL의 현재 구현 상태는 검증하지 않았습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "연결한 공식 원문과 기술 주장 대조, 가상 입력·예상 결과의 일관성, 실행·구현 사실과 설계 제안의 구분 및 HTML·메타데이터 자체 검토 최종 원고는 다른 AI 에이전트가 정의·가상 기대 결과·계산·출처 및 구현 상태 표현을 교차 검토했습니다."
+  },
+  "reviewedAt": "2026-12-22T12:11:44.448742+09:00",
+  "publishedAt": "2026-12-22T12:11:44.448747+09:00",
+  "sources": [
+    {
+      "title": "Ham Vocke — The Practical Test Pyramid",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "accessedAt": "2026-12-21",
+      "supports": "서로 다른 범위의 테스트를 배치하는 피라미드 비유. 고정 비율이나 도입 효과의 근거가 아닙니다."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "로드맵에 따른 개념 원고 작성, 공식 원문 확인, 가상 예시·점검 기록 설계와 자체 교정. 도구 실험·벤치마크 및 사람의 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "validation-in-ai-development",
+    "test-automation-priorities"
+  ],
+  "assets": []
+}

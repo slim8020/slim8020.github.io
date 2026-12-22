@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">형식에 맞는 데이터와 올바른 데이터는 다릅니다</h2>
+<p>API 스키마 검증은 필드의 형식·필수 여부·허용 값 같은 구조적 계약을 확인하는 데 유용합니다. 그러나 상품 합계와 결제 금액의 일치처럼 여러 값의 관계나 외부 상태는 별도 검증이 필요합니다. 스키마 통과를 API 업무 성공으로 확대하지 않는 것이 핵심입니다.</p>
+<p>이 글은 실제 API 응답에 validator를 실행한 기록이 없습니다. 계약을 정의하고 반례를 만드는 설계 안내입니다. 개발 언어·라이브러리마다 지원하는 판본과 옵션이 다르므로 실제 적용 전에 validator 이름·버전·설정까지 확인해야 합니다.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">OpenAPI와 JSON Schema의 판본을 적습니다</h2>
+<p><a href="https://spec.openapis.org/oas/v3.1.1.html">OpenAPI 3.1.1</a>은 이 글의 고정 참고판이며 최신 판이라는 뜻이 아닙니다. 3.0 계열의 nullable 표현을 3.1의 JSON Schema 방식과 무심코 섞지 않도록 계약 판본을 명시합니다.</p>
+<p>또한 <a href="https://json-schema.org/draft/2020-12/release-notes">JSON Schema 2020-12 변경 안내</a>는 배열·튜플에 관한 prefixItems와 items의 의미 변경을 설명합니다. 예전 스키마를 복사했는데 validator가 다른 dialect로 해석하면 테스트가 기대와 다를 수 있습니다. 문법이 읽힌다는 사실뿐 아니라 의도한 실패 샘플을 거부하는지 확인해야 합니다.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">가상 주문 응답의 통과와 실패 샘플</h2>
+<p>가상 계약에서 id는 비어 있지 않은 문자열, quantity는 최소 1의 정수, total은 최소 0의 정수이며 세 필드는 필수라고 정합니다. 입력 {"id":"O-1","quantity":2,"total":20000}은 이 계약에 맞는 예상 통과 샘플입니다. quantity가 "2"라는 문자열이면 예상 실패입니다.</p>
+<p>quantity가 2이고 total이 1인 응답은 위 구조만으로 통과할 수 있습니다. 단가 10,000원·할인 없음이라는 정책을 추가해야 total=20,000이라는 업무 기대값을 확인할 수 있습니다. 누락 필드·null·알 수 없는 enum·추가 필드를 각각 어떻게 다룰지도 별도 합의해야 합니다. 모든 결과는 미실행 예상입니다.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">검증 설정과 반례를 함께 보관합니다</h2>
+<p>정상 JSON 하나만 스키마에 넣어 통과하는지 보는 것으로는 충분하지 않습니다. 각 제약에 대해 거부해야 할 최소 반례를 만들고, 사용 중인 validator가 그 반례를 잡는지 확인하도록 계획합니다. format 같은 옵션의 처리 정책도 확인 대상입니다.</p>
+<dl>
+<dt>판본</dt><dd>OpenAPI 버전·JSON Schema dialect·validator 버전을 기록합니다.</dd>
+<dt>필드 정책</dt><dd>누락·null·빈 값·추가 필드·숫자와 문자열을 구분합니다.</dd>
+<dt>반례 세트</dt><dd>제약마다 예상 거부 입력과 거부 이유를 한 개 이상 준비합니다.</dd>
+<dt>별도 규칙</dt><dd>합계·권한·상태·시각의 관계는 별도 assertion으로 둡니다.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">호환성 판단에는 소비자 조건이 필요합니다</h2>
+<p>새 선택 필드의 추가가 모든 클라이언트에 무해하다고 단정하지 않습니다. 엄격한 역직렬화나 추가 필드 거부가 있는 소비자는 실패할 수 있습니다. 반대로 서버 계약이 바뀌지 않았어도 중요한 값의 의미가 달라지면 구조 검사는 잡지 못합니다. 소비자 사용과 의미 검증을 함께 보아야 합니다.</p>
+<p>스키마는 실제 구현에서 자동 추출한 현재 형태만으로 만들기보다 승인된 계약과 연결해야 합니다. 현재 버그가 스키마에 그대로 들어가면 구현과 검사기가 일치하면서 오류를 놓칠 수 있습니다. 이 글은 특정 validator의 표준 적합성이나 제품 호환성을 보증하지 않습니다.</p>
+</section>
+<section id="sources"><h2 id="sources-title">판단의 근거와 확인할 원문</h2><ul><li><a href="https://spec.openapis.org/oas/v3.1.1.html">OpenAPI Initiative — OpenAPI Specification 3.1.1</a> — HTTP API의 요청·응답 기술 형식. 이 글은 최신 판을 주장하지 않고 3.1.1을 기준으로 고정합니다.</li><li><a href="https://json-schema.org/draft/2020-12/release-notes">JSON Schema — Draft 2020-12 Release Notes</a> — JSON Schema 2020-12의 배열 키워드 변경과 판본 구별.</li></ul></section>

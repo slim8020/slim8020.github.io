@@ -1,0 +1,47 @@
+{
+  "slug": "verify-qrel-quality-design",
+  "status": "published",
+  "title": "QREL 자체의 품질을 검증하는 방법: 검증 도구의 판정을 시험하기",
+  "description": "검증 도구가 명령을 잘 실행하는지와 제품 실패를 올바르게 판정하는지는 별개입니다. QREL의 요구 해석·실행·증거·판정을 알려진 정답과 실패 조건으로 평가하는 시험 설계를 제안합니다.",
+  "category": "qrel",
+  "topics": [
+    "QREL 품질",
+    "테스트 오라클",
+    "평가 설계"
+  ],
+  "platforms": [
+    "플랫폼 공통"
+  ],
+  "articleType": "concept",
+  "audience": "제품의 요구사항과 검증 근거를 연결하려는 QA·개발·제품 담당자",
+  "question": "제품을 검증하는 QREL은 무엇을 정답으로 삼아 시험해야 할까?",
+  "summary": "검증 도구가 명령을 잘 실행하는지와 제품 실패를 올바르게 판정하는지는 별개입니다. QREL의 요구 해석·실행·증거·판정을 알려진 정답과 실패 조건으로 평가하는 시험 설계를 제안합니다.",
+  "scope": "개념·설계 제안과 명시한 가상 사례를 다룹니다. 실제 조직의 도입 성과·예측 성능·QREL 구현 완료를 주장하지 않습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "기록한 공식 원문과 개념 대조, 가상 사례의 입력·계산·기대 결과 및 제안·실측 구분 검토 최종 원고는 다른 AI 에이전트가 정의·가상 기대 결과·계산·출처 및 구현 상태 표현을 교차 검토했습니다."
+  },
+  "reviewedAt": "2026-12-22T12:11:44.466575+09:00",
+  "publishedAt": "2026-12-22T12:11:44.466578+09:00",
+  "sources": [
+    {
+      "title": "ISTQB®·CTFL v4.0.1 작성진 — Foundation Level Syllabus",
+      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "accessedAt": "2026-12-21",
+      "supports": "테스트 분석·계획·추적성·위험 및 독립성의 개념을 해당 절에서 참고합니다. 아래 일정·가상 사례·표·템플릿은 이 글의 적용 제안이며 표준의 의무 절차가 아닙니다."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "기획 문서에 따라 공식 원문을 확인하고 개념 안내·가상 예시·체크리스트를 작성·교정했습니다. 실제 제품 실험이나 사람 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "validation-in-ai-development",
+    "review-ai-test-cases",
+    "quality-starts-with-risk"
+  ],
+  "assets": []
+}

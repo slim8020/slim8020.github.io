@@ -1,0 +1,47 @@
+{
+  "slug": "e2e-tests-value-and-limits",
+  "status": "published",
+  "title": "E2E 테스트의 가치와 한계: 사용자 흐름의 마지막 결과 보기",
+  "description": "어떤 사용자 흐름을 E2E로 남기고 무엇을 다른 수준에서 검증할까요?",
+  "category": "automation-api",
+  "topics": [
+    "E2E",
+    "사용자 흐름"
+  ],
+  "platforms": [
+    "웹",
+    "Android 앱",
+    "iOS 앱"
+  ],
+  "articleType": "concept",
+  "audience": "자동화·품질 검증의 범위와 근거를 설계하는 개발자·QA·제품 담당자",
+  "question": "어떤 사용자 흐름을 E2E로 남기고 무엇을 다른 수준에서 검증할까요?",
+  "summary": "End-to-End, E2E 테스트는 정의한 시스템 경계를 지나 사용자가 달성하려는 흐름의 결과를 확인합니다. 로그인·상품 선택·주문 완료가 각자 정상이어도 연결된 흐름에서 상태나 권한이 어긋날 수 있습니다. 대표 업무의 연결 증거를 남긴다는 점이 E2E의 핵심 가치입니다.",
+  "scope": "실행 실습이 아닌 개념·설계 안내입니다. 가상 입력과 예상 결과를 사용하며 도구 직접 실행·비교 측정 및 QREL의 현재 구현 상태는 검증하지 않았습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "연결한 공식 원문과 기술 주장 대조, 가상 입력·예상 결과의 일관성, 실행·구현 사실과 설계 제안의 구분 및 HTML·메타데이터 자체 검토 최종 원고는 다른 AI 에이전트가 정의·가상 기대 결과·계산·출처 및 구현 상태 표현을 교차 검토했습니다."
+  },
+  "reviewedAt": "2026-12-22T12:11:44.449184+09:00",
+  "publishedAt": "2026-12-22T12:11:44.449189+09:00",
+  "sources": [
+    {
+      "title": "Playwright — Best Practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "accessedAt": "2026-12-21",
+      "supports": "사용자에게 보이는 동작·격리·안정적인 locator에 관한 공식 권고."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "로드맵에 따른 개념 원고 작성, 공식 원문 확인, 가상 예시·점검 기록 설계와 자체 교정. 도구 실험·벤치마크 및 사람의 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "validation-in-ai-development",
+    "test-automation-priorities"
+  ],
+  "assets": []
+}

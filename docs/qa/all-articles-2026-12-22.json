@@ -1,0 +1,828 @@
+{
+  "checkedAt": "2026-12-22T12:11:46+09:00",
+  "publishedTotal": 138,
+  "newArticles": 134,
+  "categoryCounts": {
+    "quality-strategy": 23,
+    "test-methods": 23,
+    "automation-api": 23,
+    "ai-quality": 23,
+    "non-functional-quality": 23,
+    "qrel": 23
+  },
+  "checks": [
+    "138 roadmap IDs match 138 source directories and unique titles/slugs",
+    "all publication and review timestamps valid",
+    "AI review metadata, hypothetical examples and distinct bodies checked",
+    "all production pages, canonical URLs, sitemap and internal links verified",
+    "RSS contains latest 20 entries per existing generator policy",
+    "preview HTML remains noindex",
+    "11 priorities precede remaining category-number sequence"
+  ],
+  "articles": [
+    {
+      "id": "1.01",
+      "slug": "software-quality-as-stakeholder-needs",
+      "title": "소프트웨어 품질은 누구의 어떤 필요로 판단할까?",
+      "publishedAt": "2026-12-22T08:07:33.816319+09:00"
+    },
+    {
+      "id": "1.02",
+      "slug": "qa-qc-testing-qe-responsibilities",
+      "title": "QA·QC·Testing·QE를 업무와 책임으로 구분하기",
+      "publishedAt": "2026-12-22T08:07:33.817128+09:00"
+    },
+    {
+      "id": "1.03",
+      "slug": "quality-across-software-lifecycle",
+      "title": "SDLC 단계마다 품질 질문과 증거를 연결하는 방법",
+      "publishedAt": "2026-12-22T08:07:33.817836+09:00"
+    },
+    {
+      "id": "1.05",
+      "slug": "cost-of-quality-decision-model",
+      "title": "소프트웨어 품질 비용을 의사결정에 사용하는 방법",
+      "publishedAt": "2026-12-22T08:07:33.818492+09:00"
+    },
+    {
+      "id": "1.06",
+      "slug": "risk-based-quality-management",
+      "title": "리스크 기반 품질 관리",
+      "publishedAt": "2026-12-22T07:59:50.330314+09:00"
+    },
+    {
+      "id": "1.07",
+      "slug": "reviewing-requirement-quality",
+      "title": "요구사항의 품질을 검토하는 질문과 예시",
+      "publishedAt": "2026-12-22T08:07:33.819171+09:00"
+    },
+    {
+      "id": "1.08",
+      "slug": "verification-and-validation-in-context",
+      "title": "Verification과 Validation은 무엇을 다르게 묻는가?",
+      "publishedAt": "2026-12-22T08:07:33.819905+09:00"
+    },
+    {
+      "id": "1.09",
+      "slug": "test-strategy-and-plan-design",
+      "title": "테스트 전략과 계획을 연결하는 최소 문서",
+      "publishedAt": "2026-12-22T08:07:33.820531+09:00"
+    },
+    {
+      "id": "1.10",
+      "slug": "designing-quality-gates",
+      "title": "품질 게이트를 통과 조건과 예외 절차로 설계하기",
+      "publishedAt": "2026-12-22T08:07:33.821203+09:00"
+    },
+    {
+      "id": "1.11",
+      "slug": "defect-management-workflow",
+      "title": "결함을 발견부터 재확인까지 관리하는 흐름",
+      "publishedAt": "2026-12-22T08:07:33.821788+09:00"
+    },
+    {
+      "id": "1.12",
+      "slug": "quality-metrics-and-kpi-definition",
+      "title": "품질 지표와 KPI를 분모·행동·한계로 설계하기",
+      "publishedAt": "2026-12-22T08:07:33.822435+09:00"
+    },
+    {
+      "id": "1.13",
+      "slug": "shift-left-and-shift-right-quality",
+      "title": "Shift Left와 Shift Right를 하나의 피드백 흐름으로 설계하기",
+      "publishedAt": "2026-12-22T08:07:33.823034+09:00"
+    },
+    {
+      "id": "1.14",
+      "slug": "quality-management-in-agile-teams",
+      "title": "애자일 팀에서 품질을 반복 안에 포함하는 방법",
+      "publishedAt": "2026-12-22T08:07:33.823650+09:00"
+    },
+    {
+      "id": "1.15",
+      "slug": "understand-project-domain",
+      "title": "프로젝트 도메인을 빠르게 이해하는 방법",
+      "publishedAt": "2026-12-22T07:59:50.329535+09:00"
+    },
+    {
+      "id": "1.16",
+      "slug": "quality-team-roles-and-accountability",
+      "title": "QA 조직의 역할과 책임을 빈칸 없이 설계하기",
+      "publishedAt": "2026-12-22T08:07:33.824241+09:00"
+    },
+    {
+      "id": "1.17",
+      "slug": "understanding-tmmi-for-improvement",
+      "title": "TMMi를 품질 성숙도 개선에 참고하는 방법",
+      "publishedAt": "2026-12-22T08:07:33.824876+09:00"
+    },
+    {
+      "id": "1.18",
+      "slug": "quality-audit-and-information-systems-audit",
+      "title": "소프트웨어 품질 감사와 정보시스템 감리의 범위 구분",
+      "publishedAt": "2026-12-22T08:07:33.825455+09:00"
+    },
+    {
+      "id": "1.19",
+      "slug": "establish-qa-process",
+      "title": "QA 프로세스가 없는 조직의 품질 체계 구축",
+      "publishedAt": "2026-12-22T07:59:50.329966+09:00"
+    },
+    {
+      "id": "1.20",
+      "slug": "communicating-quality-value-to-leaders",
+      "title": "경영진에게 품질 활동의 가치를 설명하는 근거",
+      "publishedAt": "2026-12-22T08:07:33.826075+09:00"
+    },
+    {
+      "id": "1.21",
+      "slug": "jira-adoption-and-quality-data",
+      "title": "Jira 사용 정착: 품질 데이터 수집 전에 확인할 업무 가치",
+      "publishedAt": "2026-12-22T07:59:50.330554+09:00"
+    },
+    {
+      "id": "1.22",
+      "slug": "reducing-missing-test-documentation",
+      "title": "테스트 문서 누락을 줄이기 위한 작은 개선 실험",
+      "publishedAt": "2026-12-22T08:07:33.826639+09:00"
+    },
+    {
+      "id": "1.23",
+      "slug": "qa-skills-in-ai-era",
+      "title": "AI 시대 QA 역량을 자격·도메인·판단으로 나누어 보기",
+      "publishedAt": "2026-12-22T08:07:33.827256+09:00"
+    },
+    {
+      "id": "2.01",
+      "slug": "principles-of-software-testing",
+      "title": "소프트웨어 테스트 기본 원칙을 계획에 적용하기",
+      "publishedAt": "2026-12-22T08:07:33.827910+09:00"
+    },
+    {
+      "id": "2.02",
+      "slug": "test-levels-and-types",
+      "title": "테스트 레벨과 유형을 두 축으로 구분하기",
+      "publishedAt": "2026-12-22T08:07:33.828565+09:00"
+    },
+    {
+      "id": "2.03",
+      "slug": "test-analysis-versus-test-design",
+      "title": "테스트 분석과 설계: 무엇을 볼지와 어떻게 볼지",
+      "publishedAt": "2026-12-22T08:07:33.829192+09:00"
+    },
+    {
+      "id": "2.04",
+      "slug": "test-scenarios-and-test-cases",
+      "title": "테스트 시나리오와 케이스를 목적에 맞게 나누기",
+      "publishedAt": "2026-12-22T08:07:33.829827+09:00"
+    },
+    {
+      "id": "2.05",
+      "slug": "equivalence-partitioning-with-business-rules",
+      "title": "동등 분할: 같은 처리를 기대하는 입력을 나누기",
+      "publishedAt": "2026-12-22T08:07:33.830630+09:00"
+    },
+    {
+      "id": "2.06",
+      "slug": "boundary-value-analysis-for-integer-rules",
+      "title": "경계값 분석: 포함 여부와 바로 옆 값을 확인하기",
+      "publishedAt": "2026-12-22T08:07:33.831398+09:00"
+    },
+    {
+      "id": "2.07",
+      "slug": "decision-table-testing-for-rules",
+      "title": "결정 테이블로 조건 조합과 결과를 검토하기",
+      "publishedAt": "2026-12-22T08:07:33.832207+09:00"
+    },
+    {
+      "id": "2.08",
+      "slug": "state-transition-testing",
+      "title": "상태 전이 테스트로 순서와 금지 행동을 확인하기",
+      "publishedAt": "2026-12-22T08:07:33.833044+09:00"
+    },
+    {
+      "id": "2.09",
+      "slug": "pairwise-testing-and-combination-coverage",
+      "title": "페어와이즈 테스트: 줄인 조합이 무엇을 포함하는가?",
+      "publishedAt": "2026-12-22T08:07:33.833960+09:00"
+    },
+    {
+      "id": "2.10",
+      "slug": "use-case-based-testing",
+      "title": "유스케이스 기반 테스트에서 기본·대안 흐름을 찾기",
+      "publishedAt": "2026-12-22T08:07:33.834615+09:00"
+    },
+    {
+      "id": "2.11",
+      "slug": "exploratory-testing-session-design",
+      "title": "탐색적 테스트 세션을 질문과 기록으로 설계하기",
+      "publishedAt": "2026-12-22T08:07:33.835202+09:00"
+    },
+    {
+      "id": "2.12",
+      "slug": "model-based-testing-planning",
+      "title": "모델 기반 테스트를 도입하기 전에 정할 것",
+      "publishedAt": "2026-12-22T08:07:33.835819+09:00"
+    },
+    {
+      "id": "2.13",
+      "slug": "error-guessing-and-checklist-testing",
+      "title": "오류 추정과 체크리스트를 함께 사용하는 방법",
+      "publishedAt": "2026-12-22T08:07:33.836415+09:00"
+    },
+    {
+      "id": "2.14",
+      "slug": "test-oracles-and-expected-results",
+      "title": "테스트 오라클: 기대 결과의 근거를 어디에서 찾을까?",
+      "publishedAt": "2026-12-22T08:07:33.837031+09:00"
+    },
+    {
+      "id": "2.15",
+      "slug": "test-coverage-and-denominators",
+      "title": "테스트 커버리지의 분모를 먼저 정의해야 하는 이유",
+      "publishedAt": "2026-12-22T08:07:33.837796+09:00"
+    },
+    {
+      "id": "2.16",
+      "slug": "test-data-design-and-lifecycle",
+      "title": "테스트 데이터의 조건·재현·수명주기를 설계하기",
+      "publishedAt": "2026-12-22T08:07:33.838395+09:00"
+    },
+    {
+      "id": "2.17",
+      "slug": "risk-based-regression-selection",
+      "title": "회귀 테스트 범위를 변경과 위험으로 줄이는 방법",
+      "publishedAt": "2026-12-22T08:07:33.839022+09:00"
+    },
+    {
+      "id": "2.18",
+      "slug": "web-application-test-design",
+      "title": "웹 애플리케이션 테스트를 업무·브라우저·접근성으로 나누기",
+      "publishedAt": "2026-12-22T08:07:33.839647+09:00"
+    },
+    {
+      "id": "2.19",
+      "slug": "mobile-application-test-design",
+      "title": "모바일 앱 테스트에서 생명주기와 실기기 조건을 다루기",
+      "publishedAt": "2026-12-22T08:07:33.840258+09:00"
+    },
+    {
+      "id": "2.20",
+      "slug": "reviewing-test-case-quality",
+      "title": "테스트 케이스의 품질을 근거·재현·판정으로 평가하기",
+      "publishedAt": "2026-12-22T08:07:33.840905+09:00"
+    },
+    {
+      "id": "2.21",
+      "slug": "designing-tests-around-user-journeys",
+      "title": "기능 목록을 핵심 사용자 흐름 테스트로 연결하기",
+      "publishedAt": "2026-12-22T08:07:33.841564+09:00"
+    },
+    {
+      "id": "2.22",
+      "slug": "choosing-tests-under-time-constraints",
+      "title": "시간이 부족할 때 생략할 테스트를 결정하는 기준",
+      "publishedAt": "2026-12-22T08:07:33.842212+09:00"
+    },
+    {
+      "id": "2.23",
+      "slug": "test-evidence-and-result-status",
+      "title": "PASS·FAIL·차단·미수행·판단 대기를 구분하는 테스트 증거",
+      "publishedAt": "2026-12-22T08:07:33.843007+09:00"
+    },
+    {
+      "id": "3.02",
+      "slug": "test-automation-roi-model",
+      "title": "테스트 자동화 ROI: 구축비와 유지비를 함께 계산하는 설계안",
+      "publishedAt": "2026-12-22T12:11:44.447823+09:00"
+    },
+    {
+      "id": "3.03",
+      "slug": "test-pyramid-risk-allocation",
+      "title": "테스트 자동화 피라미드: 비율보다 위험을 배치하는 방법",
+      "publishedAt": "2026-12-22T12:11:44.448187+09:00"
+    },
+    {
+      "id": "3.04",
+      "slug": "automation-architecture-evidence-boundaries",
+      "title": "테스트 자동화 아키텍처: 실행과 증거 판정의 경계 설계",
+      "publishedAt": "2026-12-22T12:11:44.448484+09:00"
+    },
+    {
+      "id": "3.05",
+      "slug": "unit-integration-test-boundaries",
+      "title": "Unit Test와 Integration Test: 의존성 경계로 구분하기",
+      "publishedAt": "2026-12-22T12:11:44.448747+09:00"
+    },
+    {
+      "id": "3.06",
+      "slug": "e2e-tests-value-and-limits",
+      "title": "E2E 테스트의 가치와 한계: 사용자 흐름의 마지막 결과 보기",
+      "publishedAt": "2026-12-22T12:11:44.449189+09:00"
+    },
+    {
+      "id": "3.07",
+      "slug": "playwright-selenium-selection-guide",
+      "title": "웹 UI 자동화: Playwright와 Selenium 선택 가이드",
+      "publishedAt": "2026-12-22T12:11:44.449369+09:00"
+    },
+    {
+      "id": "3.08",
+      "slug": "appium-adb-mobile-automation-boundaries",
+      "title": "모바일 자동화: Appium과 ADB의 역할을 나누는 방법",
+      "publishedAt": "2026-12-22T12:11:44.449550+09:00"
+    },
+    {
+      "id": "3.09",
+      "slug": "image-ui-testing-coordinate-design",
+      "title": "이미지 기반 UI 테스트: 좌표와 의미를 함께 검증하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.449892+09:00"
+    },
+    {
+      "id": "3.10",
+      "slug": "visual-regression-baseline-governance",
+      "title": "Visual Regression Testing: 기준 이미지와 변경 승인 설계",
+      "publishedAt": "2026-12-22T12:11:44.450127+09:00"
+    },
+    {
+      "id": "3.11",
+      "slug": "api-testing-observation-basics",
+      "title": "API 테스트의 기본 원리: 응답과 상태 변화를 함께 확인하기",
+      "publishedAt": "2026-12-22T12:11:44.450310+09:00"
+    },
+    {
+      "id": "3.12",
+      "slug": "rest-api-state-transition-design",
+      "title": "REST API 테스트 설계: 자원과 상태 전이에서 출발하기",
+      "publishedAt": "2026-12-22T12:11:44.450485+09:00"
+    },
+    {
+      "id": "3.13",
+      "slug": "api-schema-dialect-validation",
+      "title": "API 스키마 검증: 판본과 업무 규칙의 경계를 정하기",
+      "publishedAt": "2026-12-22T12:11:44.450702+09:00"
+    },
+    {
+      "id": "3.14",
+      "slug": "contract-testing-consumer-provider-guide",
+      "title": "Contract Testing: 소비자와 제공자의 계약을 검증하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.450880+09:00"
+    },
+    {
+      "id": "3.15",
+      "slug": "mock-stub-test-double-boundaries",
+      "title": "Mock과 Stub: 테스트 대역이 증명하는 범위 정하기",
+      "publishedAt": "2026-12-22T12:11:44.451049+09:00"
+    },
+    {
+      "id": "3.16",
+      "slug": "ci-cd-test-gate-design",
+      "title": "CI/CD와 테스트 자동화: 실패와 미실행을 구분하는 게이트 설계",
+      "publishedAt": "2026-12-22T12:11:44.451258+09:00"
+    },
+    {
+      "id": "3.17",
+      "slug": "flaky-test-diagnosis-retry-policy",
+      "title": "Flaky Test: 재시도보다 원인 분리를 먼저 설계하기",
+      "publishedAt": "2026-12-22T12:11:44.451609+09:00"
+    },
+    {
+      "id": "3.18",
+      "slug": "automation-code-maintenance-design",
+      "title": "테스트 자동화 코드 유지보수: 변경 원인에 맞춰 경계 정하기",
+      "publishedAt": "2026-12-22T12:11:44.451784+09:00"
+    },
+    {
+      "id": "3.19",
+      "slug": "test-environment-reproducibility-design",
+      "title": "테스트 환경과 인프라: 재현 가능한 실행 명세 만들기",
+      "publishedAt": "2026-12-22T12:11:44.451957+09:00"
+    },
+    {
+      "id": "3.20",
+      "slug": "automated-results-release-evidence",
+      "title": "자동 테스트 결과를 품질 판단에 활용하는 방법",
+      "publishedAt": "2026-12-22T12:11:44.452133+09:00"
+    },
+    {
+      "id": "3.21",
+      "slug": "choose-first-ten-automations",
+      "title": "반복 테스트 30개 중 어떤 10개를 먼저 자동화할까?",
+      "publishedAt": "2026-12-22T07:59:50.330884+09:00"
+    },
+    {
+      "id": "3.22",
+      "slug": "ai-mobile-automation-tool-comparison-protocol",
+      "title": "AI 모바일 자동화 도구 비교: Midscene.js·Mobile MCP·agent-device 평가 설계",
+      "publishedAt": "2026-12-22T12:11:44.452415+09:00"
+    },
+    {
+      "id": "3.23",
+      "slug": "automation-success-validation-success",
+      "title": "자동화 성공률과 실제 검증 성공률이 다른 이유",
+      "publishedAt": "2026-12-22T12:11:44.452926+09:00"
+    },
+    {
+      "id": "4.01",
+      "slug": "software-quality-in-ai-era",
+      "title": "AI 시대에 소프트웨어 품질은 어떻게 달라지는가?",
+      "publishedAt": "2026-12-22T12:11:44.453488+09:00"
+    },
+    {
+      "id": "4.02",
+      "slug": "qa-engineer-role-with-ai",
+      "title": "AI는 QA 엔지니어를 대체할 수 있는가? 판단할 일을 나누는 방법",
+      "publishedAt": "2026-12-22T12:11:44.453866+09:00"
+    },
+    {
+      "id": "4.04",
+      "slug": "ai-requirements-analysis-method",
+      "title": "AI를 활용한 요구사항 분석: 원문과 해석을 분리하는 방법",
+      "publishedAt": "2026-12-22T12:11:44.454111+09:00"
+    },
+    {
+      "id": "4.06",
+      "slug": "ai-test-data-generation-design",
+      "title": "AI를 활용한 테스트 데이터 생성: 제약과 정답을 먼저 설계하기",
+      "publishedAt": "2026-12-22T12:11:44.454461+09:00"
+    },
+    {
+      "id": "4.07",
+      "slug": "ai-defect-analysis-evidence",
+      "title": "AI를 활용한 결함 분석: 원인 후보를 증거로 좁히기",
+      "publishedAt": "2026-12-22T12:11:44.454795+09:00"
+    },
+    {
+      "id": "4.08",
+      "slug": "multimodal-ai-ui-validation-plan",
+      "title": "멀티모달 AI를 활용한 UI 검증: 시각 판단과 측정을 나누기",
+      "publishedAt": "2026-12-22T12:11:44.455028+09:00"
+    },
+    {
+      "id": "4.09",
+      "slug": "ai-test-automation-evidence-design",
+      "title": "AI 기반 테스트 자동화: 실행과 판정을 연결하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.455249+09:00"
+    },
+    {
+      "id": "4.10",
+      "slug": "ai-agent-exploratory-testing-charter",
+      "title": "AI 에이전트 기반 탐색적 테스트: 탐색 차터와 관찰 기록 설계",
+      "publishedAt": "2026-12-22T12:11:44.455514+09:00"
+    },
+    {
+      "id": "4.11",
+      "slug": "multi-agent-qa-process-contracts",
+      "title": "멀티 에이전트 기반 QA 프로세스: 역할보다 전달 계약을 설계하기",
+      "publishedAt": "2026-12-22T12:11:44.455714+09:00"
+    },
+    {
+      "id": "4.12",
+      "slug": "rag-quality-knowledge-system-design",
+      "title": "RAG를 활용한 품질 지식 시스템: 검색과 답변을 따로 평가하기",
+      "publishedAt": "2026-12-22T12:11:44.455908+09:00"
+    },
+    {
+      "id": "4.13",
+      "slug": "ontology-software-quality-management",
+      "title": "온톨로지를 활용한 소프트웨어 품질 관리: 관계와 규칙의 경계",
+      "publishedAt": "2026-12-22T12:11:44.456124+09:00"
+    },
+    {
+      "id": "4.14",
+      "slug": "project-quality-risk-prediction-plan",
+      "title": "프로젝트 데이터 기반 품질 리스크 예측: 누출 없는 평가 계획",
+      "publishedAt": "2026-12-22T12:11:44.456298+09:00"
+    },
+    {
+      "id": "4.15",
+      "slug": "llm-application-quality-characteristics",
+      "title": "LLM 애플리케이션의 품질 특성: 답변 밖의 조건까지 평가하기",
+      "publishedAt": "2026-12-22T12:11:44.456477+09:00"
+    },
+    {
+      "id": "4.16",
+      "slug": "ai-response-accuracy-consistency-evaluation",
+      "title": "AI 응답의 정확성과 일관성을 평가하는 방법",
+      "publishedAt": "2026-12-22T12:11:44.456712+09:00"
+    },
+    {
+      "id": "4.17",
+      "slug": "llm-evaluation-framework-design",
+      "title": "LLM Evaluation 프레임워크 설계: 데이터·실행·판정을 분리하기",
+      "publishedAt": "2026-12-22T12:11:44.456893+09:00"
+    },
+    {
+      "id": "4.18",
+      "slug": "ai-agent-reliability-verification-plan",
+      "title": "AI 에이전트의 신뢰성 검증: 상태 전이와 복구를 평가하기",
+      "publishedAt": "2026-12-22T12:11:44.457076+09:00"
+    },
+    {
+      "id": "4.19",
+      "slug": "ai-safety-evaluation-governance",
+      "title": "AI 레드팀과 안전성 평가: 방어 검토의 범위와 증거 설계",
+      "publishedAt": "2026-12-22T12:11:44.457257+09:00"
+    },
+    {
+      "id": "4.20",
+      "slug": "software-quality-engineering-ai-outlook",
+      "title": "AI 시대의 소프트웨어 품질 엔지니어링 전망: 검증할 가설로 정리하기",
+      "publishedAt": "2026-12-22T12:11:44.457445+09:00"
+    },
+    {
+      "id": "4.21",
+      "slug": "ai-self-verification-trap",
+      "title": "AI가 요구사항과 코드와 테스트를 함께 만들 때 생기는 자기검증의 함정",
+      "publishedAt": "2026-12-22T07:59:50.331112+09:00"
+    },
+    {
+      "id": "4.22",
+      "slug": "rag-and-ontology-quality-questions",
+      "title": "사내 RAG와 온톨로지는 품질 질문에 어떻게 다르게 답하는가?",
+      "publishedAt": "2026-12-22T07:59:50.331420+09:00"
+    },
+    {
+      "id": "4.23",
+      "slug": "trust-agent-completion-reports",
+      "title": "에이전트의 작업 완료 보고를 신뢰할 수 있는 조건",
+      "publishedAt": "2026-12-22T07:59:50.332503+09:00"
+    },
+    {
+      "id": "5.01",
+      "slug": "functional-nonfunctional-quality-difference",
+      "title": "기능 품질과 비기능 품질의 차이: 같은 흐름을 다른 조건으로 보기",
+      "publishedAt": "2026-12-22T12:11:44.457789+09:00"
+    },
+    {
+      "id": "5.02",
+      "slug": "iso-25010-quality-model-application",
+      "title": "ISO/IEC 25010:2023 소프트웨어 품질 모델을 요구사항에 활용하기",
+      "publishedAt": "2026-12-22T12:11:44.458079+09:00"
+    },
+    {
+      "id": "5.03",
+      "slug": "define-nonfunctional-requirements",
+      "title": "비기능 요구사항을 정의하는 방법: 조건·측정·책임을 한 문장에",
+      "publishedAt": "2026-12-22T12:11:44.458318+09:00"
+    },
+    {
+      "id": "5.04",
+      "slug": "performance-testing-principles-plan",
+      "title": "성능 테스트의 기본 원리: 측정 전에 질문을 정하기",
+      "publishedAt": "2026-12-22T12:11:44.458584+09:00"
+    },
+    {
+      "id": "5.05",
+      "slug": "load-stress-soak-testing-design",
+      "title": "부하·스트레스·내구성 테스트: 목적에 따라 부하 곡선을 고르기",
+      "publishedAt": "2026-12-22T12:11:44.458769+09:00"
+    },
+    {
+      "id": "5.06",
+      "slug": "performance-test-scenario-design",
+      "title": "성능 테스트 시나리오 설계: 사용자 흐름을 부하 모델로 바꾸기",
+      "publishedAt": "2026-12-22T12:11:44.458962+09:00"
+    },
+    {
+      "id": "5.07",
+      "slug": "latency-throughput-concurrency-explained",
+      "title": "응답 시간·처리량·동시 사용자: 단위가 다른 지표를 함께 읽기",
+      "publishedAt": "2026-12-22T12:11:44.459145+09:00"
+    },
+    {
+      "id": "5.08",
+      "slug": "core-web-vitals-measurement-plan",
+      "title": "웹 성능과 Core Web Vitals: LCP·INP·CLS 측정 계획",
+      "publishedAt": "2026-12-22T12:11:44.459395+09:00"
+    },
+    {
+      "id": "5.09",
+      "slug": "mobile-app-performance-resource-plan",
+      "title": "모바일 앱 성능과 리소스 사용량: 실기기 측정 계획",
+      "publishedAt": "2026-12-22T12:11:44.459576+09:00"
+    },
+    {
+      "id": "5.10",
+      "slug": "defensive-software-security-testing-basics",
+      "title": "소프트웨어 보안 테스트의 기본: 허가된 방어 점검 계획",
+      "publishedAt": "2026-12-22T12:11:44.459757+09:00"
+    },
+    {
+      "id": "5.11",
+      "slug": "owasp-top-ten-defensive-verification-plan",
+      "title": "OWASP Top 10:2025 기반 보안 검토 계획",
+      "publishedAt": "2026-12-22T12:11:44.459935+09:00"
+    },
+    {
+      "id": "5.12",
+      "slug": "authorized-security-assessment-governance",
+      "title": "취약점 분석과 침투 테스트: 발주·허가·결과 검토의 기준",
+      "publishedAt": "2026-12-22T12:11:44.460208+09:00"
+    },
+    {
+      "id": "5.13",
+      "slug": "privacy-data-quality-design",
+      "title": "개인정보 보호와 데이터 품질: 덜 모으고도 검증 가능한 구조",
+      "publishedAt": "2026-12-22T12:11:44.460463+09:00"
+    },
+    {
+      "id": "5.14",
+      "slug": "usability-testing-task-design",
+      "title": "사용성 테스트: 화면 취향을 업무 성공의 관찰로 바꾸기",
+      "publishedAt": "2026-12-22T12:11:44.460705+09:00"
+    },
+    {
+      "id": "5.15",
+      "slug": "web-mobile-accessibility-testing-plan",
+      "title": "웹·모바일 접근성 테스트: WCAG 2.2와 실제 사용 조건 연결하기",
+      "publishedAt": "2026-12-22T12:11:44.460972+09:00"
+    },
+    {
+      "id": "5.16",
+      "slug": "compatibility-testing-environment-matrix",
+      "title": "호환성 테스트: 환경 조합을 위험으로 줄이는 방법",
+      "publishedAt": "2026-12-22T12:11:44.461210+09:00"
+    },
+    {
+      "id": "5.17",
+      "slug": "resilience-recovery-testing-plan",
+      "title": "장애 복구와 회복탄력성 테스트: 다시 켜지는 것 이상의 조건",
+      "publishedAt": "2026-12-22T12:11:44.461388+09:00"
+    },
+    {
+      "id": "5.18",
+      "slug": "reliability-availability-evaluation-design",
+      "title": "신뢰성과 가용성 평가: 성공 사건과 관찰 기간을 정의하기",
+      "publishedAt": "2026-12-22T12:11:44.461571+09:00"
+    },
+    {
+      "id": "5.19",
+      "slug": "software-maintainability-evaluation-plan",
+      "title": "소프트웨어 유지보수성 평가: 코드 점수를 변경 과제로 확인하기",
+      "publishedAt": "2026-12-22T12:11:44.461759+09:00"
+    },
+    {
+      "id": "5.20",
+      "slug": "nonfunctional-quality-evaluation-system",
+      "title": "비기능 품질 평가 체계 구축: 요구·증거·출시 기준 연결하기",
+      "publishedAt": "2026-12-22T12:11:44.461946+09:00"
+    },
+    {
+      "id": "5.21",
+      "slug": "verify-document-issue-migration",
+      "title": "문서·이슈 관리 시스템 이관의 데이터 무결성을 검증하는 방법",
+      "publishedAt": "2026-12-22T07:59:50.332711+09:00"
+    },
+    {
+      "id": "5.22",
+      "slug": "screen-mirroring-ui-measurement-conditions",
+      "title": "화면 미러링에서 해상도·배율·폰트가 UI 검증에 미치는 영향",
+      "publishedAt": "2026-12-22T12:11:44.462198+09:00"
+    },
+    {
+      "id": "5.23",
+      "slug": "ai-security-findings-evidence-review",
+      "title": "AI 보안 테스트의 발견 주장과 확인된 문제를 구분하는 방법",
+      "publishedAt": "2026-12-22T12:11:44.462372+09:00"
+    },
+    {
+      "id": "6.01",
+      "slug": "why-qrel-quality-evidence-design",
+      "title": "QREL을 개발하는 이유: 품질 판단의 근거를 연결하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.462633+09:00"
+    },
+    {
+      "id": "6.02",
+      "slug": "qrel-existing-tool-gaps-evaluation",
+      "title": "기존 QA 도구의 한계와 QREL: 불편을 요구로 바꾸는 검토안",
+      "publishedAt": "2026-12-22T12:11:44.462943+09:00"
+    },
+    {
+      "id": "6.03",
+      "slug": "qrel-integrated-platform-design-principles",
+      "title": "통합 AI QA 플랫폼 QREL: 판단 근거를 보존하는 설계 원칙",
+      "publishedAt": "2026-12-22T12:11:44.463143+09:00"
+    },
+    {
+      "id": "6.04",
+      "slug": "qrel-system-architecture-design-boundaries",
+      "title": "QREL 시스템 아키텍처: 설계안과 검증 경계",
+      "publishedAt": "2026-12-22T12:11:44.463367+09:00"
+    },
+    {
+      "id": "6.05",
+      "slug": "qrel-quality-data-model-design",
+      "title": "QREL QA 데이터 모델: 버전과 실행 이력을 분리하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.463554+09:00"
+    },
+    {
+      "id": "6.06",
+      "slug": "qrel-requirement-test-traceability-design",
+      "title": "QREL 요구사항·테스트 추적성: 링크보다 버전과 근거를 연결하기",
+      "publishedAt": "2026-12-22T12:11:44.463735+09:00"
+    },
+    {
+      "id": "6.07",
+      "slug": "qrel-ai-test-case-generator-design",
+      "title": "QREL AI 테스트 케이스 생성기: 입력 계약과 검토 기준 설계",
+      "publishedAt": "2026-12-22T12:11:44.463910+09:00"
+    },
+    {
+      "id": "6.08",
+      "slug": "qrel-test-case-quality-rubric-design",
+      "title": "QREL 테스트 케이스 품질 평가: 점수보다 결함 유형을 드러내는 설계",
+      "publishedAt": "2026-12-22T12:11:44.464126+09:00"
+    },
+    {
+      "id": "6.09",
+      "slug": "qrel-cockpit-mobile-environment-design",
+      "title": "QREL Cockpit: 모바일 검증 환경의 관찰·실행 경계 설계",
+      "publishedAt": "2026-12-22T12:11:44.464307+09:00"
+    },
+    {
+      "id": "6.10",
+      "slug": "qrel-device-control-mirroring-design",
+      "title": "모바일 디바이스 제어와 미러링: 입력·프레임·증거의 연결 설계",
+      "publishedAt": "2026-12-22T12:11:44.464489+09:00"
+    },
+    {
+      "id": "6.11",
+      "slug": "qrel-ui-size-spacing-measurement",
+      "title": "UI 컴포넌트의 크기와 간격 측정: QREL Cockpit 검증 설계",
+      "publishedAt": "2026-12-22T07:59:50.331684+09:00"
+    },
+    {
+      "id": "6.12",
+      "slug": "qrel-design-spec-screen-comparison-design",
+      "title": "디자인 명세와 실제 화면 비교: QREL의 검증 입력 설계",
+      "publishedAt": "2026-12-22T12:11:44.464883+09:00"
+    },
+    {
+      "id": "6.13",
+      "slug": "qrel-multimodal-screen-analysis-design",
+      "title": "QREL 멀티모달 화면 분석: 관찰과 추론을 분리하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.465129+09:00"
+    },
+    {
+      "id": "6.14",
+      "slug": "qrel-api-validation-system-design",
+      "title": "QREL API 자동 검증 시스템: 계약·상태·증거를 연결하는 설계안",
+      "publishedAt": "2026-12-22T12:11:44.465413+09:00"
+    },
+    {
+      "id": "6.15",
+      "slug": "qrel-project-tool-integration-design",
+      "title": "프로젝트 관리 도구와 QREL: 원문·권한·변경을 보존하는 연동 설계",
+      "publishedAt": "2026-12-22T12:11:44.465741+09:00"
+    },
+    {
+      "id": "6.16",
+      "slug": "qrel-quality-risk-analysis-design",
+      "title": "QREL 품질 리스크 분석: 신호와 판단을 구분하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.466054+09:00"
+    },
+    {
+      "id": "6.17",
+      "slug": "qrel-quality-dashboard-decision-design",
+      "title": "QREL 품질 대시보드: 지표를 다음 판단에 연결하는 설계",
+      "publishedAt": "2026-12-22T12:11:44.466229+09:00"
+    },
+    {
+      "id": "6.18",
+      "slug": "qrel-autonomous-qa-agent-design",
+      "title": "자율적인 QA 에이전트 설계: QREL의 권한·종료·증거 계약",
+      "publishedAt": "2026-12-22T12:11:44.466401+09:00"
+    },
+    {
+      "id": "6.19",
+      "slug": "verify-qrel-quality-design",
+      "title": "QREL 자체의 품질을 검증하는 방법: 검증 도구의 판정을 시험하기",
+      "publishedAt": "2026-12-22T12:11:44.466578+09:00"
+    },
+    {
+      "id": "6.20",
+      "slug": "qrel-unverified-boundaries-next-tests",
+      "title": "QREL 개발의 미검증 경계와 다음 검증: 한계를 기록하는 방법",
+      "publishedAt": "2026-12-22T12:11:44.466752+09:00"
+    },
+    {
+      "id": "6.21",
+      "slug": "qrel-analysis-design-execution-verdict",
+      "title": "QREL의 요구사항 분석·테스트 설계·실행·판정 분리 아키텍처",
+      "publishedAt": "2026-12-22T07:59:50.332197+09:00"
+    },
+    {
+      "id": "6.22",
+      "slug": "electron-rust-qa-app-benchmark-plan",
+      "title": "Electron에서 Rust로 전환하면 QA 자동화 앱은 얼마나 빨라질까? 비교 실험 설계",
+      "publishedAt": "2026-12-22T12:11:44.467015+09:00"
+    },
+    {
+      "id": "6.23",
+      "slug": "qrel-software-validation-platform-hypothesis",
+      "title": "QREL을 Software Validation Platform으로 발전시킬 수 있을까? 제품 가설과 검증 기준",
+      "publishedAt": "2026-12-22T12:11:44.467318+09:00"
+    }
+  ]
+}

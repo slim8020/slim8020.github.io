@@ -1,0 +1,45 @@
+{
+  "slug": "authorized-security-assessment-governance",
+  "status": "published",
+  "title": "취약점 분석과 침투 테스트: 발주·허가·결과 검토의 기준",
+  "description": "전문 보안 평가는 대상·권한·금지 행위·중단·증거 취급을 계약과 계획으로 명확히 해야 합니다. 이 글은 공격 수행 방법 대신 의뢰자와 검토자가 확인할 방어적 거버넌스를 설명합니다.",
+  "category": "non-functional-quality",
+  "topics": [
+    "보안 평가 의뢰",
+    "허가",
+    "결과 검토"
+  ],
+  "platforms": [
+    "플랫폼 공통"
+  ],
+  "articleType": "concept",
+  "audience": "소프트웨어 품질 기준과 검증 계획을 수립하는 QA·개발·제품 담당자",
+  "question": "전문 보안 평가를 맡길 때 범위와 결과를 어떻게 검토할까?",
+  "summary": "전문 보안 평가는 대상·권한·금지 행위·중단·증거 취급을 계약과 계획으로 명확히 해야 합니다. 이 글은 공격 수행 방법 대신 의뢰자와 검토자가 확인할 방어적 거버넌스를 설명합니다.",
+  "scope": "공개 원문을 참고한 개념·검증 설계 안내입니다. 사례와 수치는 가상이며 실제 실험·사용자 조사·성능 측정·제품 구현 성과를 보고하지 않습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "공식 출처의 공개 범위와 주장 대응, 가상 입력·기대 결과, 체크리스트·한계 및 실제 수행과 제안 구분을 AI로 자체 검토했습니다. 사람 검토·실행 검증은 수행하지 않았습니다. 최종 원고는 다른 AI 에이전트가 정의·가상 기대 결과·계산·출처 및 구현 상태 표현을 교차 검토했습니다."
+  },
+  "reviewedAt": "2026-12-22T12:11:44.460204+09:00",
+  "publishedAt": "2026-12-22T12:11:44.460208+09:00",
+  "sources": [
+    {
+      "title": "OWASP — Application Security Verification Standard 5.0.0",
+      "url": "https://asvs.owasp.org/",
+      "accessedAt": "2026-12-21",
+      "supports": "웹 애플리케이션 보안 요구사항의 검증 기준 및 공개 버전. 본문은 허가된 방어 점검의 설계입니다."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "공식 원문 확인, 개념 글 작성, 가상 예시·검토표 설계와 문장·구조 자체 검토를 AI로 수행했습니다. 제품 실행·측정 및 사람 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "quality-starts-with-risk"
+  ],
+  "assets": []
+}

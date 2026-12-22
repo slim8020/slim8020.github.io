@@ -1,0 +1,53 @@
+{
+  "slug": "playwright-selenium-selection-guide",
+  "status": "published",
+  "title": "웹 UI 자동화: Playwright와 Selenium 선택 가이드",
+  "description": "웹 자동화 도구를 브라우저 범위와 팀의 유지 조건으로 어떻게 비교할까요?",
+  "category": "automation-api",
+  "topics": [
+    "Playwright",
+    "Selenium",
+    "웹 UI 자동화"
+  ],
+  "platforms": [
+    "웹",
+    "모바일 웹"
+  ],
+  "articleType": "concept",
+  "audience": "자동화·품질 검증의 범위와 근거를 설계하는 개발자·QA·제품 담당자",
+  "question": "웹 자동화 도구를 브라우저 범위와 팀의 유지 조건으로 어떻게 비교할까요?",
+  "summary": "Playwright와 Selenium은 웹 UI 자동화의 후보이지만 팀의 언어·브라우저·기존 실행 환경에 따라 선택 기준이 달라집니다. 도구의 이름만 보고 더 빠르거나 더 안정적이라고 결론 내릴 수 없습니다. 동일한 사용자 흐름과 환경에서 필요한 기능을 확인하는 비교 설계부터 시작하는 것이 좋습니다.",
+  "scope": "실행 실습이 아닌 개념·설계 안내입니다. 가상 입력과 예상 결과를 사용하며 도구 직접 실행·비교 측정 및 QREL의 현재 구현 상태는 검증하지 않았습니다.",
+  "author": "noleunja-lab",
+  "reviewer": {
+    "name": "Codex (AI)",
+    "mode": "ai",
+    "scope": "연결한 공식 원문과 기술 주장 대조, 가상 입력·예상 결과의 일관성, 실행·구현 사실과 설계 제안의 구분 및 HTML·메타데이터 자체 검토 최종 원고는 다른 AI 에이전트가 정의·가상 기대 결과·계산·출처 및 구현 상태 표현을 교차 검토했습니다."
+  },
+  "reviewedAt": "2026-12-22T12:11:44.449365+09:00",
+  "publishedAt": "2026-12-22T12:11:44.449369+09:00",
+  "sources": [
+    {
+      "title": "Selenium — WebDriver",
+      "url": "https://www.selenium.dev/documentation/webdriver/",
+      "accessedAt": "2026-12-21",
+      "supports": "WebDriver의 브라우저 제어와 WebDriver BiDi에 대한 설명."
+    },
+    {
+      "title": "Playwright — Best Practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "accessedAt": "2026-12-21",
+      "supports": "사용자에게 보이는 동작·격리·안정적인 locator에 관한 공식 권고."
+    }
+  ],
+  "aiAssistance": {
+    "used": true,
+    "tasks": "로드맵에 따른 개념 원고 작성, 공식 원문 확인, 가상 예시·점검 기록 설계와 자체 교정. 도구 실험·벤치마크 및 사람의 검토는 수행하지 않았습니다.",
+    "humanReview": null
+  },
+  "relatedArticles": [
+    "validation-in-ai-development",
+    "test-automation-priorities"
+  ],
+  "assets": []
+}
