@@ -92,6 +92,7 @@ details > p { font-size:16px; line-height:1.9; color:var(--slate); padding-botto
 .site-footer { border-top:1px solid var(--line); padding-block:36px; }
 .footer-inner { display:flex; flex-wrap:wrap; align-items:center; gap:22px 36px; }
 .footer-inner > p { font-size:13px; color:var(--slate); }
+.footer-contact a { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); }
 .footer-inner nav { margin-left:auto; font-size:13px; gap:24px; }
 .error-page { min-height:65vh; padding-block:80px; }
 .error-page p { font-size:18px; color:var(--slate); margin-block:24px; }
