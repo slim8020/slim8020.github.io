@@ -446,12 +446,12 @@ class Site:
 <body><a class="skip-link" href="#main">%(skip)s</a>%(banner)s
 <header class="site-header"><div class="container header-inner">%(brand)s<nav aria-label="%(main_nav)s">%(links)s</nav></div></header>
 <main id="main" tabindex="-1">%(body)s</main>
-<footer class="site-footer"><div class="container footer-inner"><div>%(brand)s<p>%(tagline)s</p></div><nav aria-label="%(footer_nav)s"><a href="%(feed)s">RSS</a><a href="%(homepage)s">noleunja.com ↗</a></nav><p class="footer-note">Software Quality Engineering<br>%(footer_note)s</p></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><div>%(brand)s<p>%(tagline)s</p></div><nav aria-label="%(footer_nav)s"><a href="%(feed)s">RSS</a>%(youtube)s<a href="%(homepage)s">noleunja.com ↗</a></nav><p class="footer-note">Software Quality Engineering<br>%(footer_note)s</p></div></footer>
 %(analytics)s</body></html>''' % {
             'title': esc(title), 'description': esc(description), 'robots': robots, 'canonical': canonical, 'alternates': alternates,
             'schema': structured, 'brand': brand(t), 'links': ''.join(links), 'body': body, 'banner': banner,
             'url': esc(self.canonical(path)), 'ogtype': 'article' if schema and any(node.get('@type') == 'BlogPosting' for node in schema.get('@graph', [])) else 'website',
-            'homepage': esc(self.settings['homepage']), 'analytics': analytics, 'lang': t['html'], 'locale': t['locale'], 'name': esc(t['name']),
+            'homepage': esc(self.settings['homepage']), 'analytics': analytics, 'youtube': '<a href="%s">YouTube</a>' % esc(self.settings['youtube']) if self.settings.get('youtube') else '', 'lang': t['html'], 'locale': t['locale'], 'name': esc(t['name']),
             'feed': self.p('/feed.xml'), 'skip': esc(t['skip']), 'main_nav': esc(t['main_nav']), 'footer_nav': esc(t['footer_nav']),
             'tagline': esc(t['tagline']), 'footer_note': esc(t['footer_note']),
         }
@@ -499,7 +499,7 @@ class Site:
         home = self.base + self.p('/')
         schema = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'WebSite', '@id': home + '#website', 'name': t['name'], 'alternateName': '노른자랩' if self.prefix else 'NOLEUNJA LAB', 'url': home, 'inLanguage': t['inLanguage']},
-            {'@type': 'Organization', '@id': self.base + '/#organization', 'name': '노른자랩', 'alternateName': 'NOLEUNJA LAB', 'url': self.settings['homepage']},
+            {'@type': 'Organization', '@id': self.base + '/#organization', 'name': '노른자랩', 'alternateName': 'NOLEUNJA LAB', 'url': self.settings['homepage'], 'sameAs': [self.settings[k] for k in ('youtube',) if self.settings.get(k)]},
         ]}
         self.layout(self.p('/'), t['home_title'], self.settings['description'], hero + topic_strip + editorial + latest + topic_grid, schema=schema, noindex=not self.articles)
 

@@ -39,6 +39,7 @@ class HomepageTests(unittest.TestCase):
             self.assertIn('href="/?lang=ko"', english)
             for html_page in (page, english):
                 self.assertIn('href="mailto:noleunja.lab@gmail.com"', html_page)
+                self.assertIn('href="https://www.youtube.com/@noleunja-lab"', html_page)
             self.assertIn('noindex', (output / '404.html').read_text())
             headers = (output / '_headers').read_text()
             self.assertIn('https://:project.pages.dev/*', headers)
