@@ -1,0 +1,18 @@
+{
+  "slug": "understanding-tmmi-for-improvement",
+  "title": "Using TMMi as a Reference for Improving Quality Maturity",
+  "description": "TMMi is a model for examining test process improvement in a structured way. Rather than adding documents to chase a level number, use it as a reference for diagnosing recurring problems and choosing the improvements and evidence you need.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Using TMMi as a Reference for Improving Quality Maturity",
+  "summary": "TMMi is a model for examining test process improvement in a structured way. Rather than adding documents to chase a level number, use it as a reference for diagnosing recurring problems and choosing the improvements and evidence you need.",
+  "scope": "A conceptual guide and application design for using TMMi as a reference for improving quality maturity. Hypothetical examples are not actual execution or measurement results, and the article makes no claims about adoption outcomes in any organization.",
+  "topics": [
+    "Using TMMi as a reference for improving quality maturity"
+  ],
+  "sources": [
+    {
+      "title": "TMMi Foundation — TMMi Model — TMMi Model",
+      "supports": "TMMi is a test process improvement model. The specific hypothetical policies, procedures, and checklists are proposals in this article and are not evidence of real-world effectiveness."
+    }
+  ]
+}

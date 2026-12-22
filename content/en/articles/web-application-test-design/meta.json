@@ -1,0 +1,18 @@
+{
+  "slug": "web-application-test-design",
+  "title": "Splitting Web Application Testing into Business, Browser, and Accessibility",
+  "description": "Web testing should set the core business outcomes as a common standard, then check differences in browser, input, session, and screen conditions. Connect accessibility and error recovery to real usage flows, and record the sample scope clearly.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Splitting Web Application Testing into Business, Browser, and Accessibility",
+  "summary": "Web testing should set the core business outcomes as a common standard, then check differences in browser, input, session, and screen conditions. Connect accessibility and error recovery to real usage flows, and record the sample scope clearly.",
+  "scope": "Conceptual guidance and application design on splitting web application testing into business, browser, and accessibility. Hypothetical examples are not actual execution or measurement results, and no claims are made about organizational adoption outcomes.",
+  "topics": [
+    "Splitting Web Application Testing into Business, Browser, and Accessibility"
+  ],
+  "sources": [
+    {
+      "title": "W3C — WCAG 2.2 — Success Criteria and Conformance Scope",
+      "supports": "WCAG provides web accessibility success criteria. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of proven effect."
+    }
+  ]
+}

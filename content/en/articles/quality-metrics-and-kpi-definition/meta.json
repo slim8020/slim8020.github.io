@@ -1,0 +1,13 @@
+{
+  "slug": "quality-metrics-and-kpi-definition",
+  "title": "Designing Quality Metrics and KPIs Around Denominators, Actions, and Limits",
+  "description": "For a quality metric, first decide which decision the number is meant to change, and state the denominator, period, and status definitions explicitly. Ticket data can be a signal of risk, but it does not automatically prove product quality or predict future failures.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Designing quality metrics and KPIs around denominators, actions, and limits",
+  "summary": "For a quality metric, first decide which decision the number is meant to change, and state the denominator, period, and status definitions explicitly. Ticket data can be a signal of risk, but it does not automatically prove product quality or predict future failures.",
+  "scope": "This is a conceptual guide and application design on designing quality metrics and KPIs around denominators, actions, and limits. The hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes at any organization.",
+  "topics": ["Designing quality metrics and KPIs around denominators, actions, and limits"],
+  "sources": [
+    {"title": "ISTQB® CTFL v4.0.1 authors (2024) — 5.3.1", "supports": "Test progress is monitored with a variety of metrics. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of demonstrated effectiveness."}
+  ]
+}

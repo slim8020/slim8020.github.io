@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-existing-tool-gaps-evaluation",
+  "title": "Limits of Existing QA Tools and QREL: A Proposal for Turning Pain Points into Requirements",
+  "description": "What should you confirm before using the pain points of an existing tool as grounds for switching products?",
+  "audience": "Developers, QA engineers, and product owners who define the scope and evidence of automated and quality validation",
+  "question": "What should you confirm before using the pain points of an existing tool as grounds for switching products?",
+  "summary": "Before changing tools, you must first separate missing product features from problems in how the team uses the tool, its permissions, configuration, and data. An impression that an existing tool does not solve the problem cannot establish the need for a new platform. QREL's alternative hypothesis starts by confirming concretely what is blocked in current work.",
+  "scope": "This is conceptual and design guidance, not a hands-on execution tutorial. It uses hypothetical inputs and expected results, and it did not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "QREL",
+    "Tool evaluation",
+    "Requirements analysis"
+  ],
+  "sources": [
+    {
+      "title": "Atlassian — Jira Cloud REST API v3 Introduction",
+      "supports": "Cloud v3 authentication, permissions, pagination, and document format. Do not assume the same contract applies to Data Center."
+    }
+  ]
+}

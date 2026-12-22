@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> Test levels are an axis of the object under test and the scope of integration, and test types are an axis of the purpose of checking, such as functional or non-functional. Since several types can be performed at the same level, plan the two axes side by side.</p>
+<section id="section-1">
+<h2 id="section-1-title">A big test does not replace all the small ones</h2>
+<p>The relevant criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">Section 2.2 of the ISTQB® CTFL v4.0.1 syllabus (2024)</a>. Test levels and test types are distinct. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Checking the whole flow on the user screen does not tell you whether every calculation branch was exercised enough. Even when small rule tests pass, data can differ in real service integration. The reason to split levels is to explain different mismatches at each scope. Compare the perspectives of inside a component, between components, the complete system, integration with other systems, and user acceptance, and agree on the names your organization uses.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Write the purpose as a separate axis</h2>
+<p>Purposes such as functional correctness, response time, usability, and compatibility are not tied to a single level. For example, you can check processing delay at the component level or the correctness of an amount calculation at the system level. This article proposes putting levels in the table's rows and quality purposes in its columns, and marking where each key risk is checked. Also write whether the environment, data, and oracle differ per row. Not every empty cell is a mistake, but you should review whether an important risk is missing.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: the scope for checking an order amount</h2>
+<p>In a hypothetical order service, the discount calculation function checks boundaries and combinations of rules. At the integration of the order and coupon services, it checks usage state and duplicate requests, and at the whole-system level it compares the amount shown on screen with the saved result. From the acceptance perspective, you review whether the policy the business owner wants matches representative order examples. Response time needs its own load conditions and target, and you cannot say it is met just because functional tests pass. This example is not an actual implementation or execution result.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Do not judge the level by role name</h2>
+<p>Not everything a developer runs is a unit test, and not everything QA runs is a system test. The scope of what is checked depends on which object, test doubles, and environment were used. A test that used a fake payment response is not evidence that the real payment integration was checked. Record where it ran and its dependencies, and state what is real and what was mocked. The same test name can mean something different when its configuration changes.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Review duplication and omissions together</h2>
+<p>Rather than putting every combination of amount rules only into slow screen tests, you can check them thoroughly at a small scope and verify representative integration through the whole flow. However, which distribution is appropriate depends on the structure and the risk. Do not copy a fixed ratio. Compare the evidence each test uniquely provides. Whether you can narrow down the cause when it fails, and the maintenance cost, are also criteria. Not missing the levels affected by a change matters more than the sheer amount of execution.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Did you write levels and quality purposes as separate items?</li>
+<li>Did you state which dependencies are real and which are mocked?</li>
+<li>Can you see at which scope each important risk is checked?</li>
+</ul>
+<p>This article does not give detailed definitions of every level or a recommended test ratio for any particular architecture. The example scope alone cannot be used to judge the overall quality of an order service.</p></section>

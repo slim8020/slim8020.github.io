@@ -1,0 +1,20 @@
+{
+  "slug": "verify-qrel-quality-design",
+  "title": "How to Verify QREL's Own Quality: Testing the Verdicts of a Verification Tool",
+  "description": "Whether a verification tool runs commands well is separate from whether it judges product failures correctly. This article proposes a test design that evaluates QREL's requirement interpretation, execution, evidence, and verdicts against known answers and failure conditions.",
+  "audience": "QA, development, and product staff who want to connect product requirements with verification evidence",
+  "question": "What should QREL, which verifies products, be tested against as the correct answer?",
+  "summary": "Whether a verification tool runs commands well is separate from whether it judges product failures correctly. This article proposes a test design that evaluates QREL's requirement interpretation, execution, evidence, and verdicts against known answers and failure conditions.",
+  "scope": "Concept and design proposals with explicitly labeled hypothetical cases. No claims are made about actual organizational adoption results, predicted performance, or completion of the QREL implementation.",
+  "topics": [
+    "QREL quality",
+    "Test oracle",
+    "Evaluation design"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 Authors — Foundation Level Syllabus",
+      "supports": "Used as a reference, in the relevant sections, for the concepts of test analysis, planning, traceability, risk, and independence. The schedules, hypothetical cases, tables, and templates below are this article's application proposals and are not mandatory procedures of the standard."
+    }
+  ]
+}

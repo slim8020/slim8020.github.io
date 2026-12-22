@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-integrated-platform-design-principles",
+  "title": "QREL, an Integrated AI QA Platform: Design Principles That Preserve the Basis for Judgments",
+  "description": "When you integrate requirements and tests, how do you tell AI suggestions from confirmed judgments?",
+  "audience": "Developers, QA engineers, and product owners who define the scope and evidence of automated and quality validation",
+  "question": "When you integrate requirements and tests, how do you tell AI suggestions from confirmed judgments?",
+  "summary": "Designing an integrated QA platform does not end with gathering requirements, cases, runs, and verdicts on one screen. It must preserve the relationships before and after a change and who confirmed what. A data flow that distinguishes an expected value proposed by AI from a policy approved by the responsible person is one criterion for evaluating QREL.",
+  "scope": "This is conceptual and design guidance, not a hands-on execution tutorial. It uses hypothetical inputs and expected results, and it did not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "QREL",
+    "Integrated platform",
+    "Design principles"
+  ],
+  "sources": [
+    {
+      "title": "W3C — PROV-O Recommendation (2013)",
+      "supports": "A model that expresses provenance relationships among entities, activities, and agents. It is not evidence of a QREL implementation."
+    }
+  ]
+}

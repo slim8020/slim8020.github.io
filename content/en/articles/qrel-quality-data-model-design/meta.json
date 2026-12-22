@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-quality-data-model-design",
+  "title": "QREL QA Data Model: A Design That Separates Versions from Run History",
+  "description": "What identifiers and relationships do you need to store requirements, cases, runs, and verdicts?",
+  "audience": "Developers, QA engineers, and product owners who define the scope and evidence of automated and quality validation",
+  "question": "What identifiers and relationships do you need to store requirements, cases, runs, and verdicts?",
+  "summary": "A QA data model must identify requirements, cases, runs, and verdicts separately, and keep the relationships among versions and cycles distinct. If editing a case also changes the expected values of past runs, you can no longer reconstruct what a pass meant at the time. We propose a design that decides, before choosing a storage technology, which facts must be preserved and what the rules for change are.",
+  "scope": "This is conceptual and design guidance, not a hands-on execution tutorial. It uses hypothetical inputs and expected results, and it did not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "QREL",
+    "Data model",
+    "Version control"
+  ],
+  "sources": [
+    {
+      "title": "SQLite — Foreign Key Support",
+      "supports": "Referential integrity and the conditions for enabling foreign keys. It is not a statement of which storage QREL chose."
+    }
+  ]
+}

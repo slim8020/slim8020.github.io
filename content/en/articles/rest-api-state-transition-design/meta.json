@@ -1,0 +1,20 @@
+{
+  "slug": "rest-api-state-transition-design",
+  "title": "REST API Test Design: Starting from Resources and State Transitions",
+  "description": "Which test table should connect a REST API's methods to business states?",
+  "audience": "Developers, QA, and product owners who design the scope and rationale of automation and quality verification",
+  "question": "Which test table should connect a REST API's methods to business states?",
+  "summary": "If REST API testing is limited to a normal call per path, invalid state changes on the same resource are easy to miss. Write down in a table how creation, retrieval, and cancellation connect and which actions each state allows. The starting point is to consider the meaning of HTTP methods together with the product's transition policy without confusing the two.",
+  "scope": "A conceptual and design guide, not a hands-on execution walkthrough. It uses hypothetical inputs and expected results, and it did not run any tools directly, measure comparisons, or verify QREL's current implementation state.",
+  "topics": [
+    "REST",
+    "State transition",
+    "Idempotency"
+  ],
+  "sources": [
+    {
+      "title": "IETF — RFC 9110 HTTP Semantics",
+      "supports": "The meaning of HTTP methods, status codes, and idempotency. The business rules of the hypothetical order service are editorial examples."
+    }
+  ]
+}

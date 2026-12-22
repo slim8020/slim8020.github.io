@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-software-validation-platform-hypothesis",
+  "title": "Can QREL Grow into a Software Validation Platform? Product Hypotheses and Validation Criteria",
+  "description": "To widen from an execution tool to a validation platform, you need to confirm user value that connects requirement fitness, result evidence, and risk judgment. This article separates the feature roadmap from actual implementation and market demand, and proposes hypotheses to evaluate with a small PoC and product discovery.",
+  "audience": "QA engineers, developers, and product owners who want to connect product requirements with validation evidence",
+  "question": "What should be used to validate QREL's Software Validation Platform direction?",
+  "summary": "To widen from an execution tool to a validation platform, you need to confirm user value that connects requirement fitness, result evidence, and risk judgment. This article separates the feature roadmap from actual implementation and market demand, and proposes hypotheses to evaluate with a small PoC and product discovery.",
+  "scope": "This article covers conceptual and design proposals and explicitly labeled hypothetical cases. It does not claim adoption outcomes at any real organization, predictive performance, or that QREL has been fully implemented.",
+  "topics": [
+    "QREL",
+    "Validation Platform",
+    "Product hypothesis"
+  ],
+  "sources": [
+    {
+      "title": "Marty Cagan, SVPG (2017) — The Four Big Risks",
+      "supports": "A product discovery perspective that distinguishes value, usability, technical feasibility, and business viability. It is not material that demonstrates QREL market demand or customer outcomes."
+    }
+  ]
+}

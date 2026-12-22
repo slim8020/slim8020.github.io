@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Look at what is actually connected, not the test's name</h2>
+<p>Unit tests isolate small behaviors to find rule failures quickly, while integration tests can be placed to check whether the connections between components work under real conditions. The size of a unit can differ between teams, so recording which dependencies are real and which are replaced is what makes comparison possible.</p>
+<p>Splitting the two kinds of tests by ownership order, where developers check first and QA runs later, causes confusion. Developers can also write integration tests that connect to a real database, and QA can also design the boundaries of a small calculation rule. Test responsibility and execution scope are separate axes.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Find the errors that arise from the connection itself</h2>
+<p>Referring to <a href="https://martinfowler.com/articles/practical-test-pyramid.html">the description of narrow integration tests in the Practical Test Pyramid</a>, it is useful to check the serialization, storage, and external message boundaries one by one. The distinction presented here focuses on actual input and output boundaries rather than tool names. It does not try to set a universal time threshold for units versus integration.</p>
+<p>A date object may be correct in a function, yet the time zone can be lost when it is exported through an API. A test may succeed against an in-memory store and still fail because of the constraints of a real store. Conversely, repeating every calculation boundary on a real server makes root-cause analysis more complicated. The selection criterion is where the error can be observed most clearly.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Two checks of a hypothetical order total</h2>
+<p>A hypothetical function takes two items at 10,000 KRW each and shipping of 3,000 KRW and should return 23,000 KRW. If the policy is that a 10% discount applies only to the item price, the result is 21,000 KRW. This input and expected output can be expressed as a pure calculation check. This text is not a record of running actual code.</p>
+<p>The integration example saves that order to a real test store and then reads it back over a different connection. The expected values are quantity 2, item total 18,000, shipping 3,000, and total 21,000. Do not look only at the fact that the save method returned success; also check the values read back and the error raised on a constraint violation. Record separately whether cleaning up the test data succeeded.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Create a verification boundary record</h2>
+<p>Instead of classifying tests only by the folder name of the test file, you can keep the following information briefly. In particular, if you do not know what response a replaced payment service is configured to return, a test labeled as an integration test can be mistaken for having checked the real payment integration.</p>
+<dl>
+<dt>Target rule</dt><dd>Link the discount's scope of application, rounding, and boundary values to the business policy.</dd>
+<dt>Real dependencies</dt><dd>State which of the database, files, and network are directly connected.</dd>
+<dt>Replaced dependencies</dt><dd>Record the responses the test double returns and the failures it does not simulate.</dd>
+<dt>Cleanup condition</dt><dd>Check that no test data or connections remain after the run.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">The convenience of isolation does not replace the correctness of the contract</h2>
+<p>If a test double differs from the real service, internal tests can keep passing. Keep contract verification that checks for changes in external responses, or integration verification in an authorized test environment, as a separate check. Review behaviors that cross a boundary, such as error handling, retries, and duplicate saves, with the same weight as success cases.</p>
+<p>This article did not install any language framework or run a database. Transaction isolation and time zone representation differ by product and store. Before removing a dependency just because a test is slow, check that the risk you wanted to detect through that dependency is still covered by another check.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Ham Vocke — The Practical Test Pyramid</a> — The pyramid metaphor for placing tests of different scope. It is not evidence for a fixed ratio or for the benefits of adoption.</li></ul></section>

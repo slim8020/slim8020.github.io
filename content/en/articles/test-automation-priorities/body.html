@@ -1,0 +1,38 @@
+<section id="problem">
+  <h2 id="problem-title">Before choosing a tool, decide which risk you want to reduce.</h2>
+  <p>When starting automation, it is easy to begin by comparing tool features. We suggest first writing down the actions your team checks repeatedly and the flows with a large impact if missed. Once you know what needs to be verified, you can also explain which features you need from a tool.</p>
+  <p><a href="https://playwright.dev/docs/best-practices">Playwright's testing best practices</a> describe an approach of testing behavior that users can verify. Rather than specific implementation details, you can think about the verification scope in terms of the results that matter to users.</p>
+</section>
+<section id="candidate-check">
+  <h2 id="candidate-check-title">Pick small first candidates and confirm the verdict and rerun conditions.</h2>
+  <p>Even for an important and frequently run flow, it is hard to automate right away if the expected result has not been agreed or the test data cannot be prepared again. Before choosing a tool, briefly record the following.</p>
+  <ol><li><strong>Expected result:</strong> Write what result should occur for which input and state.</li><li><strong>Environment and data:</strong> Prepare accounts, permissions, and data, and decide how to restore them after the run.</li><li><strong>Failure investigation:</strong> Decide which logs and evidence will tell real product problems from environment problems.</li><li><strong>Maintenance ownership:</strong> Decide who updates the test when the screen or policy changes.</li></ol>
+  <p>The <a href="https://playwright.dev/docs/best-practices#make-tests-as-isolated-as-possible">official Playwright guide</a> describes an approach of isolating tests so that state does not affect other tests. Also, <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=59">Section 6.2 of the ISTQB CTFL syllabus</a> considers the effort and risks of introducing and maintaining tools together. The four items above are a team checklist record proposed on that basis, not a common standard set by the two documents.</p>
+</section>
+<section id="criteria">
+  <h2 id="criteria-title">Compare candidates with four questions.</h2>
+  <p>The following table is a proposal to support team discussion. It is not a fixed score or an answer that applies to every service.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Automation candidate comparison table, horizontally scrollable">
+    <table><caption>Questions for reviewing automation candidates</caption><thead><tr><th scope="col">Criterion</th><th scope="col">Question to ask</th></tr></thead><tbody>
+      <tr><th scope="row">Repetition frequency</th><td>Do you perform the same verification with every deployment?</td></tr>
+      <tr><th scope="row">Failure impact</th><td>If it fails, does a core business flow stop?</td></tr>
+      <tr><th scope="row">Decidability</th><td>Can you consistently tell pass from fail?</td></tr>
+      <tr><th scope="row">Maintenance cost</th><td>How often do the screens, policies, and test data change?</td></tr>
+    </tbody></table>
+  </div>
+</section>
+<section id="example">
+  <h2 id="example-title">Example: reviewing the login flow as a candidate</h2>
+  <p>Assume login is important to your service. Agree first not only on whether a valid account can get in, but also on what result an invalid input should produce. You also need to check how test accounts are prepared and reset, and the impact of any external authentication service.</p>
+  <p>This example is not an implementation or measurement result from an actual project. It shows the decision process of stating the expected result and environment before automating.</p>
+  <p>You could narrow the first scope to "logging in with a dedicated test account shows that account's screen." Record expiration, lockout, and external authentication failure as separate conditions. If external authentication was mocked, do not say that integration with the real provider was verified.</p>
+</section>
+<section id="limits">
+  <h2 id="limits-title">Do not automate just because something is repeatable.</h2>
+  <p>When requirements change quickly or the verdict needs human observation, you also need to consider the cost of maintaining the automation. Decide together what exploratory testing and automated checks will each cover, and record what might be missed.</p>
+  <p>A passing automated test means the verdict conditions that were written were satisfied. It does not mean that usability problems or new risks outside those conditions were checked. To decide the next scope, observe not only execution time but also the effort spent investigating failures and fixing tests.</p>
+</section>
+<section id="next-step">
+  <h2 id="next-step-title">Start by writing down the flows your team checks often.</h2>
+  <p>Pick one recurring flow and summarize its expected result, failure impact, data preparation, and maintenance conditions on one page. When you can explain that content, the scope of a small automation experiment also becomes clearer.</p>
+</section>

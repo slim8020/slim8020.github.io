@@ -1,0 +1,18 @@
+{
+  "slug": "verification-and-validation-in-context",
+  "title": "What Do Verification and Validation Ask Differently?",
+  "description": "Verification asks whether the specification is met, and Validation asks whether the needs of real usage conditions are met. Review the same feature from both perspectives and connect the different bases for expected results.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "What Do Verification and Validation Ask Differently?",
+  "summary": "Verification asks whether the specification is met, and Validation asks whether the needs of real usage conditions are met. Review the same feature from both perspectives and connect the different bases for expected results.",
+  "scope": "A conceptual guide and application design on what Verification and Validation ask differently. Hypothetical examples are not actual execution or measurement results, and the article makes no claims about adoption outcomes in any organization.",
+  "topics": [
+    "What do Verification and Validation ask differently?"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024) — 1.1",
+      "supports": "Look at both specification conformance and user needs. The specific hypothetical policies, procedures, and checklists are proposals in this article and are not evidence of real-world effectiveness."
+    }
+  ]
+}

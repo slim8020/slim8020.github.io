@@ -1,0 +1,20 @@
+{
+  "slug": "why-qrel-quality-evidence-design",
+  "title": "Why We Are Building QREL: A Design That Connects the Evidence for Quality Judgments",
+  "description": "What problem should a product that connects scattered requirements, tests, and verdicts solve?",
+  "audience": "Developers, QA, and product staff who design the scope and evidence of automation and quality verification",
+  "question": "What problem should a product that connects scattered requirements, tests, and verdicts solve?",
+  "summary": "The motivation for developing QREL can be explained by a problem: when requirements, tests, execution results, defects, and regressions are not connected to one another, it is hard to find the evidence for a quality judgment again. The product's value is a design hypothesis that lies not only in creating many tests but in making it possible to trace what was checked and why a judgment was made.",
+  "scope": "Conceptual and design guidance, not a hands-on exercise. It uses hypothetical inputs and expected results, and it does not verify direct tool execution, comparative measurements, or QREL's current implementation status.",
+  "topics": [
+    "QREL",
+    "Product hypothesis",
+    "Quality evidence"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB CTFL v4.0.1 Authors — Foundation Level Syllabus",
+      "supports": "General concepts of test levels, risk, and test tools. The specific design and figures are this article's proposals."
+    }
+  ]
+}

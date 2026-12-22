@@ -1,0 +1,20 @@
+{
+  "slug": "ci-cd-test-gate-design",
+  "title": "CI/CD and Test Automation: Designing Gates That Distinguish Failures from Tests Not Run",
+  "description": "What deployment evidence should a green mark in a pipeline stand for?",
+  "audience": "Developers, QA engineers, and product owners who design the scope and evidence of automation and quality verification",
+  "question": "What deployment evidence should a green mark in a pipeline stand for?",
+  "summary": "In CI/CD, the role of test automation is to run a consistent set of checks on every change and link the results and evidence. A quality gate is a policy that decides, for each kind of result, whether to proceed, stop, or review. Design the conditions so that a successful pipeline means the required tests were actually performed and the verification scope was sufficient.",
+  "scope": "This is a conceptual and design guide, not a hands-on walkthrough. It uses hypothetical inputs and expected results, and it does not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "CI/CD",
+    "Quality gates",
+    "GitHub Actions"
+  ],
+  "sources": [
+    {
+      "title": "GitHub Docs — Workflows",
+      "supports": "The concept of a GitHub Actions workflow made up of events, jobs, and steps."
+    }
+  ]
+}

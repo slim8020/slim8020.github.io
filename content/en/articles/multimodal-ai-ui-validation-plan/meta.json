@@ -1,0 +1,24 @@
+{
+  "slug": "multimodal-ai-ui-validation-plan",
+  "title": "UI Validation with Multimodal AI: Separating Visual Judgment from Measurement",
+  "description": "Visual AI can describe screen elements and candidate differences, but confirming size, font, and state in an image requires the original resolution and structural information. This article proposes an evaluation plan that separates recognition, measurement, and judgment using screens with known correct answers.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "How does an AI understanding a screen differ from accurately measuring UI dimensions?",
+  "summary": "Visual AI can describe screen elements and candidate differences, but confirming size, font, and state in an image requires the original resolution and structural information. This article proposes an evaluation plan that separates recognition, measurement, and judgment using screens with known correct answers.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report real experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Multimodal AI",
+    "UI measurement",
+    "Visual verification"
+  ],
+  "sources": [
+    {
+      "title": "Android Developers — Support different pixel densities",
+      "supports": "The distinction between Android dp, sp, and screen density. It is not used as evidence for measured mirroring error or for iOS conversion rules."
+    },
+    {
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "supports": "The scope of web accessibility success criteria and conformance. A partial check in the text does not claim full conformance."
+    }
+  ]
+}

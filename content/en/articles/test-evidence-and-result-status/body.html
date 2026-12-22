@@ -1,0 +1,30 @@
+<p><strong>Key answer:</strong> Use PASS only when a result actually executed under defined conditions matches a well-founded expectation. Not executed, blocked by the environment, and insufficient criteria are different statuses, and the existence of a record file must be distinguished from the success of verification.</p>
+<section id="section-1">
+<h2 id="section-1-title">A completion message alone makes verification hard to judge</h2>
+<p>The relevant criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">Sections 1.4.1 and 5.3.2 of the ISTQB® CTFL v4.0.1 syllabus (2024)</a>. Record the comparison of the execution result with the expected result. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Even if a command ends successfully or an agent reports completion, you still need to confirm which tests ran on which version. A result file existing does not mean its contents are correct, and a reported file path does not mean the file was actually saved. Evidence needs a link between the target, the execution conditions, the observation, the expected criterion, and the verdict. The starting point is not to express the success of the execution tool and the product meeting expectations as the same status.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Agree on your team's status definitions first</h2>
+<p>This article proposes these definitions: PASS means executed and matches expectation, FAIL means executed and does not match expectation, blocked means execution could not proceed because a required condition was missing, not run means not yet executed, and pending judgment means no conclusion could be reached because the criteria or evidence were insufficient. This is not a standard status table that forces the same names on every tool. Decide the entry conditions and the next action for each status, and preserve the raw results. For a long case that stopped midway, you can explain which steps ran and which remain.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: three booking tests</h2>
+<p>In the hypothetical, test A actually executes a cancellation and the state matches the policy, so it is PASS. Test B could not send its request because account preparation failed, so it is blocked. Test C observed the server response, but the cancellation fee policy is undecided, so it is pending judgment. Only A of the three passed, and if you write "0 failures, so everything is fine," the risks of B and C disappear. In the results, show the count per status together with the unverified parts of the key flows. This is a synthetic example, not actual test results.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Verdict statuses proposed in this article"><table><caption>Verdict statuses proposed in this article</caption><thead><tr><th scope="col">Status</th><th scope="col">Required evidence</th><th scope="col">Next action</th></tr></thead><tbody><tr><th scope="row">PASS</th><td>Actually executed and matches a well-founded expectation</td><td>Preserve evidence</td></tr><tr><th scope="row">FAIL</th><td>Actually executed and does not match expectation</td><td>Reproduce and investigate impact</td></tr><tr><th scope="row">Blocked</th><td>Required environment or data condition not met</td><td>Run after removing the blocker</td></tr><tr><th scope="row">Not run</th><td>Not yet executed</td><td>Decide schedule and scope</td></tr><tr><th scope="row">Pending judgment</th><td>Conflicting criteria or insufficient evidence</td><td>Check the source and add evidence</td></tr></tbody></table></div>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Check the contents and accessibility of evidence files</h2>
+<p>Link logs and screenshots to the run ID, the target version, the time, and the related case. If you saved a file, check the actual path, size, and identifying information in its contents, and whether the next owner can open it. A report may be empty, or results from a previous run may remain, so compare the execution time and version. Do not post evidence that contains sensitive information to a public repository. Before introducing hashes or advanced techniques, simply checking that a file exists, what it contains, and how it is linked can remove a lot of confusion.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">A report leaves the basis for the verdict and the remaining actions</h2>
+<p>In the summary, write the target scope, the results by status, important failures and unverified items, environment limits, and the next owner. When you rerun, do not erase the earlier failure. Link the conditions and results of the new run to it. Do not conclude that the cause of instability is resolved just because a run passed once. Once the criteria are settled, revisit the expectations and executions of the pending-judgment items. Record the risk acceptance needed for release as a decision separate from the result statuses, so that the record can explain the actual situation.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Did you confirm whether it was executed and whether an expected criterion exists?</li>
+<li>Did you check the version, time, contents, and accessibility of the evidence?</li>
+<li>Do you avoid hiding not-run items from the denominator and leave a next action?</li>
+</ul>
+<p>The proposed status names can be adjusted to fit your team and tools. Logs and screens alone cannot reveal all internal processing, and meeting the real user's goal may need additional checks.</p></section>

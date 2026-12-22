@@ -1,0 +1,18 @@
+{
+  "slug": "boundary-value-analysis-for-integer-rules",
+  "title": "Boundary Value Analysis: Checking Inclusion and the Values Right Next to the Boundary",
+  "description": "Boundary value analysis is a technique for choosing values to find defects at the boundaries between ordered partitions. First settle the unit and inclusion rules, then select the boundary and adjacent values; do not mechanically apply ±1 to every input.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Boundary Value Analysis: Checking Inclusion and the Values Right Next to the Boundary",
+  "summary": "Boundary value analysis is a technique for choosing values to find defects at the boundaries between ordered partitions. First settle the unit and inclusion rules, then select the boundary and adjacent values; do not mechanically apply ±1 to every input.",
+  "scope": "A conceptual guide and application design for boundary value analysis: checking inclusion and the values right next to the boundary. The hypothetical examples are not real execution or measurement results, and the article does not claim any organizational adoption outcomes.",
+  "topics": [
+    "Boundary value analysis"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 Authors (2024) — 4.2.2",
+      "supports": "Boundary values are selected at partition boundaries. The specific hypothetical policy, procedure, and checklist are this article's proposals and are not used as evidence of empirical effectiveness."
+    }
+  ]
+}

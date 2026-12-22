@@ -1,0 +1,24 @@
+{
+  "slug": "web-mobile-accessibility-testing-plan",
+  "title": "Web and Mobile Accessibility Testing: Connecting WCAG 2.2 to Real Usage Conditions",
+  "description": "Web accessibility needs a stated scope that combines automated checks, manual checks, and user observation. This article proposes a plan that separates WCAG 2.2 success criteria from the application boundaries of web and native apps and evaluates real completion flows.",
+  "audience": "QA, development, and product staff who establish software quality criteria and verification plans",
+  "question": "Can compliance be judged from automated accessibility scan results alone?",
+  "summary": "Web accessibility needs a stated scope that combines automated checks, manual checks, and user observation. This article proposes a plan that separates WCAG 2.2 success criteria from the application boundaries of web and native apps and evaluates real completion flows.",
+  "scope": "Conceptual and verification-design guidance that draws on public source texts. Cases and figures are hypothetical, and no actual experiments, user research, performance measurements, or product implementation results are reported.",
+  "topics": [
+    "WCAG 2.2",
+    "Accessibility",
+    "Mobile web"
+  ],
+  "sources": [
+    {
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "supports": "The web accessibility success criteria and the scope of conformance. The article does not claim full compliance from the partial checks it describes."
+    },
+    {
+      "title": "W3C WAI — Involving Users in Evaluating Web Accessibility",
+      "supports": "Guidance on considering user evaluation together with standards-based evaluation. This article did not conduct any research with real participants."
+    }
+  ]
+}

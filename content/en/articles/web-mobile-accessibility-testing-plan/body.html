@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">State the standard, level, and target</h2>
+<p>WCAG 2.2 is a W3C Recommendation covering the accessibility of web content on a variety of devices, and it presents success criteria as testable statements. In an assessment based on <a href="https://www.w3.org/TR/WCAG22/">W3C — Web Content Accessibility Guidelines 2.2</a>, you must write down the version, target level, target pages, business flows, and supporting technologies to know what the result means.</p>
+<p>Native apps' platform accessibility APIs and evaluation criteria need separate confirmation. Do not treat mobile web and native apps as the same target, and do not say accessibility was verified based only on measuring fonts and spacing.</p>
+</section>
+
+<section>
+<h2 id="section-2">Turn the four principles into practical questions</h2>
+<p>Ask whether content is perceivable, whether it is operable, whether it is understandable, and whether its meaning is conveyed across a variety of user tools. Image alternatives, keyboard behavior, input error guidance, and names and roles each require different observations. You cannot judge by the impression that the screen looks good.</p>
+<p>Do not claim full compliance with the target level because only some of its criteria passed. Conformance also has scope conditions such as whole pages and complete processes, so it is hard to replace with a single score from a checking tool.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical example: a mobile web sign-up flow</h2>
+<p>The hypothetical target has three steps: sign-up input, error correction, and a confirmation screen. The expected result is that users can move in order and enter and submit with the keyboard, the field with the error and the way to fix it are conveyed, and the completion state is announced meaningfully to assistive technology as well. A design that signals an error only with a visual red border needs further checking.</p>
+<p>In the assessment material, record the browser, operating system, zoom, assistive technology, language, and page version. The expected results above are some of the evaluation questions and are not results of an actual page inspection or of full WCAG conformance.</p>
+</section>
+
+<section>
+<h2 id="section-4">Separate automated, manual, and user evaluation</h2>
+<p>Automated tools can be used to repeatedly check some structures and obvious patterns. Keyboard focus movement, a meaningful reading order, error recovery, and the adequacy of alternative descriptions need manual evaluation that can examine context. Involving real users can reveal difficulties the testers did not anticipate. <a href="https://www.w3.org/WAI/test-evaluate/involving-users/">W3C WAI — Involving Users in Evaluating Web Accessibility</a></p>
+<p>The checklist consists of criterion ID, test conditions, automated or manual method, observation, impact, evidence, fix, and re-check. Items the tool could not judge are left as needs confirmation, not as passes.</p>
+
+<p>The table below is an example of turning the article's proposals into a record. When you apply it in practice, fill in the relevant evidence and owner status, and leave unchecked items as unconfirmed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Sign-up flow accessibility check card"><table><caption>Sign-up flow accessibility check card</caption><thead><tr><th scope="col">Check axis</th><th scope="col">State to observe</th><th scope="col">Next evidence</th></tr></thead><tbody><tr><th scope="row">Keyboard operation</th><td>Can move, enter, submit, and return in order</td><td>Record of focus position and the full completion flow</td></tr><tr><th scope="row">Input semantics</th><td>Name, role, and required status are conveyed</td><td>Structural information and assistive technology observation</td></tr><tr><th scope="row">Error recovery</th><td>Error target, reason, and fix are understood</td><td>State through correction and resubmission</td></tr><tr><th scope="row">Zoom and reading</th><td>Content and functionality are not obscured</td><td>Results per zoom, browser, and device condition</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Re-check fixes across the whole task</h2>
+<p>If you fixed a button name, also check the screen reading order and duplicate names; if you fixed error guidance, check the submit, correct, and resubmit flow together. Make sure a fix to a single element does not interfere with other operations. Even under the same criterion, results can differ by environment, so record the combination.</p>
+<p>Specific numbers such as contrast for regular text or touch target size must be checked together with the criterion's exceptions and units. Do not compare web CSS pixels and device pixels as the same number, and do not apply arbitrary criteria by dropping the exceptions.</p>
+</section>
+
+<section>
+<h2 id="section-6">Conformance claims and unverified scope</h2>
+<p>A real report must include the pages, flows, criteria, levels, environments, dates, and items not performed. Do not mix user evaluation and standards-based inspection results; explain each with its own evidence. Success with one particular combination of assistive technology does not guarantee usability with all tools.</p>
+<p>This article has not performed an actual accessibility inspection, user testing, or official certification. It is guidance for dividing the roles of automated and manual checks in one representative completion flow and for planning the necessary expert review and user observation.</p>
+</section>

@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-device-control-mirroring-design",
+  "title": "Mobile Device Control and Mirroring: Designing the Link Between Input, Frame, and Evidence",
+  "description": "What identifier should connect the input sent to a device and the screen received back?",
+  "audience": "Developers, QA engineers, and product owners who define the scope and evidence of automated and quality validation",
+  "question": "What identifier should connect the input sent to a device and the screen received back?",
+  "summary": "Device control delivers input, and mirroring fetches and displays the screen. It becomes test evidence only if you can judge whether the frame received after a successful input send is actually the result of that action. We propose a design that links device identity, time, and screen orientation across the two flows.",
+  "scope": "This is conceptual and design guidance, not a hands-on execution tutorial. It uses hypothetical inputs and expected results, and it did not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "QREL",
+    "Device control",
+    "Screen mirroring"
+  ],
+  "sources": [
+    {
+      "title": "Android Developers — Android Debug Bridge",
+      "supports": "ADB's device communication, shell, and screenshot capabilities. It does not guarantee the accuracy of UI test verdicts."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "designing-tests-around-user-journeys",
+  "title": "Connecting a Feature List to Core User Journey Tests",
+  "description": "A core user journey test checks the connected path from where the user starts to the final state in which the goal is complete. Keep feature-level verification, and separately address the points where results break between the screen, server, and integrations.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Connecting a Feature List to Core User Journey Tests",
+  "summary": "A core user journey test checks the connected path from where the user starts to the final state in which the goal is complete. Keep feature-level verification, and separately address the points where results break between the screen, server, and integrations.",
+  "scope": "A conceptual guide and application design on connecting a feature list to core user journey tests. Hypothetical examples are not actual execution or measurement results and do not claim adoption outcomes for any organization.",
+  "topics": [
+    "Connecting a Feature List to Core User Journey Tests"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024) — 4.5.1, 4.5.2",
+      "supports": "Acceptance criteria are written from the user's perspective. Specific hypothetical policies, procedures, and checklists are proposals in this article and are not used as evidence of empirical effects."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "mobile-app-performance-resource-plan",
+  "title": "Mobile App Performance and Resource Usage: A Real-Device Measurement Plan",
+  "description": "App startup, screen responsiveness, memory, and power are separate axes. This article proposes a plan that fixes device, build, thermal, and background conditions and observes user flows together with resource trends.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "Under what conditions should we compare how fast and how light a mobile app is?",
+  "summary": "App startup, screen responsiveness, memory, and power are separate axes. This article proposes a plan that fixes device, build, thermal, and background conditions and observes user flows together with resource trends.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report real experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Mobile performance",
+    "Resources",
+    "Real-device measurement"
+  ],
+  "sources": [
+    {
+      "title": "Android Developers — App performance guide",
+      "supports": "Official guidance on performance observation areas such as app startup, rendering, and memory. It is not a measured result for any particular device or app."
+    }
+  ]
+}

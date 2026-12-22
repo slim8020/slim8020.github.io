@@ -1,0 +1,30 @@
+<p><strong>Key answer:</strong> Equivalence partitioning is a technique that divides inputs and states expected to be handled the same way into sets and selects a representative value from each. Check that the basis for each partition is a business rule, and review valid areas, invalid areas, and boundaries separately.</p>
+<section id="section-1">
+<h2 id="section-1-title">Similar-looking values are not the same as equivalent handling</h2>
+<p>You can find the relevant criteria in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">section 4.2.1 of ISTQB® CTFL v4.0.1 authors (2024)</a>. Equivalence partitioning divides the input domain. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Values that look alike numerically cannot be grouped into one partition if policy produces different outcomes for them. Conversely, even if there are many values, you can pick a representative when there is evidence that the same rule applies to all of them. First decide the test object and the unit. Partitioning is not limited to numbers: age, amount, membership tier, and status all qualify. The technique does not prove that every value inside a partition is actually implemented the same way, so record the assumption behind each representative and the remaining risk.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Derive valid and invalid areas from the rules</h2>
+<p>Distinguish the formats a field can accept from the range the business allows. For a field that accepts only integers, ask about the handling of empty values, decimals, and strings as well as integers outside the allowed range. Check whether partitions overlap or leave gaps, and write down the basis for the expected result of each partition. If you submit several invalid inputs at once, the first error can mask the others, so consider verifying them one at a time while keeping the other conditions valid whenever possible.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: a party size of 1 to 8</h2>
+<p>Suppose a hypothetical reservation service agrees to accept integer party sizes from 1 to 8. By numeric range you can think of three areas: 0 or less, 1 to 8, and 9 or more. If you choose 0, 4, and 9 as representatives, you expect reject, accept, and reject respectively. Format conditions are separate, so confirm the policy and add empty values, 1.5, and text input. A pass at 4 does not mean there are no errors at 1 and 8, so boundary review must follow. All of these are hypothetical rules for illustration.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Hypothetical party size partition table"><table><caption>Hypothetical party size partition table</caption><thead><tr><th scope="col">Partition</th><th scope="col">Representative value</th><th scope="col">Expected result</th></tr></thead><tbody><tr><th scope="row">Integers of 0 or less</th><td>0</td><td>Reject</td></tr><tr><th scope="row">Integers from 1 to 8</th><td>4</td><td>Accept</td></tr><tr><th scope="row">Integers of 9 or more</th><td>9</td><td>Reject</td></tr><tr><th scope="row">Non-integer input</th><td>1.5, empty value, text</td><td>Confirm the separate format policy</td></tr></tbody></table></div>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">With multiple inputs, ask about interactions</h2>
+<p>Even when the party size is valid, if the allowed size varies by membership tier, partitioning a single variable is not enough. Check whether the rules differ by tier, and handle the necessary combinations with a decision table or similar. Having one value from each partition is not the same as having verified every important combination. Writing the condition, area, representative value, expected handling, and additional interactions in the partition table makes the limits easier to explain. The existence of an invalid area also does not mean you should always expect the same error message.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Update partitions and representatives together when things change</h2>
+<p>If the capacity changes from 8 to 10, the previously invalid value 9 becomes valid. Link the policy version to the partition table so that you do not keep the test name while missing the changed expected result. Actual data distributions and past defects can also inform the choice of representatives, but this article did not use such measured data. In execution results, record which partition you verified with which value, and list the unverified formats and combinations. The denominator of any ratio of executed partitions to total partitions should also be clear.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Is there a rule and a unit that serve as the basis for the partitions?</li>
+<li>Have you checked for gaps among valid, invalid, and format inputs?</li>
+<li>Have you distinguished representative checks from boundary and combination checks?</li>
+</ul>
+<p>Equivalence partitioning depends on assumptions about its representative values. The hypothetical party size rule is an example of an ordered integer input and does not cover concurrent requests, state changes, or external integrations.</p></section>

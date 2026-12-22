@@ -1,0 +1,13 @@
+{
+  "slug": "qrel-unverified-boundaries-next-tests",
+  "title": "Unverified Boundaries in QREL Development and the Next Verification: How to Record Limits",
+  "description": "A development log reaches accurate conclusions only when it distinguishes the existence of an execution skeleton from completed end-to-end verification. This article lays out the unconfirmed boundaries in QREL planning, namely requirement lookup, device execution, and screen measurement, and proposes turning each boundary into a small verification task.",
+  "audience": "QA engineers, developers, and product owners who want to connect product requirements to verification evidence",
+  "question": "In a QREL development log, what should be separated into confirmed facts and remaining verification?",
+  "summary": "A development log reaches accurate conclusions only when it distinguishes the existence of an execution skeleton from completed end-to-end verification. This article lays out the unconfirmed boundaries in QREL planning, namely requirement lookup, device execution, and screen measurement, and proposes turning each boundary into a small verification task.",
+  "scope": "This covers conceptual and design proposals and explicitly labeled hypothetical cases. It does not claim adoption results at a real organization, predictive performance, or completion of the QREL implementation.",
+  "topics": ["QREL development log", "Verification boundaries", "Technical decision-making"],
+  "sources": [
+    {"title": "ISTQB® CTFL v4.0.1 authors — Foundation Level Syllabus", "supports": "Used as a reference, in the relevant sections, for the concepts of test analysis, planning, traceability, risk, and independence. The schedules, hypothetical cases, tables, and templates below are this article's proposals for applying them and are not mandatory procedures of the standard."}
+  ]
+}

@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">The Current Edition and the Role of the Document</h2>
+<p>The current published edition on the official OWASP site is Top 10:2025. The project describes it as an awareness document on major web application security risks. <a href="https://top10.owasp.org/2025/">OWASP Top 10:2025</a> Do not copy item numbers from the earlier 2021 edition as if they were numbers in the current edition.</p>
+<p>Having reviewed a list of risk categories does not mean all of a product's security requirements have been verified. You need specific control requirements that fit the product's assets, permissions, external integrations, and operating practices, and this article is not the result of assessing a real system.</p>
+</section>
+
+<section>
+<h2 id="section-2">From Risk Categories to Defensive Questions</h2>
+<p>For access control you can ask what actions and data scope each role is allowed, for configuration whether the intended protective settings are in place in the deployed environment, for the supply chain which components are used and how changes are managed, and for logging and alerting whether important events can be identified. Instead of using category names directly as test titles, convert them into observable expected states.</p>
+<p>This article proposes an approved defensive scope that reviews security requirements, configuration, normal role-based flows, and operational records.</p>
+
+<p>The following is a navigation table that restates the categories from <a href="https://top10.owasp.org/2025/">the official 2025 list</a> in plain English. The questions on the right are editorial examples for linking each risk to a defensive requirement.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="OWASP Top 10:2025 categories and defensive review questions"><table><caption>OWASP Top 10:2025 categories and defensive review questions</caption><thead><tr><th scope="col">Risk category</th><th scope="col">Defensive requirement to check in the product</th></tr></thead><tbody><tr><th scope="row">A01 Broken access control</th><td>Do the permitted scopes for roles, data, and functions match the policy?</td></tr><tr><th scope="row">A02 Security misconfiguration</th><td>Do deployment settings match the approved protection baseline?</td></tr><tr><th scope="row">A03 Software supply chain failures</th><td>Do you track components, provenance, changes, and update responsibility?</td></tr><tr><th scope="row">A04 Cryptographic failures</th><td>Do you apply vetted libraries and an approved key management policy?</td></tr><tr><th scope="row">A05 Injection</th><td>Do you manage the boundary between input and commands or queries through vetted interfaces?</td></tr><tr><th scope="row">A06 Insecure design</th><td>Are requirements for assets, roles, errors, and abuse prevention reflected in the design?</td></tr><tr><th scope="row">A07 Authentication failures</th><td>Are approved accounts, session lifetimes, and recovery policies consistent?</td></tr><tr><th scope="row">A08 Software or data integrity failures</th><td>Do you manage trusted paths for changes, updates, and data?</td></tr><tr><th scope="row">A09 Security logging and alerting failures</th><td>Do important events lead to protected records and a response?</td></tr><tr><th scope="row">A10 Mishandling of exceptional conditions</th><td>Does the system behave as defined on failures, timeouts, and resource limits?</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: An Exception Handling Requirement</h2>
+<p>Assume a hypothetical web service has a policy that, when a document does not exist, it shows the user a general message and a request identifier and does not display sensitive internal information. In an approved test screen, plan a flow that deletes a synthetic document and then performs a normal lookup. The expected result is a user message that matches the policy and a protected record the owner can check.</p>
+<p>Even when the error message is appropriate, if there is no internal record, an operational response requirement remains. Conversely, even with rich records, exposing sensitive values on the user's screen is a separate problem. This is a hypothetical case that was not performed.</p>
+</section>
+
+<section>
+<h2 id="section-4">Writing the Review Matrix</h2>
+<p>Record the risk category, the product's related assets, why it applies, the control requirement, the verification material, the owner, and unverified conditions. For categories that are not relevant, keep the reason for excluding them, and distinguish them from items you could not check. For detailed requirements, you can refer to a separate standard such as OWASP ASVS. <a href="https://asvs.owasp.org/">OWASP — Application Security Verification Standard 5.0.0</a></p>
+<p>The checklist covers the edition, target version, authorization, synthetic data, roles, normal flows, access permissions to evidence, and a recheck plan. Do not simply attach tool scan result files, but link them to which requirement they checked.</p>
+</section>
+
+<section>
+<h2 id="section-5">Boundaries for Judging Results</h2>
+<p>Separate observed facts from estimated impact, and for items with warnings, have the security owner compare policy, configuration, and records. Do not confirm an actual vulnerability, its severity, or its resolution from the titles an automated tool flags alone. A public report can convey its rationale and status without detailed attack reproduction or sensitive environment information.</p>
+<p>A number such as "10 of 10 checked" is meaningless if the scope differs. Explain what the requirements, environment, roles, and verification methods were within each category, and record the parts not performed.</p>
+</section>
+
+<section>
+<h2 id="section-6">Where Maintenance Starts</h2>
+<p>Product changes, new external services, revised permission policies, and a new edition of the standard are all occasions to update the matrix. Reassess whether earlier results are still valid for the new version, and also check that normal business operations continue after a control is changed.</p>
+<p>This article contains no actual security checks, findings, or certification results. The Top 10 is a starting point for a conversation about risk and does not replace the need for a professional verification plan and operational controls.</p>
+</section>

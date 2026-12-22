@@ -1,0 +1,20 @@
+{
+  "slug": "reliability-availability-evaluation-design",
+  "title": "Evaluating Reliability and Availability: Defining Success Events and Observation Windows",
+  "description": "Availability should be calculated against a defined period and success condition, and reliability also covers continuing to perform the intended function. This article proposes metric design that separates user flows, errors, and observation gaps.",
+  "audience": "QA, development, and product owners who set software quality criteria and verification plans",
+  "question": "Can a service be called reliable just because it is running?",
+  "summary": "Availability should be calculated against a defined period and success condition, and reliability also covers continuing to perform the intended function. This article proposes metric design that separates user flows, errors, and observation gaps.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Availability",
+    "Reliability",
+    "SLI SLO"
+  ],
+  "sources": [
+    {
+      "title": "Google SRE — Service Level Objectives",
+      "supports": "The distinction between service level indicators and objectives, and measuring from the user's perspective. The target figures for the hypothetical service are this article's own examples."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Start by Unifying Names</h2>
+<p>An ontology can address the problem of the same word being used with different meanings, or the same thing being recorded under several names. W3C OWL 2 introduces a language with classes, properties, individuals, and formal semantics. <a href="https://www.w3.org/TR/owl2-overview/">W3C — OWL 2 Document Overview, Second Edition</a> However, adding relationships to a database does not by itself mean that a standard language's semantics or a reasoner has been implemented.</p>
+<p>In quality management, first define what requirements, tests, defects, components, and releases are, and what the relationships mean. Choosing one question you want to answer is easier to review than modeling all internal data at once.</p>
+</section>
+
+<section>
+<h2 id="section-2">Design the Relationships Backward from the Question</h2>
+<p>For the question "Which tests should we recheck because of this change?", you need the changed component, the requirements it implements, and the tests that verify those requirements. Give each relationship a direction, validity period, source document, and confirmation status. A connection that merely says "related" has a broad interpretation and makes it hard to decide what to run.</p>
+<p>Manage confirmed and inferred relationships with different attributes or statuses. A link an AI extracted from documents is a review candidate, and unapproved links should not be used automatically in important release decisions.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: Deriving Impacted Test Candidates</h2>
+<p>The hypothetical data says component C1 implements requirement R1 and tests T1 and T2 verify R1. When C1 changes, the expected result is to present T1 and T2 as candidates for re-review and to show the path C1→R1→T1. This is candidate derivation under the given rules, not a prediction that defects will occur in the two tests.</p>
+<p>If T3 verifies the performance impact of C1 but the link is missing, it may not appear in the model result either. Omissions in relationship-based recommendations can arise from the data model and update procedures rather than the execution tool, so compare against the source.</p>
+</section>
+
+<section>
+<h2 id="section-4">A Minimal Model Card That Can Be Reviewed</h2>
+<p>A card includes the concept name, definition, unique identifier, allowed relationships, basis for each relationship, and update owner. If you treat a test and its execution results as the same entity, the history of repeated runs can disappear, so separate the test specification from the execution event. Model defects and defect causes differently according to investigation status.</p>
+<p>The checklist asks whether the same entity is duplicated, relationship directions are consistent, deleted requirements remain, inferred and confirmed links are mixed, and the path can be explained to users. Do not read many connecting lines on the screen as accuracy of knowledge.</p>
+
+<p>The table below shows how to turn the article's suggestions into a record. When applying it, fill in the relevant evidence and owner status, and leave unverified items marked as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Model card for synthetic quality relationships"><table><caption>Model card for synthetic quality relationships</caption><thead><tr><th scope="col">Relationship</th><th scope="col">Meaning and basis</th><th scope="col">What not to misread</th></tr></thead><tbody><tr><th scope="row">C1 implements R1</th><td>Linked by approved design and implementation evidence</td><td>Do not convert merely related wording into a confirmed relationship</td></tr><tr><th scope="row">T1 verifies R1</th><td>The test specification covers the requirement's conditions</td><td>The existence of a link does not mean an actual run passed</td></tr><tr><th scope="row">Execution E1 runs T1</th><td>An event record of the execution environment, version, and result</td><td>Separate test specifications from execution history</td></tr><tr><th scope="row">A change applies to C1</th><td>Valid scope set by the change version and time</td><td>An impact candidate is not a future defect probability</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Rule Results Versus Statistical Prediction</h2>
+<p>Relationship rules can compute what to include under defined conditions, but they do not automatically provide accuracy for future defect probability. Claiming prediction requires a separate evaluation using time-separated data and actual outcomes. If you attach a "high risk" value based on rule-based impact paths, the classification policy must also be disclosed.</p>
+<p>You cannot conclude that something does not exist in reality because it is not in the documents. The semantics of some formal systems differ from an organization's completeness assumptions, so document, for each question, how omissions are treated.</p>
+</section>
+
+<section>
+<h2 id="section-6">Costs to Check Before Expanding</h2>
+<p>As new data comes in, you have to keep managing identifier consistency, relationship maintenance, policy versions, and permissions. If a few tables and explicit links can answer the question, there is no need to build a complex inference system first. The cost of maintaining the model can exceed the value of the answers.</p>
+<p>This article does not report an ontology system implementation or prediction accuracy. Review expected paths, omissions, and conflicts in a small synthetic graph, get agreement on the concepts from the actual owners, and only then widen the scope of application.</p>
+</section>

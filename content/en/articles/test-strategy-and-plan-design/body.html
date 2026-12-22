@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> A test strategy describes the approach for responding to risk, and a test plan describes the commitment to carry out that approach with this scope, schedule, and resources. Check the reasons for the choices and whether the work can actually proceed, not the volume of documents.</p>
+<section id="section-1">
+<h2 id="section-1-title">Confirm the decisions you need before naming the documents</h2>
+<p>The relevant criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">section 5.1.1 of ISTQB® CTFL v4.0.1 (2024)</a>. A plan needs a scope and an approach. The procedure and hypothetical example below are proposals in this article.</p>
+<p>Depending on the organization, strategy and plan live in one document or are managed separately. You do not need to fill in the same template twice. What the reader needs to know is what you consider important and why, how far and how you will check, and who will run it and when. Without these three answers, even a long list of tests is unlikely to become a commitment to execute. First summarize briefly the changes in this release and the potential harm to users, and confirm who reads the plan and who is responsible for approving it.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">A strategy connects risks to means of verification</h2>
+<p>For example, amount calculation errors can be handled with small tests per rule and a boundary review, and lost responses from an external payment service with integration and recovery flows. The strategy records the reasons for such choices and the approaches you excluded. The plan sets the actual environment, test data, owners, execution order, and start and exit conditions. Rather than a promise to perform every item at the same depth, the choices that reflect risks and constraints should be open to review. State external environments that are not ready as a precondition of the schedule.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: planning a coupon change release</h2>
+<p>A hypothetical shopping service changes its rules for stacking coupons. The strategy prioritizes the risk of amount errors and recalculation of existing orders, and combines calculation rules, order integration, and a representative purchase flow. The plan includes synthetic order data, the new rule version, the person who runs the tests, and a check of existing order lookups. If there is no environment to verify external payment approval, record that as a not-run condition. Do not use a successful mock payment response as verification of real approval. The release decision maker should make the decision knowing this limitation.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Include investigation and rechecking in the schedule</h2>
+<p>If you add up only execution time, the time needed to reproduce defects, investigate environment problems, verify fixes, and report disappears. Rather than increasing the precision of the time estimate for each test, break the work into preparation, execution, investigation, and recheck, and write down your assumptions. Also decide what to cut and what to keep if a feature change comes late or a critical defect is found. Do not set the end point by the calendar alone; review the evidence on important risks together with whether the unresolved items are acceptable.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Manage plan changes instead of hiding them</h2>
+<p>When requirements change or the environment is not ready, the conditions of the plan change too. Rather than keeping only the progress figure of the original plan, record the reason for the change, the affected items, the new scope, and the decision maker. The results report should let readers compare planned, executed, not-run, and additional exploratory work. In the next release, review where the time estimates were off and which risks were missed, and trim or supplement the template. A plan is less a contract fixed once written than a document for managing shared assumptions.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Is there a reason for choosing each verification approach per risk?</li>
+<li>Does the plan include time for environment, data, investigation, and rechecking?</li>
+<li>Did you record plan changes and who decided on the excluded scope?</li>
+</ul>
+<p>The proposed document structure does not replace an organization's contractual or regulatory deliverables. The case is hypothetical and is not the result of measuring actual schedule forecasts or the effect of a test strategy.</p></section>

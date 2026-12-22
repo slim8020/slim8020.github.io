@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">It cannot be decided by language and line count alone</h2>
+<p>Shorter code is not always easier to understand, and a new framework is not necessarily familiar to the team. Maintenance includes identifying the problem, analyzing impact, modifying, testing, deploying, and updating documentation. The conciseness of one part can shift into an investigation burden in another.</p>
+<p>ISO/IEC 25010:2023 is a public reference point for the product quality model. <a href="https://www.iso.org/standard/25010">ISO/IEC 25010:2023 — Product quality model</a> This article does not report a comparison experiment showing that moving to a particular language or framework improved maintainability.</p>
+</section>
+
+<section>
+<h2 id="section-2">Choose the change tasks to evaluate</h2>
+<p>Pick realistic tasks such as frequent policy changes, error-handling improvements, external API version changes, and adding a screen field. Write down the start, completion, and verification scope of the work, along with the prior knowledge it requires. Interpret results from someone who already knows the task and from someone seeing it for the first time with the learning effect in mind.</p>
+<p>Static complexity, duplication, dependency count, and test coverage can point to where to investigate, but a single threshold does not settle good or bad. Evaluating parts with different contexts, such as generated code and core business logic, by the same number leads to misunderstanding.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical example: changing the cancellation deadline policy</h2>
+<p>The hypothetical task is to change the cancellation deadline from 24 hours to 48 hours and make the screen guidance, server validation, and tests follow the same policy. The expected deliverable is a change in which the change points, policy basis, affected tests, and execution evidence are linked. Changing a single file is not considered complete.</p>
+<p>If you compare two implementations, align the requirements, developer experience, access to material, and verification criteria, and separate exploration, modification, and rework time. This example is not the result of an actual code change or time measurement.</p>
+</section>
+
+<section>
+<h2 id="section-4">Work products to observe and a checklist</h2>
+<p>Keep the impact analysis notes, changed files, review comments, test updates, regression results, and documentation updates. Besides elapsed time, also record areas touched by mistake, related rules missed, new defects, and how hard the change is to roll back. Seeing how much context a reviewer needs helps you gauge the cost of understanding.</p>
+<p>The checklist covers a single source of truth for policy, hidden dependencies, global state, testability, external contracts, ownership, and diagnostic information. Rather than doing a large redesign even in areas with no problems, choose candidates that reduce the costs actually exposed by the change task.</p>
+
+<p>The following is an example of turning this article's proposals into a record. When applying it for real, fill in the relevant evidence and owner status, and leave unchecked items marked as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Observation table for a maintenance change task"><table><caption>Observation table for a maintenance change task</caption><thead><tr><th scope="col">Phase</th><th scope="col">Data to observe</th><th scope="col">Interpretation caution</th></tr></thead><tbody><tr><th scope="row">Understanding and impact analysis</th><td>Document searches, questions, and hidden connections</td><td>Difference between a familiar person and a new owner</td></tr><tr><th scope="row">Implementation</th><td>Changed files, policy basis, and review comments</td><td>Do not judge modification difficulty by line count alone</td></tr><tr><th scope="row">Re-verification</th><td>Regression results, omissions, and new defects</td><td>Distinguish passing tests from the adequacy of verification scope</td></tr><tr><th scope="row">Operations and handover</th><td>Deployment, rollback, and handover cost</td><td>Long-term effects of a language migration need separate observation</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Include the cost of migration</h2>
+<p>Changing a framework or language can bring costs in build, deployment, team learning, debugging, existing data, and external integrations. The benefit in runtime performance and the benefit in maintenance cost must be verified separately. Do not conclude that long-term maintenance improves from the hypothesis that something is faster.</p>
+<p>An experiment on one small module may not represent migrating the whole product. A comparison report should state the excluded features, supported environments, staff experience, and observation period, and also consider the dual-maintenance cost that arises during migration.</p>
+</section>
+
+<section>
+<h2 id="section-6">Boundaries of the results you can claim</h2>
+<p>Passing static checks is evidence for those rules, and the success of an actual change is evidence for that task, team, and environment. Looking at long-term defect rates, handover, and operational response requires follow-up records. Metrics that did not improve and new burdens should be reported as well.</p>
+<p>This article did not produce a maintainability score or migration results. You can start with a plan that picks small, recurring change tasks and gathers data from understanding through re-verification to identify the largest current maintenance cost.</p>
+</section>

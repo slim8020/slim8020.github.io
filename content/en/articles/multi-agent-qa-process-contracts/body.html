@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Extra Risk Created by Dividing Work</h2>
+<p>If analysis, design, and execution are assigned to different agents, you can expect parallel work, but they may interpret the same requirement differently or consume outdated outputs. Even if every agent says it is done, the overall user flow may not be finished. The number of agents is not a direct indicator of quality or speed.</p>
+<p>An experience of changing how work is run can motivate a design, but if the effect of the change was not measured, it cannot be presented as an improvement result. This article did not run a real performance comparison of the two approaches.</p>
+</section>
+
+<section>
+<h2 id="section-2">Criteria for Choosing Between Two Ways of Dividing Work</h2>
+<p>Splitting by stage makes it easy to reuse specialist criteria but increases handoffs between stages. Splitting by user flow makes it easier for one worker to keep context from requirement to result, but changes to shared components can conflict. Choose by looking at output boundaries, shared files, and review criteria.</p>
+<p>AI risk management has to consider the system context. Use the NIST AI RMF as background, but do not interpret the division-of-work structure below as a specific official procedure. <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: Two User Flows</h2>
+<p>The hypothetical task is test design for sign-up and password change. Requirements R1 to R3 are linked to the sign-up flow and R4 to R6 to the change flow. The flow owner ties requirements, tests, and observations together under the same IDs, and only one owner is allowed to modify the shared authentication configuration. The expected output is two bundles in which each requirement's verification status and evidence connect without gaps.</p>
+<p>If two agents each change the same configuration, results can conflict even as the completed count rises. Design it so the shared-resource owner and merge order are set, and a change request with its rationale is passed along when a modification is needed. This is not the result of a real parallel run.</p>
+</section>
+
+<section>
+<h2 id="section-4">Fix the Handoff Contract in a Document</h2>
+<p>At handoff, record the task ID, input version, location of the deliverable, verification performed, open questions, and the conditions the next owner should check. If a message says only "done," the materials and judgments are cut off. The next owner confirms the input version is correct and then updates the receipt status.</p>
+<p>The checklist asks: is there no duplicate assignment, does each task have a single owner, is the scope to roll back on failure defined, are changes to shared resources coordinated, and is there a final integration review. Do not automatically approve a higher-level task based only on an agent's natural-language completion report.</p>
+
+<p>The table below shows how to turn the article's suggestions into a record. When applying it, fill in the relevant evidence and owner status, and leave unverified items marked as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Handoff record between agents"><table><caption>Handoff record between agents</caption><thead><tr><th scope="col">Field</th><th scope="col">What to write</th><th scope="col">Risk if missing</th></tr></thead><tbody><tr><th scope="row">Input version</th><td>Approved version and location of requirements R1 to R3</td><td>Tests designed from outdated requirements</td></tr><tr><th scope="row">Ownership scope</th><td>Owns the sign-up flow; excludes changes to shared authentication</td><td>Duplicate changes to shared configuration</td></tr><tr><th scope="row">Verification result</th><td>Executed cases, evidence, and unverified items</td><td>A natural-language "done" mistaken for real success</td></tr><tr><th scope="row">Receipt condition</th><td>Next owner confirms the input version</td><td>Traceability breaks when different outputs are linked</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Handling Partial Failure and Retries</h2>
+<p>Divide status into waiting, in progress, needs review, blocked, and done, and keep the reason for a block and the conditions under which a retry is possible. A timeout may be an observed termination condition rather than the cause of failure. On reassignment, check whether any external action has already taken place, to avoid duplicate work.</p>
+<p>The integration review merges the individual results and then checks for missing requirements, conflicting expected values, and shared state. Running the same model several times does not create independent evidence, so keep other kinds of evidence, such as the original policy text and the actual state.</p>
+</section>
+
+<section>
+<h2 id="section-6">A Measurement Plan to Judge the Effect of Dividing Work</h2>
+<p>Record elapsed time to completion and total work time together with rework, handoff gaps, duplicate changes, and review cost. Compare the stage-based and flow-based approaches by splitting tasks of similar difficulty across several runs, and note the environment, human involvement, and model version.</p>
+<p>More parallelism does not guarantee more speed. On small tasks the coordination cost can be larger, so first check whether a single agent is enough. The contract in this article is a design proposal open to review, and it does not claim results from applying it in a real organization or a product implementation.</p>
+</section>

@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> A QA team's responsibilities should be designed around the chain of quality decisions rather than a list of test executions. Decide who judges expected results, verification scope, fixes, and release risk, and make missing responsibilities visible even on a small team.</p>
+<section id="section-1">
+<h2 id="section-1-title">Find the decisions that need an owner, not the headcount</h2>
+<p>You can find the relevant criteria in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">sections 1.4.4 and 1.5 of ISTQB® CTFL v4.0.1 authors (2024)</a>. Testing has management and execution roles. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Before asking how many QA people are appropriate, confirm which user risks and change flows you need to support. You need someone to interpret requirements, someone to set the test approach, someone to prepare environments, someone to investigate results, and someone to accept release risk. One person can take on several of these, but headcount cannot fix a situation where responsibility and authority are missing. To estimate team size, you need to observe the actual workload, including change frequency, depth of verification, automation maintenance, and support work.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Build the responsibility table from activities, decisions, and evidence</h2>
+<p>This article proposes a table of activity, executor, decision owner, consulted parties, deliverable, and handoff condition. For example, the product or business owner decides the correct answer for a requirement, and QA can raise questions about ambiguity and verifiability. Developers make the fix, but whoever confirms it should receive the fixed version and the reproduction conditions. Where decision rights overlap, name a final owner and set a delegate path for absences. What matters more than filling in the cells is confirming where real requests actually go.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: assigning roles in a small service team</h2>
+<p>Suppose that on a hypothetical six-person team, a single QA engineer is set up to approve every release alone. First, split the roles: the product owner for pricing policy, the developer for implementation impact, QA for verification evidence, and the responsible leader for accepting the risk of delivering the service. Even if QA takes reproduction and test design, developers provide small rule checks and evidence for their fixes. Also name a separate owner for responding to external integration outages. This setup is an example to explain responsibility boundaries, not a staffing proposal or a case from any particular organization.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Secure both independence and collaboration</h2>
+<p>If people share the same implementation assumptions, they can miss the same things together, so a review from a different perspective is useful. Conversely, if QA is completely separated from requirements and design, important information may arrive late. You could consider having a different role review the expected results for high-risk items, while ordinary items are settled quickly within the team. Independent review does not mean shifting blame or serving as a final rubber stamp. Reviewers need access to the source policy and enough evidence.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Check whether the responsibility table works against real flows</h2>
+<p>Walk through one representative defect and one urgent change hypothetically. Check which owner receives an undecided policy, an environment outage, and a deferred risk. If gaps or waits appear, adjust the handoff conditions and authority before adding more role names. For new members, explain not only where the documents are but also whom to ask and what the exit criteria are. After a period of time, you can review the causes of repeated waiting and rework and update the table. This is not about fixing an organizational structure; it is about reducing gaps in collaboration.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next piece of work</h2><ul>
+<li>Does each quality decision have a final owner?</li>
+<li>Do the people who execute have the authority and inputs they need?</li>
+<li>Have you checked the handoff path for urgent and absence situations?</li>
+</ul>
+<p>This article does not propose headcount by team size or the legal responsibility of any particular job. Real organizational design requires additionally checking contracts, workload, expertise, and the scope of operational support.</p></section>

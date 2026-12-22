@@ -1,0 +1,24 @@
+{
+  "slug": "llm-application-quality-characteristics",
+  "title": "Quality Characteristics of LLM Applications: Evaluating Conditions Beyond the Answer",
+  "description": "An LLM app must be evaluated not only on facts, grounding, and instruction following, but also on permissions, execution state, latency, and recovery. This article proposes linking failure conditions and evidence to each quality characteristic, and a design that does not hide important failures in an average score.",
+  "audience": "QA, development, and product owners who set software quality criteria and verification plans",
+  "question": "Along what axes should you break down the quality of an LLM app whose answers sound natural?",
+  "summary": "An LLM app must be evaluated not only on facts, grounding, and instruction following, but also on permissions, execution state, latency, and recovery. This article proposes linking failure conditions and evidence to each quality characteristic, and a design that does not hide important failures in an average score.",
+  "scope": "This is a conceptual and verification-design guide that draws on public source texts. The cases and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "LLM quality",
+    "Evaluation characteristics",
+    "Applications"
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 25010:2023 — Product quality model",
+      "supports": "Public abstract on the edition, scope, nine characteristics, and use in requirements, measurement, and evaluation of the product quality model. The paid full text of the standard was neither reviewed nor certified."
+    },
+    {
+      "title": "NIST AI 600-1 — Generative Artificial Intelligence Profile",
+      "supports": "A source text describing risks of generative AI such as confabulation. The hypothetical examples and evaluation criteria are this article's proposals and are not evidence of measured effects."
+    }
+  ]
+}

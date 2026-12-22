@@ -1,0 +1,24 @@
+{
+  "slug": "owasp-top-ten-defensive-verification-plan",
+  "title": "A Security Review Plan Based on OWASP Top 10:2025",
+  "description": "The OWASP Top 10 is an awareness document about major web application risks. Use the current 2025 edition as a starting point to define the product's defensive requirements, and link detailed verification to a separate table of requirements and evidence.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "Can the OWASP Top 10 be used as a complete list of security tests?",
+  "summary": "The OWASP Top 10 is an awareness document about major web application risks. Use the current 2025 edition as a starting point to define the product's defensive requirements, and link detailed verification to a separate table of requirements and evidence.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report real experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "OWASP Top 10 2025",
+    "Defensive review",
+    "Security requirements"
+  ],
+  "sources": [
+    {
+      "title": "OWASP Top 10:2025",
+      "supports": "The currently published awareness document on major web application risks. It does not guarantee the safety of any individual system or that verification is complete."
+    },
+    {
+      "title": "OWASP — Application Security Verification Standard 5.0.0",
+      "supports": "The verification criteria for web application security requirements and the published version. The text is a design for authorized defensive checks."
+    }
+  ]
+}

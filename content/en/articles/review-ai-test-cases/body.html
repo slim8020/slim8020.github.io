@@ -1,0 +1,34 @@
+<section id="problem">
+  <h2 id="problem-title">Distinguish having many cases from judging them sufficient.</h2>
+  <p>Asking AI for test ideas gets you a list. Whether that list adequately covers the product's conditions is a separate judgment. You need to check whether it includes rules that are not in the requirements, or leaves out important exceptions.</p>
+  <p>This article is not the result of measuring any AI tool's performance. From the viewpoint of tracing the basis for tests, it proposes questions to use when reviewing a draft.</p>
+  <p><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=20">Section 1.4.4 of ISTQB CTFL v4.0.1</a> describes traceability among the test basis, test work products, results, and defects. The AI draft review proposed here also starts by linking each case to the basis it is meant to check.</p>
+</section>
+<section id="approach">
+  <h2 id="approach-title">Connect requirements, conditions, and expected results.</h2>
+  <ul><li>Which requirement or risk does this case check?</li><li>Is the basis for the expected result in the material provided?</li><li>Does it omit inputs, states, or roles outside the normal flow?</li><li>Are the data and preconditions needed for execution clear?</li><li>Are there cases that duplicate the same intent with only different wording?</li></ul>
+  <p>When there is no material to base a judgment on, rather than having the AI fill in plausible values, it is better to leave the gap as a question to be answered.</p>
+</section>
+<section id="example">
+  <h2 id="example-title">Example: compare the username conditions against the draft.</h2>
+  <p>The following requirements are a hypothetical policy to illustrate the review method. R1 requires a length of 3 to 20 characters (inclusive), R2 allows only lowercase English letters and digits, and R3 rejects usernames that are already registered. Assume that length is defined as the number of ASCII input characters in this example and that whitespace is not removed automatically.</p>
+  <p>The "expected result in the draft" below is an example made for explanation, not actual AI output or an execution result.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Hypothetical test case draft review example">
+    <table><caption>Find errors and omissions by linking basis to expected results</caption><thead><tr><th scope="col">Input and state</th><th scope="col">Expected result in the draft</th><th scope="col">Review judgment</th></tr></thead><tbody>
+      <tr><th scope="row">Unregistered ab, 2 characters</th><td>Reject</td><td>Expected result matches R1</td></tr>
+      <tr><th scope="row">Unregistered abcdefghijklmnopqrst, 20 characters</th><td>Reject</td><td>R1 allows up to 20 characters, so change to accept</td></tr>
+      <tr><th scope="row">Registered tester01</th><td>Accept</td><td>Change to reject per R3. The registered state must be prepared</td></tr>
+      <tr><th scope="row">Unregistered ab1, 3 characters</th><td>No case</td><td>Add the minimum allowed length condition</td></tr>
+      <tr><th scope="row">Input containing uppercase letters and whitespace</th><td>No case</td><td>Add a rejection case consistent with R2 and the whitespace assumption</td></tr>
+    </tbody></table>
+  </div>
+  <p>Do not conclude from this table alone that all conditions are covered. You should also check a 21-character input, an input that violates several rules at once, and how to prepare and reset the duplicate state. For error priorities or messages the requirements do not define, do not fill them in arbitrarily; leave them as questions to confirm with the owner.</p>
+</section>
+<section id="limits">
+  <h2 id="limits-title">Do not end verification with a re-review by the same AI.</h2>
+  <p>Follow-up questions can improve a draft, but the basis for expected results and the feasibility of execution must be confirmed with real materials and environments. Before finalizing test cases for actual work, an owner who knows the product policy needs to review ambiguous conditions, and the cases need to be confirmed by actually running them.</p>
+</section>
+<section id="next-step">
+  <h2 id="next-step-title">Leave a review trail on a small requirement.</h2>
+  <p>Pick a small requirement you can share publicly, and check the generated draft for omissions, duplicates, and missing basis. To talk about improvement effects, you also need to prepare what criteria you compared against and what you observed.</p>
+</section>

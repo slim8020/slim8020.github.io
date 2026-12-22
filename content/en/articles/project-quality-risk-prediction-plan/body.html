@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Decide What You Are Predicting First</h2>
+<p>"Project risk" can mean very different events, such as schedule slips, critical defects, production incidents, or missed requirements. If you do not define the target event and the observation window, even the same score leaves unclear who is expected to take what action. Prediction needs a different kind of verification from an analysis that merely displays related data nicely.</p>
+<p>This article does not report training on real Jira data or any prediction results. It explains design principles with a synthetic example, without internal organization size or ticket content.</p>
+</section>
+
+<section>
+<h2 id="section-2">Record the Prediction Time and the Target Together</h2>
+<p>You can set the prediction time at 7 days before a release and the target as whether a defect of a given severity occurs within 14 days after release. You must also define the severity criteria and how to handle releases whose post-release observation has not finished. Do not use the final defect count or closed status created after the prediction time as inputs.</p>
+<p>The NIST AI RMF is background for assessing AI risk in context. You can plan an evaluation that records the model's impact on decisions and looks at the cost of false alarms and missed risks together. <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: A Pre-Release Warning</h2>
+<p>The hypothetical input is, for each of 20 past releases, the number of unresolved critical defects, the change scope, and the ratio of unverified requirements, all recorded up to the prediction time. Build the baseline from data at earlier points in time and evaluate on later releases. The expected output is a table showing, for each release, whether a warning was raised, the basis time, and whether it matched the actual target event.</p>
+<p>If you put an "incident cause" label added after the release into the input, you effectively look into the future, and the evaluation may look optimistic. The 20 is an illustrative size and does not claim that a sufficient sample or predictable data has been secured.</p>
+</section>
+
+<section>
+<h2 id="section-4">An Evaluation Table That Compares Against Simple Baselines</h2>
+<p>The first comparison targets are interpretable baselines, such as the base rate over a recent period or a rule that warns when an unresolved critical defect exists. No matter how complex an AI model is, the case for adopting it is weak if it is no more practical than these baselines. Record precision, recall, warning volume, and review time together, and look at the cost of changing the threshold.</p>
+<p>The checklist covers the target definition, the time an input becomes available, a time-ordered split, handling of missing data, the baseline model, the action after a warning, and the reviewer. Do not claim that rare critical events were found well based on overall accuracy alone.</p>
+
+<p>The example below shows how to turn the proposals in this article into a record. When you apply it, fill in the supporting evidence and the owner status, and leave unchecked items as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Timing review table for prediction data"><table><caption>Timing review table for prediction data</caption><thead><tr><th scope="col">Data</th><th scope="col">Usable as input?</th><th scope="col">Why to record it</th></tr></thead><tbody><tr><th scope="row">Unresolved defects 7 days before release</th><td>Only data actually filed up to that point</td><td>Tickets written later are information that was unknown in the past</td></tr><tr><th scope="row">Final release delay in days</th><td>Treat only as a target or an observed outcome</td><td>It is confirmed after the prediction, so using it as input is leakage</td></tr><tr><th scope="row">Post-production critical defect label</th><td>Usable as a target defined in advance</td><td>Needs a judgment time, criteria, and an observation window</td></tr><tr><th scope="row">Actions taken after a warning</th><td>Record the intervention history separately from the evaluation</td><td>Actions can change the actual outcome</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">How the Risk Score Is Used</h2>
+<p>A score can be used to suggest priorities for additional review, but it may lack the information needed to fully replace release approval. Check what supports a high score, whether missing data pushed the score up, and whether teams gain an incentive to manipulate the values.</p>
+<p>If a particular team's ticket-writing habits affect the risk score, actual product risk and recording practice can be confused. When the organization or product changes, do not apply the model as is. Review the data definitions and distributions again.</p>
+</section>
+
+<section>
+<h2 id="section-6">Operate Without Hiding Prediction Failures</h2>
+<p>Keep both the cases where a warning was raised but no problem occurred and the cases where no warning was raised but a problem did occur. If the problem disappeared because someone acted on the warning, it is hard to conclude it was simply a false positive, so record the actual intervention as well. State the conditions under which the evaluation and operational actions influence each other.</p>
+<p>This article has no trained model, validation data, or measured metrics. Do not present relationship-based explanations or past statistics as future prediction performance. After checking the evaluation flow with synthetic data, verify validity on real records that can be disclosed.</p>
+</section>

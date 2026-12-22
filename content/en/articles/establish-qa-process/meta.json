@@ -1,0 +1,20 @@
+{
+  "slug": "establish-qa-process",
+  "title": "Building a Quality System in an Organization with No QA Process",
+  "description": "Rather than building a large quality organization or a pile of documents from the start, connect requirements, verification, and verdicts for a single user flow. This article proposes an approach of defining minimal deliverables and owners, identifying the causes of omissions in a small release, and adjusting the process.",
+  "audience": "QA, development, and product owners who want to connect product requirements with verification evidence",
+  "question": "What minimal system should a team with no QA procedures start with?",
+  "summary": "Rather than building a large quality organization or a pile of documents from the start, connect requirements, verification, and verdicts for a single user flow. This article proposes an approach of defining minimal deliverables and owners, identifying the causes of omissions in a small release, and adjusting the process.",
+  "scope": "This article covers conceptual and design proposals and explicitly labeled hypothetical cases. It does not claim adoption outcomes at any real organization, predicted performance, or completed QREL implementation.",
+  "topics": [
+    "QA process",
+    "Completion criteria",
+    "Traceability"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors — Foundation Level Syllabus",
+      "supports": "The concepts of test analysis, planning, traceability, risk, and independence are referenced in the relevant sections. The schedules, hypothetical cases, tables, and templates below are this article's application proposals, not mandatory procedures of the standard."
+    }
+  ]
+}

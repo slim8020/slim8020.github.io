@@ -1,0 +1,36 @@
+<section id="problem">
+  <h2 id="problem-title">The phrase "good quality" alone makes it hard to set an order.</h2>
+  <p>Even if you want to check every feature thoroughly, a team's time and environments are limited. To agree on which user flow to check first, you need to talk concretely about the outcomes the service must protect and the risks it can least afford to miss.</p>
+  <p><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=52">Section 5.2 of ISTQB CTFL v4.0.1</a> separates the likelihood of a risk from its impact and connects product risk analysis to test scope and priorities. This article turns that perspective into questions a team can answer together.</p>
+</section>
+<section id="strategy-record">
+  <h2 id="strategy-record-title">In the strategy, record why you chose it and how you will check it.</h2>
+  <p>If you use a goal like "ordering should work well" directly as a test name, it is hard to tell what was checked. I suggest writing the goal, the specific risk, and the condition to check separately, as below. The items and priorities are hypothetical examples for explanation and are not evaluation results for any particular product.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Example linking quality goals to verification">
+    <table><caption>Turning goals into verification items for a hypothetical order service</caption><thead><tr><th scope="col">Quality goal</th><th scope="col">Risk or condition</th><th scope="col">How to check</th></tr></thead><tbody>
+      <tr><th scope="row">The order persists after payment</th><td>Saving the order fails after a payment success response</td><td>Reproduce the failure condition and check consistency between order and payment status</td></tr>
+      <tr><th scope="row">Prevent duplicate orders</th><td>The same request is retried</td><td>Check the number of orders created and the response after the retry</td></tr>
+      <tr><th scope="row">Complete an order on mobile</th><td>The keyboard covers a key button during input</td><td>Check the flow under the target device's screen and keyboard conditions</td></tr>
+    </tbody></table>
+  </div>
+  <p>Judging that a risk is important is different from judging that it happens often. If the impact is large but you do not know the likelihood, rather than arbitrarily attaching a "high" rating, write down why you do not know and what additional data you will gather.</p>
+</section>
+<section id="approach">
+  <h2 id="approach-title">Try writing the goal, the risk, and the check side by side.</h2>
+  <ol><li>Write down what users must be able to complete.</li><li>Write down the situations that block it or lead to a wrong result.</li><li>Review the impact and likelihood if it fails.</li><li>Decide the tests and the environment needed to check the important risks.</li></ol>
+  <p>This order is a proposal for starting a discussion. If quantifying is hard, it is better to record the basis for your judgment and where opinions differ than to force a falsely precise score.</p>
+</section>
+<section id="example">
+  <h2 id="example-title">Example: if users must be able to complete an order</h2>
+  <p>Consider a hypothetical service whose goal is order completion. Whether an order going missing after a successful payment has the same impact as a small display error in a product description is something the team should judge together. Separating risks with different impacts also makes it easier to explain the test order.</p>
+  <p>This example is not an actual incident record or a risk assessment of any particular service. Real priorities should be decided after checking the product's users, operations, and constraints.</p>
+</section>
+<section id="limits">
+  <h2 id="limits-title">The scope you did not verify is also part of the strategy.</h2>
+  <p>Setting priorities does not make the remaining risks disappear. Record separately the conditions you could not check for lack of an environment, the assumptions that need review, and the scope to recheck later. Keep "testing is finished" distinct from the claim that all product risk has been resolved.</p>
+  <p>For example, if you could not reproduce an actual outage at an external payment provider, record that you checked only a simulated failure response. Conveying both which risks you reduced and the scope you still do not know lets it serve as the basis for a release decision.</p>
+</section>
+<section id="next-step">
+  <h2 id="next-step-title">Start the discussion with the single most important flow.</h2>
+  <p>Write down one goal and a few failure situations, then talk about what basis you will use to check them first. After that, you can connect which methods you need, such as automation, API, or non-functional verification.</p>
+</section>

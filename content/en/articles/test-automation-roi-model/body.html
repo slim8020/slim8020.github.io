@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Ask about recoverable cost, not execution speed</h2>
+<p>Automation ROI should compare, in the same unit, the time saved from reduced manual execution minus the costs of building, maintaining, and analyzing failures. A feature that runs few times or whose verdicts change often may be hard to pay back even if it runs quickly. This article proposes a calculation sheet that fixes the decision period and cost range first.</p>
+<p>The 2 weeks, 100 cases, 30 repeated cases, and 10 priority automations remaining in the plan are the conditions of an adoption-negotiation role play. They are not savings achieved in a real project. In particular, unless you decide whether the 6 manual hours cover all 100 cases or only the 10 candidates, you cannot use that value as an automation benefit as it is.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Distinguish one execution from one judgment</h2>
+<p><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">The discussion of tool adoption in ISTQB CTFL v4.0.1</a> covers both the benefits and the risks of tools. The cost model proposed here is a way to count the work people can actually reduce, rather than to focus on tool names. If people can do other work while automation runs, do not convert all machine wait time into labor cost.</p>
+<p>Put test design, data preparation, environment integration, and review in the build cost. Put run preparation, result review, error analysis, and average maintenance in the per-run cost. Calculate license and device costs separately as money, without mixing them with time. It is also important not to interpret the savings directly as headcount that could be cut.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical calculation: repeating 10 candidates 20 times</h2>
+<p>Assume that manually executing and judging 10 hypothetical candidates takes 60 minutes per run, human involvement after automation takes 15 minutes, and the maintenance cost allocated per run is 10 minutes. The build takes 16 hours. The net saving is 35 minutes per run, or 700 minutes over 20 runs. Because that is less than the 960-minute build, the net benefit over this period is -260 minutes.</p>
+<p>The simple payback point is 960÷35, so after the 28th run. This is an expected value in a calculation example, not a measurement result. If failure analysis needs 20 more minutes per run, the net saving drops to 15 minutes and payback takes 64 runs. This is why you should set upper and lower bounds on maintenance cost instead of a single optimistic initial value.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Items to put on a decision card</h2>
+<p>A team can fill in the items below for each candidate over the same period. After calculating, do not leave only "payback in 28 runs." Also record which work shrinks and by how much, and the conditions under which the result flips. Frequent product changes can change both the number of repetitions and the maintenance cost at the same time.</p>
+<dl>
+<dt>Scope</dt><dd>State the 10 candidates, the 20-run evaluation period, and the work actually included in the 60 manual minutes.</dd>
+<dt>Initial investment</dt><dd>Record separately the time actually spent on design, implementation, data, and review.</dd>
+<dt>Recurring cost</dt><dd>Distinguish execution wait from human involvement, and root-cause analysis from maintenance.</dd>
+<dt>Stop condition</dt><dd>If the feature changes before the expected payback point, revisit the scope of automation.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Separate the value that calculation cannot decide</h2>
+<p>Overnight execution and early detection of errors that people used to miss are value beyond time savings. But do not inflate ROI by plugging in an arbitrary amount for the loss from defects that were never found. Report risk reduction separately, based on whether important scenarios were detected and the evidence for it, and keep it apart from the assumptions behind the economic figures.</p>
+<p>This article did not investigate execution frequency, failure rates, or actual labor costs. The calculation sheet is a starting point for discussing budget and automation scope, and it does not prove effects after adoption. You should calibrate the model after recording the actual human involvement time for one candidate over a set period.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgment and the source to check</h2><ul><li><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">ISTQB CTFL v4.0.1 authors, Foundation Level Syllabus</a> — General concepts of test levels, risk, and test tools. The specific design and figures are this article's proposals.</li></ul></section>

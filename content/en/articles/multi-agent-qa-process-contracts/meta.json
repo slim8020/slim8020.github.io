@@ -1,0 +1,20 @@
+{
+  "slug": "multi-agent-qa-process-contracts",
+  "title": "Multi-Agent QA Process: Design the Handoff Contract, Not Just the Roles",
+  "description": "Multi-agent QA needs clear inputs, outputs, definitions of done, and ownership more than role names. This article proposes ways to manage handoff gaps and duplicated work by applying stage-based and user-flow-based splits to a hypothetical task.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "Why does the chain of quality evidence break even when you add more agents?",
+  "summary": "Multi-agent QA needs clear inputs, outputs, definitions of done, and ownership more than role names. This article proposes ways to manage handoff gaps and duplicated work by applying stage-based and user-flow-based splits to a hypothetical task.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report real experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Multi-agent",
+    "Handoff contract",
+    "QA process"
+  ],
+  "sources": [
+    {
+      "title": "NIST — AI Risk Management Framework",
+      "supports": "A public introduction to a framework for managing AI risk in context. The role, approval, and evaluation design in the text is an editorial proposal."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "ai-security-findings-evidence-review",
+  "title": "How to Separate Claimed Findings from Confirmed Problems in AI Security Testing",
+  "description": "AI output and automated tool warnings should start as review candidates. This article proposes reporting criteria that compare policy, configuration, logs, and actual observations in an authorized defensive check, and keep suspected, confirmed, fixed, and re-verified as separate statuses.",
+  "audience": "QA, development, and product staff who define software quality criteria and verification plans",
+  "question": "When an AI says something is vulnerable, what status should the report record?",
+  "summary": "AI output and automated tool warnings should start as review candidates. This article proposes reporting criteria that compare policy, configuration, logs, and actual observations in an authorized defensive check, and keep suspected, confirmed, fixed, and re-verified as separate statuses.",
+  "scope": "A conceptual and verification-design guide based on public source documents. Cases and figures are hypothetical and do not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "AI security reporting",
+    "Evidence levels",
+    "Defensive review"
+  ],
+  "sources": [
+    {
+      "title": "OWASP — Application Security Verification Standard 5.0.0",
+      "supports": "Verification criteria for web application security requirements and the public release. The text is a design for an authorized defensive check."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "ai-safety-evaluation-governance",
+  "title": "AI Red Teaming and Safety Evaluation: Scope and Evidence Design for Defensive Reviews",
+  "description": "An AI safety evaluation must first set the authorized scope, the assets to protect, the stop conditions, and how evidence is handled. This article describes the planning and reporting criteria for an approved defensive review, not attack techniques.",
+  "audience": "QA, development, and product staff who define software quality criteria and verification plans",
+  "question": "What boundaries must be set before testing in an AI safety review?",
+  "summary": "An AI safety evaluation must first set the authorized scope, the assets to protect, the stop conditions, and how evidence is handled. This article describes the planning and reporting criteria for an approved defensive review, not attack techniques.",
+  "scope": "A conceptual and verification-design guide based on public source documents. Cases and figures are hypothetical and do not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "AI safety",
+    "Defensive evaluation",
+    "Review governance"
+  ],
+  "sources": [
+    {
+      "title": "NIST AI 600-1 — Generative Artificial Intelligence Profile",
+      "supports": "The source document describing generative AI risks such as confabulation. The hypothetical examples and evaluation criteria are this article's proposals, not measured evidence of effectiveness."
+    }
+  ]
+}

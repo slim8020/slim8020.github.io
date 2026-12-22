@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Do not judge business success by a status code alone</h2>
+<p>API testing should include both sending a request and comparing the response and side effects against expected values. Even with a success status code, a required field may be missing or a wrong order may be stored. Designing the shape of the contract and the business outcome separately makes it easier to explain what evidence a test passed on.</p>
+<p>There is no established hands-on experience with direct API verification, and no publishable execution record. This article is therefore a conceptual guide built on a hypothetical order API. The paths, inputs, and status codes in the text are not a real service contract, and to apply the same rules to a product, the owner must confirm the contract.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Separate protocol evidence from product policy</h2>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110</a> defines the meaning of HTTP methods and response codes. By contrast, how many items an order may contain and how retries are handled are product business policies. Quoting the HTTP standard alone cannot determine every expected value for a product.</p>
+<p>A verification design lists the method, path, authentication conditions, headers, body, and prior state as inputs, and the status code, response body, follow-up queries, and side effects as outputs. It distinguishes in-progress work from completed work, and for asynchronous responses it separately agrees on when completion will be observed and on a wait limit.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Concrete expected results for a hypothetical order creation</h2>
+<p>The hypothetical contract says that sending product P-1 with quantity 2 to POST /orders returns a 201 response and an order ID. The input conditions are test account U-1, a unit price of 10,000 KRW, and 5 units in stock. The expected values are a total of 20,000 KRW, the same order on a follow-up query, and 3 units in stock. The test has not been run yet.</p>
+<p>In this hypothetical contract, a quantity of 0 should return 400 with the error code INVALID_QUANTITY and should change neither the order nor the stock. If you check only the number 400, a request rejected for the wrong reason can still pass. You need to be able to check separately the cause of the error, the explanation the user needs, and the absence of side effects.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">A verification card to keep for each request</h2>
+<p>The items below can be written in an API design review without any tools. Once real responses are available, do not overwrite the predicted values; keep expected and observed values separate. Remove secret tokens and personal information before storing them as evidence, according to the intended disclosure and retention scope.</p>
+<dl>
+<dt>Prior state</dt><dd>Fix the account, product, stock, existing orders, and permissions.</dd>
+<dt>Request contract</dt><dd>Record the method, path, required headers, body, and contract version.</dd>
+<dt>Expected output</dt><dd>Distinguish the status, error code, field values, and follow-up query results.</dd>
+<dt>Side effects</dt><dd>Check stock, events, duplicate creation, and state preservation on failure.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Record the gap between the test environment and the real integration</h2>
+<p>If payment, email, or inventory in the test server are stand-ins, the effect on the real external services remains unverified. Do not read this example as an exercise that sends write requests to production data. The premise is to run it only after preparing an authorized environment, synthetic data, and a cleanup method.</p>
+<p>Schema, state transitions, permissions, concurrent requests, and performance are separate risks. Even if basic success and error response checks pass, do not report that everything has been verified. The next step is to pick one state change that matters in your product, specify the contract, inputs, and observation points, and compare expectation with reality.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc9110">IETF — RFC 9110 HTTP Semantics</a> — The meaning of HTTP methods, status codes, and idempotency. The business rules of the hypothetical order service are editorial examples.</li></ul></section>

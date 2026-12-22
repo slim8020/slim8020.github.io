@@ -1,0 +1,18 @@
+{
+  "slug": "test-strategy-and-plan-design",
+  "title": "A Minimal Set of Documents Linking Test Strategy and Test Plan",
+  "description": "A test strategy describes the approach for responding to risk, and a test plan describes the commitment to carry out that approach with this scope, schedule, and resources. Check the reasons for the choices and whether the work can actually proceed, not the volume of documents.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "A Minimal Set of Documents Linking Test Strategy and Test Plan",
+  "summary": "A test strategy describes the approach for responding to risk, and a test plan describes the commitment to carry out that approach with this scope, schedule, and resources. Check the reasons for the choices and whether the work can actually proceed, not the volume of documents.",
+  "scope": "A conceptual guide and application design for a minimal set of documents linking test strategy and test plan. Hypothetical examples are not actual execution or measurement results, and the article makes no claims about adoption outcomes in any organization.",
+  "topics": [
+    "A minimal set of documents linking test strategy and test plan"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024) — 5.1.1",
+      "supports": "A plan needs a scope and an approach. The specific hypothetical policies, procedures, and checklists are proposals in this article and are not evidence of real-world effectiveness."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "mobile-application-test-design",
+  "title": "Handling Lifecycle and Real-Device Conditions in Mobile App Testing",
+  "description": "Mobile testing must check the effects of app switching, interruption, permissions, network, and screen changes on top of shared business rules. Record per-OS criteria and real-device conditions, and distinguish the evidence scope of emulators and mirroring.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Handling lifecycle and real-device conditions in mobile app testing",
+  "summary": "Mobile testing must check the effects of app switching, interruption, permissions, network, and screen changes on top of shared business rules. Record per-OS criteria and real-device conditions, and distinguish the evidence scope of emulators and mirroring.",
+  "scope": "A conceptual guide and application design on handling lifecycle and real-device conditions in mobile app testing. Hypothetical examples are not real execution or measurement results and do not claim organizational adoption outcomes.",
+  "topics": [
+    "Handling lifecycle and real-device conditions in mobile app testing"
+  ],
+  "sources": [
+    {
+      "title": "Android Developers — Core app quality guidelines",
+      "supports": "The Android guidelines address state preservation. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of empirical effects."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "trust-agent-completion-reports",
+  "title": "Conditions for Trusting an Agent's Task Completion Report",
+  "description": "A completion report can be verified when you connect the agent's statement to the state of an external system. This article proposes separating request acceptance, execution end, artifact storage, and business goal achievement, and keeping the same task ID and re-queryable evidence.",
+  "audience": "QA engineers, developers, and product owners who want to connect product requirements to verification evidence",
+  "question": "What evidence should you check when an agent says it has finished a task?",
+  "summary": "A completion report can be verified when you connect the agent's statement to the state of an external system. This article proposes separating request acceptance, execution end, artifact storage, and business goal achievement, and keeping the same task ID and re-queryable evidence.",
+  "scope": "Covers conceptual and design proposals and clearly labeled hypothetical cases. It does not claim adoption outcomes in any real organization, predictive performance, or that QREL has been implemented.",
+  "topics": [
+    "AI agents",
+    "Completion evidence",
+    "Reliability"
+  ],
+  "sources": [
+    {
+      "title": "OpenTelemetry — Traces",
+      "supports": "An observability concept that links the request path and spans. The completion evidence card and the state model are design proposals in this article."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "test-evidence-and-result-status",
+  "title": "Test Evidence That Distinguishes PASS, FAIL, Blocked, Not Run, and Pending Judgment",
+  "description": "Use PASS only when a result actually executed under defined conditions matches a well-founded expectation. Not executed, blocked by the environment, and insufficient criteria are different statuses, and the existence of a record file must be distinguished from the success of verification.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Test evidence that distinguishes PASS, FAIL, blocked, not run, and pending judgment",
+  "summary": "Use PASS only when a result actually executed under defined conditions matches a well-founded expectation. Not executed, blocked by the environment, and insufficient criteria are different statuses, and the existence of a record file must be distinguished from the success of verification.",
+  "scope": "A conceptual guide and application design for test evidence that distinguishes PASS, FAIL, blocked, not run, and pending judgment. Hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes for any organization.",
+  "topics": [
+    "Test evidence that distinguishes PASS, FAIL, blocked, not run, and pending judgment"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024), Sections 1.4.1 and 5.3.2",
+      "supports": "Record the comparison of the execution result with the expected result. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of effectiveness."
+    }
+  ]
+}

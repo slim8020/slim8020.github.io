@@ -1,0 +1,13 @@
+{
+  "slug": "qrel-test-case-quality-rubric-design",
+  "title": "Evaluating QREL Test Case Quality: A Design That Reveals Defect Types, Not Just a Score",
+  "description": "What criteria and reference material should be used to evaluate the quality of generated cases?",
+  "audience": "Developers, QA engineers, and product owners who define the scope and evidence for automation and quality verification",
+  "question": "What criteria and reference material should be used to evaluate the quality of generated cases?",
+  "summary": "Evaluating test case quality means looking not only at whether fields are filled in, but also at whether inputs and expected values are clear, whether the case checks important risks, and whether it relies on unsupported assumptions. A rubric that shows the defect types to fix and the evidence behind them may be more useful in practice than a single total score. This article proposes design criteria for reviewing QREL's evaluation feature.",
+  "scope": "This is a conceptual and design guide, not a hands-on exercise. It uses hypothetical inputs and expected results, and it does not verify direct tool execution, comparative measurements, or QREL's current implementation status.",
+  "topics": ["QREL", "Test case evaluation", "Evaluation criteria"],
+  "sources": [
+    {"title": "NIST — AI 600-1 (2024)", "supports": "Risks of generative AI, such as confabulation. This does not demonstrate the actual effectiveness of the proposed evaluation framework."}
+  ]
+}

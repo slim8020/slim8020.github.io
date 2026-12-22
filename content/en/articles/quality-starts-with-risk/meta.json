@@ -1,0 +1,13 @@
+{
+  "slug": "quality-starts-with-risk",
+  "title": "How Do Quality Goals Become a Test Strategy?",
+  "description": "Questions that connect the abstract goal of good quality to product risks and verification priorities.",
+  "audience": "QA and development teams that set test scope and priorities",
+  "question": "How do you connect a quality goal to concrete testing decisions?",
+  "summary": "When setting quality goals, write down the outcomes that matter to users together with the risks that get in their way. Then review each risk's impact and likelihood to decide what to check first. A test strategy should record both the scope you chose and the scope you could not verify.",
+  "scope": "A conceptual guide for discussing test strategy. It does not claim operating cases at any particular organization or quantitative effects.",
+  "topics": ["Quality process", "Test design"],
+  "sources": [
+    {"title": "ISTQB® CTFL v4.0.1 authors (2024) — 5.2 Risk management", "supports": "Referenced the concept of linking product risk analysis to the prioritization of test effort."}
+  ]
+}

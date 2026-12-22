@@ -1,0 +1,24 @@
+{
+  "slug": "iso-25010-quality-model-application",
+  "title": "Applying the ISO/IEC 25010:2023 Software Quality Model to Requirements",
+  "description": "ISO/IEC 25010:2023 is a reference model for specifying, measuring, and evaluating product quality. This article explains the model's role within the scope of the public abstract and proposes how to use it in reviewing hypothetical requirements.",
+  "audience": "QA, development, and product owners who set software quality criteria and verification plans",
+  "question": "How do you turn a quality model into actual review questions?",
+  "summary": "ISO/IEC 25010:2023 is a reference model for specifying, measuring, and evaluating product quality. This article explains the model's role within the scope of the public abstract and proposes how to use it in reviewing hypothetical requirements.",
+  "scope": "This is a conceptual and verification-design guide that draws on public source texts. The cases and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "ISO 25010",
+    "Quality model",
+    "Evaluation scope"
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 25010:2023 — Product quality model",
+      "supports": "Public abstract on the edition, scope, nine characteristics, and use in requirements, measurement, and evaluation of the product quality model. The paid full text of the standard was neither reviewed nor certified."
+    },
+    {
+      "title": "GSO ISO/IEC 25010:2025 public preview — section 3 of the adopted text ISO/IEC 25010:2023",
+      "supports": "In the public preview of GSO's formally adopted edition, I confirmed the basis for the English names and short descriptions of the nine characteristics. The Korean-language wording and business questions in the table are editorial explanations, and the full paid text was not reviewed in its entirety."
+    }
+  ]
+}

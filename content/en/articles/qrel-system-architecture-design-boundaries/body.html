@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Connect management and execution, but propagate failures</h2>
+<p>When reviewing the QREL architecture, you can draw storing managed data, requesting execution, invoking tools, collecting evidence, and judging results as separate responsibilities. What matters is less the number of technical boxes than preserving which version each input and result refers to. Even when a tool does not respond, the management screen must not show a success that has no evidence.</p>
+<p>Earlier planning notes mention a skeleton that controls real devices through a CLI, a custom MCP, and Midscene.js, along with integration boundaries that were not completed. I did not open the current private code to check, so this cannot be presented as the latest implementation diagram of QREL as a whole. This article is a design proposal that outlines possible structures and verification questions.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Separate the communication standard from the internal job contract</h2>
+<p>The <a href="https://modelcontextprotocol.io/specification/2025-11-25/architecture">MCP 2025-11-25 architecture</a> describes the separation of host, client, and server. Even if you adopt this standard, the product still has to design job approval, duplicate requests, and result retention on its own. Nor does every component need to be an MCP server.</p>
+<p>In addition, the <a href="https://www.midscenejs.com/mcp">official Midscene guidance</a> describes the current discontinuation of the MCP server package and the Skills and CLI path. Do not fix the latest configuration by the name of a past connection method; first define the contract of an execution adapter that can be swapped out. Whether it is actually supported is something to verify on the chosen version and devices.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">State flow of a hypothetical execution job</h2>
+<p>Hypothetical job J-10 takes case T-2 version 3 and build B-8 as input. Suppose the states are defined as QUEUED→RUNNING→EVIDENCE_READY→JUDGED. If the device connection drops, the job moves from RUNNING to BLOCKED, and the expected result is that the product verdict remains undetermined.</p>
+<p>To keep device operations from being duplicated when the same request arrives twice, separate the job identifier from the attempt number. Even if the tool terminates during one attempt, the screens and logs already collected should be linked to the job, and the missing evidence should be marked. This state machine is an explanatory design that has not been implemented or run.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Contract review card for each boundary</h2>
+<p>You can review an interface using the fields below. First check whether the scope could be built with a single process and file storage, and choose a separation only when concurrent execution and recovery requirements are confirmed. Architectural complexity is not, in itself, evidence of quality.</p>
+<dl>
+<dt>Request contract</dt><dd>Passes the job ID, case version, build, device, and approval status.</dd>
+<dt>State transitions</dt><dd>Defines the allowed moves among ready, running, collected, judged, and aborted.</dd>
+<dt>Result retention</dt><dd>Stores per-attempt observations, logs, screens, and missing items.</dd>
+<dt>Recovery policy</dt><dd>Separates retry from abort for lost connections, duplicates, and timeouts.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Distinguish the diagram from real guarantees</h2>
+<p>Naming the states does not solve race conditions, partial saves, or lost connections. When a job resumes, you must confirm that the app is in the same state, and if you cannot tell whether an external request was already processed, you need a policy to stop safely. Some destructive operations may not be eligible for automatic retry.</p>
+<p>This article did not verify QREL's throughput, recovery performance, or security configuration. The next step is to inject connection failures, duplicate responses, and missing evidence into a synthetic executor and check whether the managed data stays in the expected state. Whether a real AI executor is integrated must be judged on separate implementation and test evidence.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Evidence for the judgments and sources to check</h2><ul><li><a href="https://modelcontextprotocol.io/specification/2025-11-25/architecture">Model Context Protocol — Architecture 2025-11-25</a> — Responsibilities and connection boundaries of host, client, and server. A version-pinned structural reference.</li><li><a href="https://www.midscenejs.com/mcp">Midscene.js — MCP integration has been retired</a> — The current documentation's notice that the MCP server was discontinued, that 1.9.8 is the last supported version, and that users should move to Skills and the CLI.</li></ul></section>

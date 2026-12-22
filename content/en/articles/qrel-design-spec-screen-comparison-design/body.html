@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">First, prepare two inputs that can be compared</h2>
+<p>To compare a design spec with the actual screen, you must align the component, state, screen size, and units. The difference you get by directly subtracting a design file's numbers from the pixels in a captured image is not automatically a defect. If you evaluate QREL's comparison feature, the design needs to store the original values, the conversion conditions, and the basis for the verdict together.</p>
+<p>The product plan includes a question about obtaining UI size, spacing, and font information, but there is no evidence confirming the implementation or accuracy of automatic design-spec comparison. This article is a design proposal for inputs and acceptance criteria, not a result from a real product's comparison or a record of design-compliance outcomes.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Align the meaning of tokens and observed screen values</h2>
+<p>The <a href="https://www.designtokens.org/tr/2025.10/format/">Design Tokens Format Module 2025.10</a> covers a format for exchanging design tokens between tools. It is a Community Group Report, not a W3C Recommendation, and using a token format does not make screen comparison automatic. This article also did not confirm which formats QREL supports.</p>
+<p>In addition, per <a href="https://developer.android.com/training/multiscreen/screendensities">Android's density guidance</a>, you need to distinguish dp, sp, and physical pixels. The font scale setting affects sp, so even the same text-size token can produce a different pixel height. You need to define, per environment, the design's allowed variations and the criteria for a defect.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Expected judgment in a hypothetical button-spacing comparison</h2>
+<p>In a hypothetical Android spec, the spacing between two buttons is 16dp. If the device scale is 3 pixels per dp and the original capture is displayed at 50%, the expected displayed spacing is 24 pixels. Under the condition that you measured 24 pixels in the displayed image, it matches the spec. Mixing the original 48 pixels with the displayed 24 pixels can create a false mismatch.</p>
+<p>If you measured 22 pixels including the button's shadow edge, first check whether the measurement basis differs. Define whether the boundary is the component layout boundary or a color region, and set the rationale for the tolerance. These values are synthetic calculations; they were not measured on a real screen, and tool error was not verified.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Required items in a comparison report</h2>
+<p>The records below separate the numeric difference from the reason for the verdict. Two values with the same token name can apply under different themes, modes, or platforms, so state which variant was actually applied. Items that cannot be compared automatically should remain as targets for manual checking.</p>
+<dl>
+<dt>Spec input</dt><dd>Pin the design version, token, component, state, and platform.</dd>
+<dt>Observation input</dt><dd>Record the original capture, device density, scale, language, and font scaling.</dd>
+<dt>Measurement definition</dt><dd>Define the layout boundary, color region, reference point, and sources of error.</dd>
+<dt>Verdict basis</dt><dd>Keep the conversion formula, spec value, observed value, tolerance criteria, and unmeasured items.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Do not replace fonts and usability with numeric differences</h2>
+<p>It is hard to determine the actual font file from an image, and differences from the reference rendering are also affected by the OS, hinting, and anti-aliasing. Layout numbers can match while information is still hard to understand or operate, so check usability and accessibility separately. Do not extend a passing screen comparison into a guarantee of overall design quality.</p>
+<p>This article does not recommend a single pixel tolerance. You can first record measurement error using synthetic screens with known sizes and spacing plus deliberately altered counterexamples, and then decide the scope of application in the real environment. Claims about the implementation status and accuracy of QREL's features require publicly shareable execution evidence.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgments and sources to check</h2><ul><li><a href="https://www.designtokens.org/tr/2025.10/format/">Design Tokens Community Group — Format Module 2025.10</a> — A format for exchanging design tokens. It is a Community Group Report, not a W3C Recommendation. It is not used as evidence of QREL support.</li><li><a href="https://developer.android.com/training/multiscreen/screendensities">Android Developers — Support different pixel densities</a> — The distinction between dp, sp, and physical pixels, and the user font size setting.</li></ul></section>

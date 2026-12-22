@@ -1,0 +1,18 @@
+{
+  "slug": "state-transition-testing",
+  "title": "Using State Transition Testing to Check Sequences and Prohibited Actions",
+  "description": "State transition testing checks rules where the next state and action depend on the current state and the event. Model business states rather than screen locations, and review allowed transitions, prohibited transitions, and repeated requests together.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Using state transition testing to check sequences and prohibited actions",
+  "summary": "State transition testing checks rules where the next state and action depend on the current state and the event. Model business states rather than screen locations, and review allowed transitions, prohibited transitions, and repeated requests together.",
+  "scope": "A conceptual guide and application design for using state transition testing to check sequences and prohibited actions. Hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes for any organization.",
+  "topics": [
+    "Using state transition testing to check sequences and prohibited actions"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024), Section 4.2.4",
+      "supports": "States and transitions serve as the basis for tests. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of effectiveness."
+    }
+  ]
+}

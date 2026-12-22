@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Look at why code changes, not how many lines it has</h2>
+<p>Maintaining automation code means managing the fixes and failure analysis needed when screen selectors, business policies, test data, or tool versions change. Grouping only the parts that change together, rather than wrapping every action in a shared function, keeps the intent of a test readable. If the cause of a change is hard to find even with many abstractions, maintenance cost does not go down.</p>
+<p>There is only a record of practicing negotiation for adopting automation; actual maintenance time and fix history have not been established. The proposals in this article are therefore design criteria, not operational outcomes. It does not recommend adopting any particular pattern without first checking the existing code.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Separate selectors, business actions, and expected values</h2>
+<p>The <a href="https://playwright.dev/docs/best-practices">official Playwright recommendations</a> cover user-facing locators and test isolation. Using these principles as a reference, you can separate how an element is found from the business rule a test verifies. If only the CSS structure changed but you have to edit the pricing policy too, it is worth revisiting the boundary.</p>
+<p>Put stable, repeated business actions in a shared helper, and keep a case's important inputs and expected values close to the case. If a login helper secretly changes accounts, permissions, and even data cleanup, the test's preconditions become invisible. State side effects explicitly so readers do not have to guess from the function name.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">The scope of fixes for a hypothetical cart change</h2>
+<p>Assume three hypothetical tests check adding a product, changing the quantity, and deleting. If the button's accessible name changes from "Add" to "Add to cart," the expected scope is to edit only the selector definition. By contrast, if the quantity limit changes from 10 to 5, you must edit the boundary expectations around 5 and 6 and the policy basis.</p>
+<p>If all expected values come from a shared configuration, the tests and the implementation can share the same wrong value. Link the limit of 5 to the original approved policy and make the boundary clearly visible in the case. This example is not the result of a real refactoring, and it did not measure code reduction or improvement in maintenance time.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Four questions to use in change reviews</h2>
+<p>The card below helps you judge whether sharing code actually reduces the cost of fixes. Do not group code just because the same code appears twice; check whether the meaning and the reason for change are the same. If conditional branches keep growing in one helper, consider whether you have forced different business actions together.</p>
+<dl>
+<dt>Reason for change</dt><dd>Separate the cause among screen structure, business policy, tools, and data.</dd>
+<dt>Scope of sharing</dt><dd>Group only what changes together, and keep important inputs and expected values visible.</dd>
+<dt>Hidden state</dt><dd>Let the caller know the login, permissions, and data that a helper changes.</dd>
+<dt>Removal decision</dt><dd>Check the unique detection value of a duplicate check and the substitute evidence.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Deletion and retirement are part of maintenance too</h2>
+<p>Tests for retired features, duplicated expensive flows, and reports no one reads create a cost every time they keep running. Before removing a test, though, check whether it still uniquely detects a risk. Even a rarely used test may be worth keeping if its failure has a large impact.</p>
+<p>Perform version updates in a small scope and review changes to the execution, judgment, and evidence formats together. This article does not prove the superiority of any particular Page Object structure or test framework. After recording causes and the work required in the actual fix log, you can start improving the one boundary that breaks most often.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://playwright.dev/docs/best-practices">Playwright — Best Practices</a> — Official recommendations on user-visible behavior, isolation, and stable locators.</li></ul></section>

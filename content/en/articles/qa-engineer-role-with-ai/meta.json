@@ -1,0 +1,20 @@
+{
+  "slug": "qa-engineer-role-with-ai",
+  "title": "Can AI Replace QA Engineers? How to Divide the Work That Needs Judgment",
+  "description": "Rather than asserting that a whole job will be replaced, distinguish each task by its basis for a correct answer, cost of failure, and approval responsibility. AI can assist with drafts and repetitive organization, but whether to adopt it should be judged on actual review data.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "By what criteria should you divide the work you give to AI from the judgments QA is responsible for?",
+  "summary": "Rather than asserting that a whole job will be replaced, distinguish each task by its basis for a correct answer, cost of failure, and approval responsibility. AI can assist with drafts and repetitive organization, but whether to adopt it should be judged on actual review data.",
+  "scope": "This is a conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "QA role",
+    "Delegating to AI",
+    "Review responsibility"
+  ],
+  "sources": [
+    {
+      "title": "NIST — AI Risk Management Framework",
+      "supports": "A public introduction to a framework for managing AI risk in context. The roles, approvals, and evaluation design in the text are editorial proposals."
+    }
+  ]
+}

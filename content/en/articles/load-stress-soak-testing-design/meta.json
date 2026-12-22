@@ -1,0 +1,20 @@
+{
+  "slug": "load-stress-soak-testing-design",
+  "title": "Load, Stress, and Soak Testing: Choosing the Load Curve by Purpose",
+  "description": "Average-load, stress, and long-duration tests answer different questions. A plan should separate normal capacity, behavior beyond the limit, and problems that accumulate over time, with safe stop and recovery conditions.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "Why split tests that send many of the same requests into several types?",
+  "summary": "Average-load, stress, and long-duration tests answer different questions. A plan should separate normal capacity, behavior beyond the limit, and problems that accumulate over time, with safe stop and recovery conditions.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report real experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Load testing",
+    "Stress",
+    "Soak"
+  ],
+  "sources": [
+    {
+      "title": "Grafana k6 — Load test types",
+      "supports": "Distinguishing the purposes of load tests such as average-load, stress, and long-duration tests. The tool was not run and no results were observed."
+    }
+  ]
+}

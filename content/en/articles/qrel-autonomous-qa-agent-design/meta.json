@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-autonomous-qa-agent-design",
+  "title": "Designing an Autonomous QA Agent: QREL's Authority, Termination, and Evidence Contracts",
+  "description": "Autonomy can be designed not as the ability to call tools endlessly but as the ability to manage goals, evidence, and termination conditions within an allowed scope. This article proposes task states, authority boundaries, and recovery contracts for QREL, and does not claim completed implementation or a reliability track record.",
+  "audience": "QA engineers, developers, and product owners who want to connect product requirements to verification evidence",
+  "question": "What limits and termination criteria does QREL's autonomous QA agent need?",
+  "summary": "Autonomy can be designed not as the ability to call tools endlessly but as the ability to manage goals, evidence, and termination conditions within an allowed scope. This article proposes task states, authority boundaries, and recovery contracts for QREL, and does not claim completed implementation or a reliability track record.",
+  "scope": "Covers conceptual and design proposals and clearly labeled hypothetical cases. It does not claim adoption outcomes at any real organization, prediction performance, or that QREL has been fully implemented.",
+  "topics": [
+    "QREL",
+    "QA agent",
+    "Termination conditions"
+  ],
+  "sources": [
+    {
+      "title": "Model Context Protocol — Architecture overview",
+      "supports": "The scope of MCP context exchange and the roles of client and server. It does not mean the protocol automatically guarantees business-fit verdicts or QREL's separated architecture."
+    }
+  ]
+}

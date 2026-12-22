@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Turn the endpoint list into a state transition table</h2>
+<p>If REST API testing is limited to a normal call per path, invalid state changes on the same resource are easy to miss. Write down in a table how creation, retrieval, and cancellation connect and which actions each state allows. The starting point is to consider the meaning of HTTP methods together with the product's transition policy without confusing the two.</p>
+<p>A hypothetical order API is used only as an example, and the article does not claim experience running an actual REST service. Cancellable states and response rules differ by product. Rather than copying the expected results below as they are, you can use them as a frame for checking who can change what, and when, under your own policy.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Distinguish idempotency from identical responses</h2>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9110">The RFC 9110 description of idempotent methods</a> offers the view that sending the same request several times has the same intended server effect as sending it once. It does not mean the same response code must be returned every time. Also, preventing business-level duplicates on a POST retry may require a separate contract.</p>
+<p>For example, even if the first DELETE request returns 204 and later ones return 404, the effect that the resource ends up deleted can be the same. However, if the actual API's policy requires 204 for repeated requests, that contract must also be verified. Specifying the standard's meaning and the response convention the team chose separately reduces confusion in interpretation.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">A hypothetical order cancellation transition</h2>
+<p>Suppose hypothetical resource O-5 can be cancelled only in the PAID state and stays CANCELLED after cancellation. The expected result of the first POST /orders/O-5/cancel request is 200 with CANCELLED, and the refund request must be recorded only once. A separate policy states that resending the same request also returns 200 with CANCELLED.</p>
+<p>In the SHIPPED state, this hypothetical contract expects 409 with CANNOT_CANCEL and the existing state preserved. The response policy for a nonexistent order and for another person's order must be decided separately, taking information disclosure requirements into account. This example was not run against any server or refund system and does not demonstrate retry safety.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Verification items to attach to each transition</h2>
+<p>Linking creation, change, and cancellation with the following card exposes post-conditions that are easy to miss when only a single response passes. For asynchronous processing, distinguish the intermediate state from the completed state, and include in the policy the point at which retrieval can show a consistent value.</p>
+<dl>
+<dt>Transition precondition</dt><dd>Write the current state, the actor, resource ownership, and the external processing state.</dd>
+<dt>Allowed action</dt><dd>Link the method, path, and body to the policy that permits the transition.</dd>
+<dt>Post-condition invariant</dt><dd>Write the expected values for order state, inventory, refund count, and event count.</dd>
+<dt>Repeated request</dt><dd>Define the first response, the resent response, and the final effect separately.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Concurrency and failure recovery need additional design</h2>
+<p>When two users order the same stock at the same time, or retry after a lost response, risks arise that differ from a single sequential request. The state table in this article does not prove concurrency control, transaction guarantees, or duplicate prevention for external refunds. You can design the next tests only after agreeing on the intended invariants and the intermediate states you will tolerate.</p>
+<p>The name REST alone does not determine an API's quality either. Record failure responses, permissions, and observation boundaries against the actual contract version your team provides. Cases that a test tool generates automatically can miss state transitions and business rules, so review them against representative user flows.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc9110">IETF — RFC 9110 HTTP Semantics</a> — The meaning of HTTP methods, status codes, and idempotency. The business rules of the hypothetical order service are editorial examples.</li></ul></section>

@@ -1,0 +1,28 @@
+<p><strong>Short answer:</strong> A quality gate is a decision point that states the evidence needed to move to the next stage and the conditions for holding. Do not design it around a pass-rate number alone; also decide how to handle tests not performed, missing evidence, and exception approvals.</p>
+<section id="section-1">
+<h2 id="section-1-title">First decide which decisions need a gate</h2>
+<p>You can find the relevant criteria in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">section 5.1.3 of ISTQB® CTFL v4.0.1 authors (2024)</a>. Entry criteria and exit criteria are distinguished. The application steps and hypothetical examples below are proposals in this article.</p>
+<p>Adding an approval step to every change does not necessarily reduce risk. Ask what checks are needed at points where the cost of reversal and the impact differ, such as starting implementation, integration, and release. Automated checks can help confirm conditions, but what to allow should be decided by the team's responsibility and the product's risk. If you set the purpose of a gate as "can we make the next decision with the current evidence?" rather than "proving there are no defects," missing conditions are easier to see.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Split conditions into deliverables and verdicts</h2>
+<p>Having a test report is a different condition from having confirmed the critical flows. A report can be used for a decision only if it has a version, an environment, links to requirements, and execution results. For each condition, write the required evidence, the pass criterion, the action on failure, and the decision maker. Do not quietly drop states with tests not performed from the pass-rate calculation. Even if an automation tool returns exit code 0, it is insufficient as a basis for a verification gate if the target tests were not run.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: a release gate for a settlement batch</h2>
+<p>A hypothetical settlement feature makes three checks mandatory before release: totals match, duplicate payment is prevented when the job runs twice, and reprocessing after a failure works. If 20 totals tests passed but the environment for reprocessing is not ready, the status is "mandatory condition unconfirmed." The owner can propose alternatives such as narrowing the scope and deploying the feature in a disabled state, or releasing after verification. This example does not describe an actual release or financial controls; it shows how a policy choice is made.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Give exceptions a reason and an expiry condition</h2>
+<p>In an urgent fix, you may not be able to meet every condition at the same time. An exception record includes the skipped items, the user impact, compensating measures, the owner, and the deadline for recheck. If it only says "management decision," the next owner cannot know the remaining risk. If exceptions repeat, review whether the gate does not fit reality or whether environments and resources are chronically short. An exception approval itself does not turn behavior that was not confirmed into evidence of passing.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Review the accuracy of the signal first</h2>
+<p>Rather than connecting a gate to automatic blocking from the start, you can take existing release records and check what decisions the conditions would drive. If unstable tests block often, or an important test not performed appears as a pass, fix the conditions. Rather than counting blocks, check whether risks were properly surfaced and whether exceptions were closed. Through this process you can separate what can be checked automatically from what needs human judgment, and make responsibility clear.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in the next task</h2><ul>
+<li>Does each gate have evidence, a verdict, and an action on failure?</li>
+<li>Are tests not performed and empty runs never treated as a pass?</li>
+<li>Do exceptions have an owner and a recheck deadline?</li>
+</ul>
+<p>This article is a gate design proposal and does not report an actual deployment-blocking system or any improvement in pass rate. Automated conditions cannot identify every unknown quality risk.</p></section>

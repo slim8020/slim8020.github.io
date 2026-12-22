@@ -1,0 +1,20 @@
+{
+  "slug": "screen-mirroring-ui-measurement-conditions",
+  "title": "How Resolution, Scale, and Fonts in Screen Mirroring Affect UI Verification",
+  "description": "A mirrored image may have passed through the original resolution, density, scaling, cropping, and compression. Record the coordinate conversion assumptions and the error, and confirm font identification, accessibility, and actual touch areas with other evidence.",
+  "audience": "QA, development, and product owners who set software quality criteria and verification plans",
+  "question": "Can you read pixels on a mirrored screen directly as actual UI sizes?",
+  "summary": "A mirrored image may have passed through the original resolution, density, scaling, cropping, and compression. Record the coordinate conversion assumptions and the error, and confirm font identification, accessibility, and actual touch areas with other evidence.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Screen mirroring",
+    "Pixel scale",
+    "UI measurement error"
+  ],
+  "sources": [
+    {
+      "title": "Android Developers — Support different pixel densities",
+      "supports": "The distinction between Android dp and sp and screen density. It is not used as evidence for measured mirroring error or for iOS conversion rules."
+    }
+  ]
+}

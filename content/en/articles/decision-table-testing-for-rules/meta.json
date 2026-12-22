@@ -1,0 +1,18 @@
+{
+  "slug": "decision-table-testing-for-rules",
+  "title": "Reviewing Condition Combinations and Outcomes with Decision Tables",
+  "description": "A decision table lays out rules by combination when several conditions together determine the outcome. Review missing combinations, contradictions, and impossible combinations first, then turn each valid rule into a test.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Reviewing Condition Combinations and Outcomes with Decision Tables",
+  "summary": "A decision table lays out rules by combination when several conditions together determine the outcome. Review missing combinations, contradictions, and impossible combinations first, then turn each valid rule into a test.",
+  "scope": "A conceptual guide and application design on reviewing condition combinations and outcomes with decision tables. Hypothetical examples are not actual execution or measurement results and do not claim adoption outcomes for any organization.",
+  "topics": [
+    "Reviewing Condition Combinations and Outcomes with Decision Tables"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024) — 4.2.3",
+      "supports": "A decision table links conditions to outcomes. Specific hypothetical policies, procedures, and checklists are proposals in this article and are not used as evidence of empirical effects."
+    }
+  ]
+}

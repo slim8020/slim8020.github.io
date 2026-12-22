@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Integration is measured by preserved relationships, not the number of menus</h2>
+<p>Designing an integrated QA platform does not end with gathering requirements, cases, runs, and verdicts on one screen. It must preserve the relationships before and after a change and who confirmed what. A data flow that distinguishes an expected value proposed by AI from a policy approved by the responsible person is one criterion for evaluating QREL.</p>
+<p>The roadmap includes a design that connects requirement handling to execution tools and leaves deliverables, approvals, and re-verification at each stage. Do not read it as a record that the whole integrated platform is implemented. Here we present design principles and hypothetical acceptance criteria that a general reader can review.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Keep the provenance of creation, change, and approval</h2>
+<p><a href="https://www.w3.org/TR/prov-o/">W3C PROV-O</a> is a model that expresses provenance as relationships among entities, activities, and agents. It does not mean QREL implements this ontology; it is a design reference for tracing which results were produced from which materials. Even a simple relational table can capture the necessary information first.</p>
+<p>Treat AI-generated output as a draft linked to its source materials and the instructions and tools used. Apply an approval to a specific version of the output, and define the scope that must be re-reviewed when it changes. If an approved item is edited and the old approval mark stays, trust breaks, so design change state and approval state independently.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">The approval boundary for a hypothetical test draft</h2>
+<p>Hypothetical requirement R-12 version 1 allows lookup by non-members only. If AI draft T-6 adds a login step, keep it as a proposal and set a rule that it is not run as a confirmed case before the policy owner reviews it. If the owner judges the login step to rest on a wrong assumption and removes it, save T-6 version 2 as new.</p>
+<p>The expected behavior is that the source materials and revision reason for version 1, and the approver of version 2, are each preserved. A label saying the text was written by AI is not enough. You must be able to read which policy led to what change. This example is not the result of verifying QREL's current screens or storage structure.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Write design principles as acceptance criteria</h2>
+<p>The following card turns the abstract phrase "integrated platform" into conditions you can review with real data. If the product is small, start with fields and history, and consider complex automatic approval flows after the need and risk are confirmed.</p>
+<dl>
+<dt>Draft separation</dt><dd>Store AI and human proposals separately from confirmed versions.</dd>
+<dt>Provenance links</dt><dd>Link the source text, requirement version, generation process, and revision reason.</dd>
+<dt>Approval scope</dt><dd>Record the approved version and the conditions that trigger re-review when it changes.</dd>
+<dt>Permission boundaries</dt><dd>Separate who may author, review, execute, and make the final verdict.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Automatic linking does not guarantee correct relationships</h2>
+<p>Even if AI links a case because of a similar title, it may have nothing to do with the actual policy. A relationship needs a reason for the link and a review status, and you must not confirm coverage on links nobody reviewed. Distinguish the fact that a link exists from the judgment that its rationale is valid.</p>
+<p>This article did not measure the accuracy of AI generation or the effect of an approval procedure. Applying the design principles also does not eliminate human judgment errors. You can start with a plan that injects wrong automatic links, post-approval edits, and source changes into synthetic data and reviews how each state should be displayed.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgments and sources to check</h2><ul><li><a href="https://www.w3.org/TR/prov-o/">W3C — PROV-O Recommendation (2013)</a> — A model that expresses provenance relationships among entities, activities, and agents. It is not evidence of a QREL implementation.</li></ul></section>

@@ -1,0 +1,25 @@
+{
+  "slug": "electron-rust-qa-app-benchmark-plan",
+  "title": "How Much Faster Would a QA Automation App Get After Switching from Electron to Rust? Designing a Comparison Experiment",
+  "description": "You cannot calculate an overall speedup from a framework name alone. Separate app startup, rendering, device communication, and model inference to find the bottleneck, then compare the cost and effect of switching with a small proof of concept (PoC) that has equivalent functionality and environment.",
+  "audience": "QA engineers, developers, and product owners who want to connect product requirements with verification evidence",
+  "question": "Under what conditions should we compare the effect of changing from Electron to a Rust-based architecture?",
+  "summary": "You cannot calculate an overall speedup from a framework name alone. Separate app startup, rendering, device communication, and model inference to find the bottleneck, then compare the cost and effect of switching with a small proof of concept (PoC) that has equivalent functionality and environment.",
+  "scope": "It covers conceptual and design proposals and explicitly labeled hypothetical cases. It does not claim adoption results at any actual organization, predicted performance, or completed QREL implementation.",
+  "topics": [
+    "QREL",
+    "Electron",
+    "Rust",
+    "Performance comparison"
+  ],
+  "sources": [
+    {
+      "title": "Electron — Performance",
+      "supports": "A performance approach that profiles running code to find bottlenecks. It does not prove this article's hypothetical figures or the effect of switching."
+    },
+    {
+      "title": "Tauri v2 — Architecture",
+      "supports": "An architecture that uses a Rust-based core and a webview. It does not mean QREL has completed a switch or has a performance advantage over Electron."
+    }
+  ]
+}

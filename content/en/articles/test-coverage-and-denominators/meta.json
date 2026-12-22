@@ -1,0 +1,18 @@
+{
+  "slug": "test-coverage-and-denominators",
+  "title": "Why You Should Define the Denominator of Test Coverage First",
+  "description": "Coverage is a ratio of how much of a chosen set of items has been checked. Distinguish ratios built on different bases, such as requirements, branches, states, and environments, and do not use execution, passing, and quality assurance as if they meant the same thing.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Why should you define the denominator of test coverage first?",
+  "summary": "Coverage is a ratio of how much of a chosen set of items has been checked. Distinguish ratios built on different bases, such as requirements, branches, states, and environments, and do not use execution, passing, and quality assurance as if they meant the same thing.",
+  "scope": "A conceptual guide and application design on why you should define the denominator of test coverage first. Hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes for any organization.",
+  "topics": [
+    "Why you should define the denominator of test coverage first"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024), Sections 1.4.3 and 4.3",
+      "supports": "Coverage items can be defined in several ways. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of effectiveness."
+    }
+  ]
+}

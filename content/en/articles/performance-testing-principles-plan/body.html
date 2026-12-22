@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Narrow the Unit of the Performance Question</h2>
+<p>Instead of asking "Is the app fast?", define the task, for example: "When does the first document lookup finish, measured from the moment the user taps?" Total latency can combine device input, network, server, rendering, and tool waiting. Planning both the total time and the internal step times lets you tell bottleneck candidates apart.</p>
+<p>The official k6 documentation describes several load testing purposes separately. It can serve as a starting point for deciding which risks to check before choosing a tool. This article is not a record of running that tool. <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/">Grafana k6 — Load test types</a></p>
+</section>
+
+<section>
+<h2 id="section-2">Define the Measurement Boundaries and Success</h2>
+<p>Write down whether the start is a button tap or a request being sent, and whether the end is the first response byte or a usable screen being displayed. Even the same "response time" cannot be compared if the boundaries differ. Record errors, cancellations, and timeouts as result types, and do not mix fast errors with fast successes.</p>
+<p>The environment should include app and server versions, device and operating system, data size, cache state, network, and the location of the load generator. Separate warm-up from the measurement window, and preserve the raw data.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: Time for One Automation Step</h2>
+<p>The hypothetical scenario is screen capture, then AI inference, then device action, then screen stabilization. Plan to collect the start and end times of each step from the expected input records, and to measure the whole span as well. The expected output is a timeline that lets you compare where the time went, not a conclusion that a particular tool is fast.</p>
+<p>Even if you reduce inference time, the overall improvement may be limited if most of the time goes to waiting for the screen to stabilize. You can only judge this relationship by measuring, and the hypothetical step proportions should not be presented as real performance figures.</p>
+</section>
+
+<section>
+<h2 id="section-4">A Condition Table for Comparison Tests</h2>
+<p>Record what changed between the before and after runs, and list the fixed environment, data, and load side by side. Run order can affect caches and thermal conditions, so plan the order and the reset steps. The number of repetitions and a sufficient observation time should be set according to the expected variation and the question.</p>
+<p>The checklist covers clock and unit consistency, instrumentation overhead, error counting, load generator limits, the location of raw data, and repetition conditions. Do not report results from a changed environment as if they came from identical conditions. Explain what differed.</p>
+
+<p>The example below shows how to turn the proposals in this article into a record. When you apply it, fill in the supporting evidence and the owner status, and leave unchecked items as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Minimum fields for performance raw data"><table><caption>Minimum fields for performance raw data</caption><thead><tr><th scope="col">Field</th><th scope="col">Example measurement boundary</th><th scope="col">Purpose of interpretation</th></tr></thead><tbody><tr><th scope="row">User flow time</th><td>From input to a usable screen</td><td>Confirm the time the user actually waited</td></tr><tr><th scope="row">Server processing span</th><td>Receive and completion timestamps from official instrumentation</td><td>Isolate internal processing candidates within the total latency</td></tr><tr><th scope="row">Result status</th><td>Success, error, timeout, cancellation</td><td>Do not count fast errors as performance successes</td></tr><tr><th scope="row">Run conditions</th><td>Build, data, cache, device, network</td><td>Decide whether the samples are comparable</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Look at Statistics and Functional Verification Together</h2>
+<p>Looking only at the average can hide a few slow requests, so you can review percentiles, the maximum, and the error rate together. Record the sample size and the calculation method so the numbers have a clear meaning. If the response is fast but the content is wrong, do not count it as a performance success.</p>
+<p>If the difference before and after an optimization is small or the variation is large, it is hard to claim a clear winner. Do not pick only the single fastest run from a small sample. Report the repeated results and the uncertainty.</p>
+</section>
+
+<section>
+<h2 id="section-6">Limits of the Measurement Plan</h2>
+<p>Laboratory conditions cannot reproduce the real user distribution in production as it is. Write down the excluded conditions, such as external services, device diversity, and long-term data growth. Even when results look good, capacity limits and long-running stability are separate questions.</p>
+<p>This article has no test results or improvement rates. Start by agreeing on the measurement boundaries of one user flow, confirm that functional results and instrumentation match under a small normal load, and then scale up according to the plan.</p>
+</section>

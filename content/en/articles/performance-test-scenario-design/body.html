@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">A List of Screens Is Not a Load Model</h2>
+<p>A feature list of login, search, view, and edit does not tell you how often requests occur or how they relate in state. You need to decide which roles use the system in what order and how much they reuse the same data. Omitting a flow where a view is needed before an edit can produce a request pattern unlike reality.</p>
+<p>For the distinction between performance test types by purpose, you can refer to the official k6 material. This article covers a scenario's input conditions and review methods rather than the syntax of a specific tool. <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/">Grafana k6 — Load test types</a></p>
+</section>
+
+<section>
+<h2 id="section-2">Spell Out Business Flows as Requests</h2>
+<p>For each flow, specify the user role, prerequisite data, request order, state passing, think time, and success checks. If a login token or a created ID is needed by the next request, write down the linking rule. If there are too few synthetic accounts and data, repeated collisions can distort real user patterns.</p>
+<p>When there is no operational data, state that the ratios are assumed and leave them as targets for sensitivity analysis. Do not describe an estimated scenario as real traffic. Isolate paths that have external side effects and costs.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: A Document Work Mix</h2>
+<p>Assume the hypothetical service's target request ratio is 60% search, 30% view, and 10% edit. Design it so views use document IDs from search results and only synthetic accounts with permission can edit. The expected output is a record of the actual request ratios that occurred, with success, latency, and errors separated for each type.</p>
+<p>The ratios above are not real user data. If the ratio shifted because edits failed, or arrivals decreased because user repeat times got longer, then the planned load and the actual load differ. Keep both the target and the observed values to be able to interpret the results.</p>
+</section>
+
+<section>
+<h2 id="section-4">Arrival Pattern and Data Distribution</h2>
+<p>A model in which a fixed number of virtual users repeat while waiting for responses and a model in which new requests arrive at constant intervals behave differently in how load changes when the system slows down. State which usage situation you assumed, and plan to check the actual arrivals and completions at the generator.</p>
+<p>Data can be split into small and large documents, popular and unpopular documents, and permission combinations. The checklist covers data reuse, caching, collisions, sort and page ranges, what happens next after a failure, and initialization. Check whether the convenience of putting the same search term in every request harms representativeness.</p>
+
+<p>The table below shows how to turn the article's suggestions into a record. When applying it, fill in the relevant evidence and owner status, and leave unverified items marked as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Request contract per hypothetical task"><table><caption>Request contract per hypothetical task</caption><thead><tr><th scope="col">Task</th><th scope="col">Required links</th><th scope="col">Functional success condition</th></tr></thead><tbody><tr><th scope="row">Search</th><td>Account role, search term, and data distribution</td><td>Returns document candidates within the expected permission scope</td></tr><tr><th scope="row">View</th><td>The actual document ID received from search</td><td>Target ID and key values in the body match</td></tr><tr><th scope="row">Edit</th><td>Write permission, concurrent changes, and version</td><td>Value matches on re-reading after the edit</td></tr><tr><th scope="row">Failure handling</th><td>Error classification, follow-up action, and retry policy</td><td>Does not pass a wrong state on to the next request</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Functional Correctness and Load Correctness</h2>
+<p>Even if an HTTP success status comes back, returning an empty document or a document with different permissions is a functional failure. Verify the response structure, key values, and creation state, and consider the cost those checks impose on generating the load itself. For important user flows you can also look at the completion time of several requests combined.</p>
+<p>If the planned request volume was not produced, you cannot conclude that the target service was fast. Review separately which condition limited the load: the test generator, the number of connections, data preparation, or the network.</p>
+</section>
+
+<section>
+<h2 id="section-6">Conditions for Changing the Scenario</h2>
+<p>New features, a new data scale, large customers, and cache policy changes are occasions to revisit the scenario. When comparing with earlier tests, report the common-scenario results and the changed-scenario results separately to explain the effect of the different targets.</p>
+<p>This article presents no executed scenario or user distribution. Review one representative flow with small synthetic data to confirm that the links and success conditions are right, and then expand load and observation in a real approved environment.</p>
+</section>

@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Do Not Write Symptom and Cause in the Same Sentence</h2>
+<p>The observation "after pressing Save, the item is not in the list" and the cause claim "the database connection failed" are different stages. Several causes, such as a delayed screen refresh, permissions, or a save failure, can look like the same symptom. Even if the AI wrote a detailed explanation, if no logs or state data are linked to it, it remains a hypothesis.</p>
+<p>This article is not a case study that analyzed actual Jira defect data or production logs. It proposes an analysis sequence using hypothetical data, and it did not measure classification accuracy or root-cause discovery rate.</p>
+</section>
+
+<section>
+<h2 id="section-2">Limit the Input to a Bundle of Facts</h2>
+<p>The input includes the build version, environment, precondition state, steps performed, the policy basis for the expected result, the actual result, and the evidence time. Remove sensitive values but keep synthetic identifiers that let you tell different incidents apart. Keep the investigator's initial judgments, such as "this error is the network's fault," separate from the observation column.</p>
+<p>NIST AI 600-1 addresses the risk of generation that confidently states wrong content. Checking cause candidates against evidence is this article's practical proposal for handling that risk. <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1 — Generative Artificial Intelligence Profile</a></p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: Save Confirmation and List Mismatch</h2>
+<p>The hypothetical input is an incident on build B7: Save clicked at 10:00, a completion notice shown, and the item missing from the list after a refresh at 10:01. The expected result is that the saved item can be retrieved again from the same account. The AI output may propose "save failure," "list filter difference," and "delayed propagation" as candidates, but none of them is a cause yet.</p>
+<p>The next check is to compare the result and identifier of the save request with the query conditions. If the request succeeded and the same item can be retrieved from another screen, lower the priority of the save-failure hypothesis. Do not conclude data loss from the notification screen alone.</p>
+</section>
+
+<section>
+<h2 id="section-4">How to Run a Hypothesis Table</h2>
+<p>The columns are the candidate, the observations it explains, the observations it does not explain, the read-only data to check, the owner, and the current status. When new evidence appears during the investigation, revise the candidate and do not erase earlier judgments. Do not merge tickets into one cause just because a ticket with a similar title existed in the past.</p>
+<p>For duplicate defect candidates, compare the failure conditions, state, and whether the cause has been confirmed rather than the screen title. Automatic merging can cost the owner their reproduction and fix scope, so you can start by only providing links to related candidates.</p>
+
+<p>The example below shows how to turn this article's proposals into a record. When applying it, fill in the relevant evidence and owner status, and leave unchecked items as unconfirmed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Hypothesis tracking table for a hypothetical save error"><table><caption>Hypothesis tracking table for a hypothetical save error</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Data to check</th><th scope="col">Refuting clue</th></tr></thead><tbody><tr><th scope="row">The save itself failed</th><td>Request identifier and the official save result</td><td>The body for the same ID can be retrieved from the actual store</td></tr><tr><th scope="row">List filter difference</th><td>Filter, account, and document state</td><td>Results still differ even though the filters are the same</td></tr><tr><th scope="row">Propagation delay</th><td>Save and query times and the consistency policy</td><td>State still not reflected after the allowed delay</td></tr><tr><th scope="row">Querying the wrong target</th><td>Task ID and the actual path</td><td>Results still differ after confirming the same ID and path</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Connect Fix Verification to Regression Verification</h2>
+<p>Once the cause is confirmed, use the minimal condition that exposed it to verify the fix. Then define the states, environments, and adjacent features that could be affected as the regression scope. The AI can organize the candidate list, but do not report a defect as resolved without same-condition results from before and after the actual fix.</p>
+<p>The checklist covers the basis for the expected result, the reproduction environment, time order, access to evidence, refuted candidates, the fixed version, and the re-verification result. Failing to collect evidence is also different from "cannot reproduce." Record an unavailable environment and non-reproduction separately.</p>
+</section>
+
+<section>
+<h2 id="section-6">Limits of Analysis Assistance</h2>
+<p>A correlated log does not prove the cause. Mixing logs from different time zones or from different requests can produce a plausible but wrong explanation. In the input-preparation step, align incident identifiers and flag any clock skew.</p>
+<p>Do not put production personal data or credentials into AI input or public reports. Even if the AI proposes cause candidates faster, whether the actual investigation and confirmation shrink needs a separate evaluation. To judge the benefit of adoption, record the review time together with the number of times it led to a wrong fix.</p>
+</section>

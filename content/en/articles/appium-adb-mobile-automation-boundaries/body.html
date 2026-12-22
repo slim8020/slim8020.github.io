@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Device communication and the test session are different responsibilities</h2>
+<p>ADB is a tool that communicates with Android devices and performs tasks such as installing apps, running shell commands, and capturing screens. Appium builds a platform's app automation session through a driver you choose. If you treat the two tools only as substitutes at the same level, the responsibilities for device preparation and UI verification get mixed.</p>
+<p>Even though there is a record of reviewing Midscene.js real-device control and mirroring, direct experience using Appium and ADB has not been established. Instead of installation instructions or a verified walkthrough, this article explains which boundaries to prepare in a test environment. You should also avoid scope confusion, such as applying ADB commands to control iOS devices.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Record the server and the platform driver together</h2>
+<p>The <a href="https://appium.io/docs/en/latest/ecosystem/drivers/">official Appium driver list</a> distinguishes drivers for different targets, such as UiAutomator2, Espresso, and XCUITest. Recording only the server version cannot pin down the actual automation environment. You also need to fix the driver version, supported OS, and required development tools.</p>
+<p>The <a href="https://developer.android.com/tools/adb">official ADB documentation</a> for Android describes the client, server, and daemon architecture and device communication. A device appearing in the list does not mean the app started correctly or that you have permission to run tests. You need a flow that checks readiness, connection state, and app state separately.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Preparation and verdict for a hypothetical login test</h2>
+<p>Assume that app build B-20 is installed on Android test device D-1 and that test account U-3 is used. The expected result of the preparation stage is that the correct build is installed on the designated device and data initialization is complete. The expected result of the UI stage is that, after logging in with valid credentials, the account name is displayed.</p>
+<p>In a multi-device environment, if the installation target is D-1 but the session is connected to D-2, the test result must be discarded. For input of a wrong password, design the test to check that the login is rejected, the previous logged-out state is kept, and an error message is shown. This is a hypothetical example not performed on a real device, and it is not evidence of device support or success rates.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Four things to put in an environment specification</h2>
+<p>The items below are the minimum record you can hand over first when you receive a reproduction request. Use authorized test devices and synthetic accounts instead of personal devices and production accounts, and for commands that require initialization, decide in advance the scope of data deletion and the recovery method.</p>
+<dl>
+<dt>Device identification</dt><dd>Fix the device ID, OS, connection path, and test permissions.</dd>
+<dt>Tool combination</dt><dd>Record the versions of the Appium server, driver, SDK, and device communication tools.</dd>
+<dt>App state</dt><dd>Write down the package, build, permissions, initial data, and login state.</dd>
+<dt>Evidence linkage</dt><dd>Check that the device ID and session ID are the same across the screen, logs, and verdict.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Do not stretch a successful connection into a quality pass</h2>
+<p>A coordinate tap is only an input method and does not guarantee the expected screen. Screen rotation, keyboards, permission pop-ups, and WebView transitions can differ by platform, so state explicitly whether they fall within the verification scope. Screens that cannot be read from the app's accessibility layer may need a different way of observing them.</p>
+<p>This article did not compare the speed or stability of Appium and ADB. Actual iOS support must be confirmed with the driver and development environment you choose. When a connection failure occurs, a record-keeping system that first separates device identification, authorization, driver session, and app build, before concluding it is a product defect, is useful.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://appium.io/docs/en/latest/ecosystem/drivers/">Appium — Drivers</a> — Platform-specific drivers that are chosen separately from the Appium server, and the targets they support.</li><li><a href="https://developer.android.com/tools/adb">Android Developers — Android Debug Bridge</a> — ADB's device communication, shell, and screenshot features. It does not guarantee the accuracy of UI test verdicts.</li></ul></section>

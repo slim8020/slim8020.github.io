@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> Software quality cannot be explained by a defect count alone. Decide the user's work, the operating conditions, and the potential for loss first, then judge functional and non-functional expectations together.</p>
+<section id="section-1">
+<h2 id="section-1-title">The question that remains when all you say is "no bugs"</h2>
+<p>The relevant criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">Sections 1.1 and 1.2 of the ISTQB® CTFL v4.0.1 syllabus (2024)</a>. Testing provides information for quality judgments. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>A product that behaves according to its functional specification can still leave users unable to finish their work. Consider a booking that saves successfully but cannot be found in the list, or a result that appears too late during busy hours. Start by writing down what the quality judgment covers: the whole product, a specific flow, or this change. The same error means different things for different targets. Adding a temporary inconvenience in an internal admin tool and a duplicate customer payment into the same count hides an important difference.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Turn stakeholder needs into observable statements</h2>
+<p>Users may care about completing their work, operators about recoverability, and business owners about delivering the promised service. This article proposes writing each quality question with five items: role, purpose, usage conditions, expected result, and impact of failure. Instead of "it loads quickly," agree on what is queried, the data volume, the statistic used for response latency, and the acceptable level. If no target value exists yet, do not fill it with an arbitrary number. Record who will decide and the plan for measuring.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: defining what "booking complete" means</h2>
+<p>In a hypothetical shared meeting-room service, users need more than the fact that they pressed the booking button. They need confidence that the room is available at that time. So the review covers showing a booking ID, preventing duplicate confirmations for the same room, reflecting the booking in the list, and rechecking after a failure. Operators also verify that the number of available slots is correct after a cancellation. This lets you tell apart a state where only "button behavior was checked" from "the booking work was validated." This is not a real service or real execution results. It is an example of how to form quality questions.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Record the trade-offs between quality characteristics</h2>
+<p>Showing a stale cache to speed up responses can conflict with checking the latest inventory. Rather than aiming to maximize every characteristic, decide which flows put correctness, latency, or convenience first. Compare the user impact of each alternative and how to reverse it, and keep a record of the decision by the responsible owner. Testers provide observations and risks, but they do not alone decide the business's tolerance for every kind of loss. This distinction keeps quality discussions from ending in blame aimed at a particular department.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">A judgment record follows the scope of its evidence</h2>
+<p>Instead of concluding "good quality," report which purposes were checked on which version and in which environment. If you only verified booking creation on the web, do not extend that to mobile notifications or operational recovery. Connect the observed results, the conditions not verified, the problems found, and the next decision in a single document. At the next change, rather than relying on the earlier conclusion itself, check whether the assumptions that conclusion depended on still hold. Quality can be treated as a judgment you update repeatedly rather than a single score.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Did you write the completion condition for the key user in one sentence?</li>
+<li>Did you agree on which conditions take priority among function, latency, and recovery?</li>
+<li>Did you separate observed results from unverified scope?</li>
+</ul>
+<p>This article does not cover every characteristic of a quality model or industry-specific certification criteria. The hypothetical booking criteria cannot be carried over unchanged to other products, and a real fitness judgment requires the domain's policies and confirmation from users.</p></section>

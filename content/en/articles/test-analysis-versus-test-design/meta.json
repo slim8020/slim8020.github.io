@@ -1,0 +1,18 @@
+{
+  "slug": "test-analysis-versus-test-design",
+  "title": "Test Analysis and Test Design: What to Examine and How to Examine It",
+  "description": "Test analysis finds the conditions to check from the evidence, and design turns those conditions into inputs, states, and expected results. Keeping the link between the two reduces the chance that important questions are missed even when there are many test cases.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Test analysis and test design: what to examine and how to examine it",
+  "summary": "Test analysis finds the conditions to check from the evidence, and design turns those conditions into inputs, states, and expected results. Keeping the link between the two reduces the chance that important questions are missed even when there are many test cases.",
+  "scope": "A conceptual guide and application design for test analysis and test design: what to examine and how to examine it. Hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes for any organization.",
+  "topics": [
+    "Test analysis and test design"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024), Sections 1.4.1 and 4.1",
+      "supports": "Analysis and design are different activities. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of effectiveness."
+    }
+  ]
+}

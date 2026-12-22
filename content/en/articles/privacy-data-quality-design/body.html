@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">The Standard for Good Data Comes from Its Purpose</h2>
+<p>When you collect meeting notes and chats for internal search, it is easy to assume that keeping everything yields better answers. But when outdated policies, duplicate documents, and conversations without proper access rights get mixed in, they can harm both answer accuracy and protection requirements. First decide which questions you want to answer and which fields you need.</p>
+<p>The NIST Privacy Framework is a reference framework for managing privacy risk. <a href="https://www.nist.gov/privacy-framework">NIST — Privacy Framework</a> This article does not provide a determination of obligations or lawfulness under any country's laws, and your organization's policies and the relevant professional review are separately required.</p>
+</section>
+
+<section>
+<h2 id="section-2">Quality and Protection Requirements by Field</h2>
+<p>For each field, record its purpose of use, source, update cycle, method of verifying accuracy, access roles, retention period, and deletion path. If a synthetic ID can serve the purpose in place of a name, you can reduce the amount of information needed. Even if you replace identifiers, review whether a person could be re-identified when they are combined with other information.</p>
+<p>Put quality errors and protection risks in separate columns. An outdated email address may be an accuracy problem, while collecting emails unnecessarily may be a problem of purpose and minimal collection. Fixing one does not resolve the other.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: Searching Meeting Decisions</h2>
+<p>The hypothetical purpose is to search for confirmed decisions on deployment policy. Assume the synthetic meeting records keep only the document ID, decision content, approver role, and effective date, and that personal contact details are not needed for the search purpose. The expected output is a structure in which the latest approved decision can be found, while unnecessary contact information does not remain in search results, logs, or evaluation sets.</p>
+<p>Removing the responsible role from the decision content can damage traceability, so unconditionally deleting every personal-name field may not be appropriate either. Set the purpose and the access scope, and separately judge the reason for using the needed role information and directly identifying information.</p>
+</section>
+
+<section>
+<h2 id="section-4">A Data Quality Checklist</h2>
+<p>You can check for duplicate source IDs, missing required fields, reversed validity dates, active flags on retired policies, and whether deleted material remains. Before using real sensitive data, review the rules with synthetic samples. If you automatically infer and fill in missing values without defining allowed exceptions, you can create data that differs from the facts.</p>
+<p>The checklist covers fitness for purpose, necessity, access rights, timeliness, retention, deletion, and propagation of corrections. Distinguish where a correction is reflected, such as the source, search index, cache, backups, and logs, and assign an owner to verify it.</p>
+
+<p>The example below shows how to turn the proposals in this article into a record. When you apply it, fill in the supporting evidence and the owner status, and leave unchecked items as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Purpose, quality, and protection card by field"><table><caption>Purpose, quality, and protection card by field</caption><thead><tr><th scope="col">Field</th><th scope="col">Quality question</th><th scope="col">Protection question</th></tr></thead><tbody><tr><th scope="row">Document ID</th><td>Does it point to the same source without duplicates?</td><td>Is the source location exposed unnecessarily?</td></tr><tr><th scope="row">Decision text</th><td>Are the approval status and effective date accurate?</td><td>Is information mixed in that the question's purpose does not need?</td></tr><tr><th scope="row">Responsible role</th><td>Can you trace the contact and approval path?</td><td>Is the purpose achieved without personal contact details?</td></tr><tr><th scope="row">Log and evaluation copies</th><td>Do edits and deletions to the source propagate?</td><td>Are access, retention, and deletion responsibilities defined?</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Blind Spots in Evaluation Data and Logs</h2>
+<p>Even if you restrict access to the source, copying its text into AI query logs or evaluation files creates a new scope that needs protection. When reusing operational data, review a separate purpose and access rights, and making public examples from synthetic data is a safe starting point.</p>
+<p>In the deduplication process, you can merge another person's records or wrongly widen the scope of a deletion request. Automated cleaning must leave the basis and history so it can be recovered, and it should not overwrite the source unconditionally.</p>
+</section>
+
+<section>
+<h2 id="section-6">What Checks Alone Cannot Guarantee</h2>
+<p>Passing data quality rules does not guarantee legal compliance regarding personal data or complete de-identification. When the service, purpose, or combined data changes, the risks and the reviews needed can change too. Record the limits of sample checks, and continue to verify deletions and permission changes.</p>
+<p>This article does not report the results of actual data collection, cleaning, or leak investigations. You can start with a plan to review the purpose and necessity of each field in one field list, and to verify the update and deletion flows with synthetic data.</p>
+</section>

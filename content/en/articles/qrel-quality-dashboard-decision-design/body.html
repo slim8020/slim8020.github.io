@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Decide the question to answer before you look at charts</h2>
+<p>A quality dashboard should be used to judge what to review now and what to run next, rather than to display test counts. Requirement changes, unverified conditions, critical failures, and missing evidence should be visible in the same context. QREL's dashboard design can start by linking each metric's source to the next action.</p>
+<p>The product plan draws on experience with an analysis site based on Jira data, but the deployment, accuracy, and usage effects of a QREL dashboard were not confirmed. This article did not evaluate a real screen; it proposes the information to display and acceptance criteria for a hypothetical project cycle.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Distinguish the processing path from business quality</h2>
+<p>The <a href="https://opentelemetry.io/docs/concepts/signals/traces/">official OpenTelemetry Traces documentation</a> provides the concept of observing a work path as traces and spans. Information that measures the success or latency of a path is different from whether the product meets its business requirements. A dashboard must also distinguish metrics of the execution infrastructure from metrics of product verdicts.</p>
+<p>Attach a denominator, period, environment, last update, and coverage range to each figure. Separate a pass after retry from a first-attempt pass, and do not present a check that was not run as if it were zero failures. Also aggregate results for the new version of a requirement separately from results for the previous version.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Show the pass rate and unverified items together for a hypothetical cycle</h2>
+<p>Assume the plan for hypothetical cycle V-3 has 50 cases, of which 40 passed, 2 failed, 5 are blocked, and 3 were not run. If you use only the 42 completed runs as the denominator, the pass rate is about 95.2%, but against the plan it is 80%. Whichever metric you show, state the denominator and the excluded scope clearly.</p>
+<p>If a required payment case is among the blocked ones, the cause and the owner for re-running must be visible next to the number. Mark the 4 cases whose requirement version changed as separate candidates for re-review. This data is a synthetic input for design, not real QREL metrics or results.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">An explanation card for each metric</h2>
+<p>Attaching the card below to a chart definition can reduce the problem of a metric with the same name being calculated differently from cycle to cycle. Also review whether users can move from a figure to the source case and the execution evidence. A summary screen must not hide the unconfirmed state of the source.</p>
+<dl>
+<dt>Metric definition</dt><dd>Write the numerator, denominator, period, environment, excluded scope, and aggregation version.</dd>
+<dt>Data freshness</dt><dd>Show the last collection and verdict times, partial updates, and omissions.</dd>
+<dt>Evidence navigation</dt><dd>From the number, reach the requirement version, case, run, and failure evidence.</dd>
+<dt>Next action</dt><dd>Link the owner for a fix, re-run, policy check, or risk acceptance.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Even a good dashboard needs accurate source data</h2>
+<p>If issues are not entered on time or a status is changed wrongly by hand, the conclusion can be wrong even when the chart is calculated correctly. Show data quality, update time, and permission scope, and when a number changes, distinguish whether the product changed or the aggregation rule changed.</p>
+<p>This article did not measure user research, dashboard performance, or any improvement in decision making. You can start with an evaluation plan that asks the owners to explain a synthetic cycle's release status and the next validation, and observes whether they can find the critical failures and unrun cases. The goal is to check the accuracy of the judgment and the accessibility of the evidence, not the appeal of the screen.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgments and sources to check</h2><ul><li><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry — Traces</a> — The concepts of trace and span for a distributed processing path. It is not material that guarantees the correctness of business results.</li></ul></section>

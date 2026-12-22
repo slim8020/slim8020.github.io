@@ -1,0 +1,24 @@
+{
+  "slug": "appium-adb-mobile-automation-boundaries",
+  "title": "Mobile Automation: How to Divide the Roles of Appium and ADB",
+  "description": "Which layer should handle device connection and which should handle UI verification?",
+  "audience": "Developers, QA engineers, and product owners who design the scope and evidence of automation and quality verification",
+  "question": "Which layer should handle device connection and which should handle UI verification?",
+  "summary": "ADB is a tool that communicates with Android devices and performs tasks such as installing apps, running shell commands, and capturing screens. Appium builds a platform's app automation session through a driver you choose. If you treat the two tools only as substitutes at the same level, the responsibilities for device preparation and UI verification get mixed.",
+  "scope": "This is a conceptual and design guide, not a hands-on walkthrough. It uses hypothetical inputs and expected results, and it does not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "Appium",
+    "ADB",
+    "Mobile automation"
+  ],
+  "sources": [
+    {
+      "title": "Appium — Drivers",
+      "supports": "Platform-specific drivers that are chosen separately from the Appium server, and the targets they support."
+    },
+    {
+      "title": "Android Developers — Android Debug Bridge",
+      "supports": "ADB's device communication, shell, and screenshot features. It does not guarantee the accuracy of UI test verdicts."
+    }
+  ]
+}

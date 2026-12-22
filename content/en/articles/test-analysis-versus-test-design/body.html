@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> Test analysis finds the conditions to check from the evidence, and design turns those conditions into inputs, states, and expected results. Keeping the link between the two reduces the chance that important questions are missed even when there are many test cases.</p>
+<section id="section-1">
+<h2 id="section-1-title">Find test conditions before writing cases</h2>
+<p>The relevant criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">Sections 1.4.1 and 4.1 of the ISTQB® CTFL v4.0.1 syllabus (2024)</a>. Analysis and design are different activities. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>If you read a short requirement and start by writing screen click sequences, you tend to check only the elements visible in the specification. In analysis, you extract the conditions to check from user goals, business rules, roles, states, and external dependencies. A broad condition such as "meets the cancellation policy" can be split by timing, permission, and duplicate requests. If the basis for a condition is ambiguous, leave it as a question. It is important not to assume that every behavior already present on the implemented screens is a requirement.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">In design, turn conditions into observable examples</h2>
+<p>For each analyzed condition, decide the initial state, input, action to perform, expected result, and the basis for the verdict. Equivalence partitioning, boundary values, decision tables, and state transitions are means of helping with this concretization. One condition may need several cases, and one case may provide evidence for several conditions. Linking conditions to cases makes it easier to find which expected results to revisit when something changes. Also check test data preparation and the execution environment at design time.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: analyzing a booking cancellation requirement</h2>
+<p>The hypothetical requirement is "a user cancels their own booking before it starts." The analyzed conditions are split into ownership, start time, booking state, and what is displayed after cancellation. In design, for the input of user A's confirmed booking, one second before the start, and a cancel request, the expected result is a successful cancellation reflected in the list. The hypothetical policy says that if user B cancels the same booking, it is rejected and the state is kept. If the meaning of "their own booking" is unclear, do not finalize the latter expected result until the policy is confirmed.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Review design omissions with the condition list</h2>
+<p>If you only read the case table, many similar normal flows make omissions hard to spot. For each condition, check which cases and evidence are linked to it. For a condition that has no case yet, record the reason for exclusion or who is responsible for writing it. Conversely, for a case that is linked to no condition, you can review whether it needs a purpose. This link is not about building an administrative traceability table. It is a way to explain which question the verification answers.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">After execution, you should be able to return to analysis</h2>
+<p>If a new error or state is found during execution, revisit the original condition list. If the test data differs from reality or the user's goal changes, the design must be revised too. Analysis and design need not be fixed as one-time sequential phases. However, distinguish a changed policy from a simple data change and record the version of the evidence. In the final report, you should be able to explain not only the number of cases executed but also which of the important test conditions were verified and which were not.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Did you extract the conditions to check before writing cases?</li>
+<li>Is there a basis for the initial state, input, and expected result?</li>
+<li>Can you trace unverified conditions and design changes?</li>
+</ul>
+<p>The hypothetical cancellation rule is not an actual service policy. Linking conditions to cases is a tool for exposing omissions, and it does not guarantee the completeness of the requirements themselves or the correctness of execution.</p></section>

@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> For a quality metric, first decide which decision the number is meant to change, and state the denominator, period, and status definitions explicitly. Ticket data can be a signal of risk, but it does not automatically prove product quality or predict future failures.</p>
+<section id="section-1">
+<h2 id="section-1-title">Do not create a KPI just because it can be measured</h2>
+<p>You can find the relevant criteria in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">section 5.3.1 of ISTQB® CTFL v4.0.1 authors (2024)</a>. Test progress is monitored with a variety of metrics. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Tickets created, tickets closed, and pass rate are easy to get, but each answers a different question. First write down whether you need development speed, want to find verification gaps, or aim to reduce harm in operations. If you cannot decide who will take what action when a metric is high or low, the dashboard will only accumulate numbers. Making external conditions the team cannot control into personal goals also makes interpretation harder.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Write a short metric dictionary</h2>
+<p>For each metric, record the name, purpose, formula, denominator, aggregation period, data source, exclusion conditions, update time, and owner. For a pass rate, you must state whether the denominator is only the tests that were run or all planned tests. For long-unresolved issues, also decide whether the period is counted from the status change date or from the original creation date. When you change these definitions, check whether past figures are still comparable. A chart with the same shape does not mean the data has the same meaning.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical calculation: two meanings of pass rate</h2>
+<p>Suppose a hypothetical plan has 100 tests, of which 60 were run and 54 passed. The pass rate based on execution is 54/60=90%, and the ratio of passes to the plan is 54/100=54%. The remaining 40 may include key flows that were not run. Reporting only "90% passed" misses the remaining verification scope. The report should show 54 passed, 6 failed, 40 not run, and the status of the important flows together. These are synthetic numbers for explanation and are not real team metrics.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Check the incentives a single number creates</h2>
+<p>If you set the number of closed tickets as the goal, behaviors such as splitting tickets into smaller ones or putting hard problems on hold can become advantageous. A decrease in defect count can also come from fewer reports and changed classification, not only from real quality improvement. Before using a metric for evaluation, sample the raw records and read opposing signals alongside it. For example, you can read open counts together with reopens, customer impact, and unexecuted risks. There is no need to combine all the numbers into an arbitrary quality score.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Use signals and predictions as distinct things</h2>
+<p>If long-unresolved items increase, there are several possible explanations, such as a shortage of owners, unclear requirements, or tools not being updated. First ask about the cause and check the actual records. To claim that something predicts future defects, you need data separated in time order and an evaluation of false positives and false negatives. If you do not yet have such validation, label it a "risk signal to review." In a regular meeting, rather than reading all the numbers, it is more useful to leave behind the signals that changed, the actions to take, and when to check again.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next piece of work</h2><ul>
+<li>Did you write down the formula, denominator, period, and exclusion conditions?</li>
+<li>Is the action to take when the number changes decided?</li>
+<li>Did you check for missing data and changes in classification?</li>
+</ul>
+<p>The metrics presented here are design proposals, not results that validated the predictive power of Jira data or organizational outcomes. Numeric comparisons can be affected by differences in feature size, risk, and reporting culture.</p></section>

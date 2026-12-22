@@ -1,0 +1,20 @@
+{
+  "slug": "ai-requirements-analysis-method",
+  "title": "Requirements Analysis with AI: Separating the Source Text from Interpretation",
+  "description": "AI output in requirements analysis is a candidate interpretation of the source text, not approved policy itself. This article proposes structuring the source location, conditions, and open questions together, and passing only approved interpretations to test design.",
+  "audience": "QA, development, and product staff who define software quality criteria and verification plans",
+  "question": "How do you tell fact from assumption in requirements summarized by AI?",
+  "summary": "AI output in requirements analysis is a candidate interpretation of the source text, not approved policy itself. This article proposes structuring the source location, conditions, and open questions together, and passing only approved interpretations to test design.",
+  "scope": "A conceptual and verification-design guide based on public source documents. Cases and figures are hypothetical and do not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Requirements analysis",
+    "Traceability",
+    "Reviewing AI output"
+  ],
+  "sources": [
+    {
+      "title": "NIST AI 600-1 — Generative Artificial Intelligence Profile",
+      "supports": "The source document describing generative AI risks such as confabulation. The hypothetical examples and evaluation criteria are this article's proposals, not measured evidence of effectiveness."
+    }
+  ]
+}

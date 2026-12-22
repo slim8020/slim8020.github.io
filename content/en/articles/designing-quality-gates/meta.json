@@ -1,0 +1,18 @@
+{
+  "slug": "designing-quality-gates",
+  "title": "Designing Quality Gates with Pass Conditions and Exception Procedures",
+  "description": "A quality gate is a decision point that states the evidence needed to move to the next stage and the conditions for holding. Do not design it around a pass-rate number alone; also decide how to handle tests not performed, missing evidence, and exception approvals.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Designing Quality Gates with Pass Conditions and Exception Procedures",
+  "summary": "A quality gate is a decision point that states the evidence needed to move to the next stage and the conditions for holding. Do not design it around a pass-rate number alone; also decide how to handle tests not performed, missing evidence, and exception approvals.",
+  "scope": "A conceptual guide and application design on designing quality gates with pass conditions and exception procedures. Hypothetical examples are not actual execution or measurement results and do not claim adoption outcomes for any organization.",
+  "topics": [
+    "Designing Quality Gates with Pass Conditions and Exception Procedures"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024) — 5.1.3",
+      "supports": "Entry criteria and exit criteria are distinguished. Specific hypothetical policies, procedures, and checklists are proposals in this article and are not used as evidence of empirical effects."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> Test data includes not only input values but also account, state, relationship, and time conditions. Prepare the needed partitions and scenarios as synthetic data, and manage responsibility and evidence for creation, verification, isolation, and cleanup.</p>
+<section id="section-1">
+<h2 id="section-1-title">Good data comes from the question you want to answer</h2>
+<p>The relevant criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">Sections 1.4.1 and 1.4.3 of the ISTQB® CTFL v4.0.1 syllabus (2024)</a>. Test design includes data requirements. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>If you test with any account and any product, the needed states and exceptions may never be created. Extract the required data structure from each case's preconditions and expected results. Look together at valid and invalid input, boundary values, permissions, past history, linked items, and time conditions. What matters is which conditions you can reproduce, not that you have a lot of data. Keep a separate check in the preparation step so that a failure to prepare data is not recorded as a product defect or as a passing case.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Be clear about how data is created and where it comes from</h2>
+<p>This article proposes designing synthetic data that has the required conditions first, instead of real personal information. Whether production data is truly needed should be reviewed against its purpose and whether it can be replaced, and it must follow the organization's approval, access, and retention policies. Simply changing names does not remove the risk of re-identification. Recording the generation rules and version, the reference relationships, and the expected totals helps with reproduction and verdicts. If you do not have the right to disclose the original data, do not post it on a blog or to an external tool.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: a data set for booking cancellation</h2>
+<p>The hypothetical synthetic set includes users A and B, a confirmed booking before its start, a confirmed booking after its start, and a canceled booking. State the relationship between the bookings owned by A and by B, and generate times against a fixed reference. Cases use data aliases, but the execution record links the actual test ID. To run again after a cancellation, you must create a new booking or reset explicitly. If you reuse data changed by a previous run, the reproduction conditions differ. Real customer or booking data is not used.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Separate parallel runs and external effects</h2>
+<p>If several runs change the same account and inventory, they can affect each other and make results unstable. Split data areas and identifiers per run, and record who owns the resources to be cleaned up. For data that triggers notifications, payments, or external requests, check for a test-only recipient and environment. Design cleanup scripts so that they narrow and verify their targets and do not delete data from other runs. If data cleanup fails, report it explicitly rather than hiding it as a precondition of the next run.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Check validity and expiration periodically</h2>
+<p>When policies or schemas change, old data may no longer produce the intended conditions. Check the state and reference relationships of representative data and update the generation rules. A data specification can include the purpose, owner, creation time, cleanup conditions, access scope, and retention period. Separate the information needed for reproduction from sensitive information that should not be retained. Even when you retain execution evidence, a full data dump is not always necessary.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Does the data meet the case's state, relationship, and time conditions?</li>
+<li>Did you distinguish synthetic and production sources and the access rights?</li>
+<li>Is there per-run isolation and responsibility for cleanup and expiration?</li>
+</ul>
+<p>Synthetic data cannot reproduce all of the real distribution and complexity. This article is not guidance for judging the legal compliance of personal-data handling, nor a report of actual data masking.</p></section>

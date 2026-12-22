@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> Mobile testing must check the effects of app switching, interruption, permissions, network, and screen changes on top of shared business rules. Record per-OS criteria and real-device conditions, and distinguish the evidence scope of emulators and mirroring.</p>
+<section id="section-1">
+<h2 id="section-1-title">An App Screen Can Be Interrupted at Any Time</h2>
+<p>The relevant criteria are in <a href="https://developer.android.com/docs/quality-guidelines/core-app-quality">the Core app quality guidelines in Android Developers — Core app quality guidelines</a>. The Android guidelines address state preservation. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Users can take a call while typing, move to another app, or lock the device. Check your policy and the platform guidance for what should happen to data and task state when they return. Confirming that a button can be tapped does not cover these conditions. Treat the app version, OS and device model, screen and font size, permissions, and network state as test inputs. It is also important not to cite the Android guidelines as an official iOS requirement.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Choose the Device Matrix from What You Actually Offer</h2>
+<p>Rather than adding device types indiscriminately, divide risk by supported OS, representative screens and inputs, and hardware dependencies. For apps that need camera, location, or notifications, consider allow, deny, and change-later cases. Add questions that check duplicate requests and the final state when the network drops or is slow. Real devices and simulators provide different evidence, so state which environment was used. Do not mark an OS you did not run as verified because it is similar.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical Case: Switching Apps While Composing a Reservation</h2>
+<p>In a hypothetical app, a user enters a date and party size and then moves to another app. The hypothetical policy is to preserve the input on return, but if the server session has expired, to require re-authentication and then confirm the final state. Also consider whether a lookup should be possible before retrying when the network drops right after submission. The expected result should be agreed from the policy and per-OS behavior, and it does not mean every app must use the same preservation method. This is not a case measured on a real device.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">State the Limits of Mirroring and Automation Results</h2>
+<p>A mirrored screen can help with checking and control, but screen scaling, latency, and coordinate conversion can make it look different from the real device. A touch success message also does not mean the user's task succeeded. In automation, link the target device and app state to actual captures and lookup results. If unit conversion and the original resolution in a pixel measurement were not checked, it is hard to say that the real touch area or text size was verified. Screen-based evidence and OS accessibility information also cover different scopes.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Include the Return Path in Failure Reports</h2>
+<p>A reproduction report records the install or update state, login state, permission settings, the order of app switches, and the point of return. If a control such as airplane mode was used, also keep evidence that shows where the request was actually cut off. Do not expose sensitive notifications or account information. After a fix, check the original path and adjacent interruption flows, and record the devices and OS versions that were not run. You can also define conditions for re-reviewing earlier results when the platform is updated or the support scope changes.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to Check in the Next Task</h2><ul>
+<li>Have you defined the interruption, return, permission, and network conditions?</li>
+<li>Have you recorded the app, OS, device, and whether it was a real device?</li>
+<li>Do you distinguish mirroring or control success from business results?</li>
+</ul>
+<p>Official Android material does not substitute for iOS criteria. The examples are hypothetical, and compatibility per real app and OS, UI measurement accuracy, and automation success rates were not verified.</p></section>

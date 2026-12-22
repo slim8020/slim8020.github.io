@@ -1,0 +1,30 @@
+<p><strong>Key answer:</strong> Pairwise testing builds a test set that includes every combination of two values across the chosen factors. It does not guarantee full combinations or interactions among three or more factors, so review the model and the exclusion conditions first.</p>
+<section id="section-1">
+<h2 id="section-1-title">Decide Factors and Values Before Reducing the Number of Tests</h2>
+<p>The relevant criteria are in <a href="https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software">the Overview in NIST — Combinatorial Methods for Trust and Assurance</a>. Combinatorial testing addresses interactions among factors. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Choose the factors that can affect the result, such as browser, language, and account type, and the values for each. If you include values outside the real support scope or omit an important factor, the meaning of the generated combinations changes. Review whether there is a basis for treating values as equivalent. This approach does not declare as fact the assumption that every defect arises from only two factors. It is a means of checking combinations at the chosen strength and managing the remaining interaction risk.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Distinguish Two-Factor Combinations from Full Combinations</h2>
+<p>If three factors each have two values, the full set of combinations is 2×2×2=8. A subset of them can include all four value combinations for each pair of factors. However, a defect that requires three particular values at once can be missed. You can add an important specific combination to the generated set separately, or choose a higher combination strength. Do not claim that defect detection is equivalent just because the number of tests went down.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical Case: Three Binary Factors</h2>
+<p>The hypothetical factors are browser A/B, language Korean/English, and account Standard/Admin. Select four cases: A, Korean, Standard; A, English, Admin; B, Korean, Admin; and B, English, Standard. Looking at browser and language, browser and account, and language and account separately, all four possible pairs appear. However, the three-factor combination B, English, Admin is absent. If that combination is an important risk, it needs separate checking. The example is a synthetic model and not a verification of real browser support.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Pairwise set for three hypothetical binary factors"><table><caption>Pairwise set for three hypothetical binary factors</caption><thead><tr><th scope="col">Case</th><th scope="col">Browser</th><th scope="col">Language</th><th scope="col">Account</th></tr></thead><tbody><tr><th scope="row">P1</th><td>A</td><td>Korean</td><td>Standard</td></tr><tr><th scope="row">P2</th><td>A</td><td>English</td><td>Admin</td></tr><tr><th scope="row">P3</th><td>B</td><td>Korean</td><td>Admin</td></tr><tr><th scope="row">P4</th><td>B</td><td>English</td><td>Standard</td></tr></tbody></table></div>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Adding Constraints Changes What a Valid Pair Means</h2>
+<p>If a certain account is supported only in a certain environment, state a constraint so that impossible combinations are not generated. Distinguish whether the constraint is a policy or merely a condition that is hard to set up. Excluding something because it is hard to set up leaves risk in the real support scope. After generation, independently check that no valid two-value combination was dropped. Do not substitute the tool's output count for coverage; record the factor, value, and constraint versions and the strength you checked.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Add Business Flows and Oracles</h2>
+<p>A combination row is only an environment condition, and you separately need what to perform and how to judge it. In the same four environments, define the key user flows and expected results and keep execution evidence. Problems of time ordering or data size may not appear unless they are included in the factor model. If a new failing combination is found in production, revisit whether the factors and values were appropriate. To compare effects, observe the problems detected and the unverified risks under the same purpose, environment, and time.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to Check in the Next Task</h2><ul>
+<li>Have you defined the factors, values, and constraints from the real support scope?</li>
+<li>Do you report two-value pairs and full combinations separately?</li>
+<li>Have you added important higher-order combinations and business judgments?</li>
+</ul>
+<p>The four synthetic cases are only a small example and do not prove the optimality of a real test set or product quality. Even with a higher combination strength, factors missing from the model and time-dependent errors can remain.</p></section>

@@ -1,0 +1,20 @@
+{
+  "slug": "software-quality-engineering-ai-outlook",
+  "title": "An Outlook for Software Quality Engineering in the AI Era: Framing It as Hypotheses to Test",
+  "description": "An outlook should separate settled changes from hypotheses to be tested. This article proposes how to test, against an organization's own metrics, the hypothesis that demand for fitness for purpose, evidence, and operational controls may grow as generation and execution automation expand.",
+  "audience": "QA, development, and product owners who set software quality criteria and verification plans",
+  "question": "On what evidence should we judge the outlook for quality work as AI changes it?",
+  "summary": "An outlook should separate settled changes from hypotheses to be tested. This article proposes how to test, against an organization's own metrics, the hypothesis that demand for fitness for purpose, evidence, and operational controls may grow as generation and execution automation expand.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Quality engineering",
+    "AI outlook",
+    "Hypothesis testing"
+  ],
+  "sources": [
+    {
+      "title": "NIST — AI Risk Management Framework",
+      "supports": "A public introduction to a framework for managing AI risk in context. The role, approval, and evaluation designs in the article are editorial proposals."
+    }
+  ]
+}

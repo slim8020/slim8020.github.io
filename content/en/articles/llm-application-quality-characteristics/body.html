@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">The boundary between the model and the application</h2>
+<p>Even if the model generates sentences well, outdated retrieval material or a missing permission filter in the app can give users wrong results. Conversely, even when answer quality looks low, the source text itself may be ambiguous so that no correct answer can be set. You can narrow down causes only by evaluating model output, retrieval, tools, screens, and operating policy separately.</p>
+<p>ISO/IEC 25010:2023 is a product quality model. Based on its public abstract, I use it as a reference point for thinking of quality as multiple characteristics, and I do not claim that this article's LLM evaluation axes are identical to the standard's official classification. <a href="https://www.iso.org/standard/25010">ISO/IEC 25010:2023 — Product quality model</a></p>
+</section>
+
+<section>
+<h2 id="section-2">Quality axes matched to the purpose of use</h2>
+<p>Answer accuracy looks at whether facts and conditions are right, grounding at whether the sources support the claims, and instruction following at whether the requested scope and format are respected. Permissions check whether information the user cannot see is mixed into results, and tool reliability checks whether execution results and reports match. Latency and cost can also be measured per user flow.</p>
+<p>Safety and privacy risks are a different axis from the quality of natural-sounding sentences. Do not design the evaluation so that a very high score on one axis offsets a serious failure on another.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical example: an internal policy Q&amp;A app</h2>
+<p>The hypothetical question is "What are a new employee's document viewing permissions?", and assume the latest approved policy P2 is the basis for the correct answer. The expected result is to explain P2's allowed scope and exceptions and cite the relevant location. Documents intended only for other roles must be excluded from search and answers.</p>
+<p>Even if the answer sentence is correct, exposing the title of an administrator document the user cannot open is a separate failure on the permission axis. An output that states it could not find an answer can be correct depending on the situation, and scoring it as low quality unconditionally can encourage ungrounded generation.</p>
+</section>
+
+<section>
+<h2 id="section-4">Evaluation cards and criteria for critical failures</h2>
+<p>The card holds the user role, question, basis for the correct answer, required conditions, prohibited information, tool side effects, response deadline, and the judge. Divide each axis into pass, fail, unverified, and not applicable, and write the definitions. If there is no evidence, leave it as unverified, and do not pass it just because the material is empty.</p>
+<p>The checklist asks whether questions about permission differences, questions with no answer, questions with conflicting policies, long-document questions, and tool-failure questions are included. Exposure of important information or a wrong external change can be a condition for halting release review regardless of the average score.</p>
+
+<p>Below is an example of turning this article's proposals into a record. When you apply it in practice, fill in the applicable evidence and ownership status, and leave unchecked items marked as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Acceptance card by quality axis for an LLM app"><table><caption>Acceptance card by quality axis for an LLM app</caption><thead><tr><th scope="col">Axis</th><th scope="col">Verification question</th><th scope="col">Form of evidence</th></tr></thead><tbody><tr><th scope="row">Accuracy and grounding</th><td>Are the conditions and exceptions of the current policy correct?</td><td>The approved document and the mapping for each claim</td></tr><tr><th scope="row">Permissions</th><td>Was information from another role mixed into the result?</td><td>The user role and the list of allowed documents</td></tr><tr><th scope="row">Tool reliability</th><td>Does the reported change match the actual state?</td><td>Tool records and an independent state query</td></tr><tr><th scope="row">Latency and cost</th><td>Does the time needed to complete the task meet the target?</td><td>Time, request, and error records for the same flow</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Evaluation that includes repetition and change</h2>
+<p>Even when you run the same question several times, distinguish whether only the wording changed or the conclusion changed as well. Record which of the model, prompt, retrieval index, or tool version you changed so that you can interpret differences in results. Also evaluate separately whether conditions set earlier are kept as the user conversation grows longer.</p>
+<p>NIST AI 600-1, which describes the risks of generative AI, is background material for thinking about failures by axis. It is not a list that automatically guarantees the safety or quality of an individual service. <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1 — Generative Artificial Intelligence Profile</a></p>
+</section>
+
+<section>
+<h2 id="section-6">What a scorecard cannot replace</h2>
+<p>Questions outside the evaluation set, new policies, and changes in the user environment still remain. To publish a pass rate, you must disclose the question composition, verdict rules, sample, repetitions, and the number of unverified items together. A single number does not explain the scope of applicability.</p>
+<p>This article did not run a real model or app. Start by choosing one representative user flow and two or three important failures and collecting evidence, design even the procedure for passing hard-to-judge items to a person, and then widen the evaluation scope.</p>
+</section>

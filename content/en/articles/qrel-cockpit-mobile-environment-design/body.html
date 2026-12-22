@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">State which device and run the visible screen belongs to</h2>
+<p>A mobile validation Cockpit can be designed as a workspace that shows the relationships among device, app build, executing case, and evidence, not just a window onto the device screen. A screen that stays visible is not the same as a connection that is still alive. The time of observation and the target of control must match.</p>
+<p>The product plan includes a requirement to view the mirrored screen in Cockpit and measure UI size and spacing. This article did not confirm any evidence that real-device support or case execution and measurement features are implemented or validated. Instead of describing a product screen, it presents the states to review and hypothetical acceptance criteria.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Separate connection, observation, execution, and verdict</h2>
+<p>The <a href="https://developer.android.com/tools/adb">official Android ADB documentation</a> describes communicating with a connected device and capturing its screen. That these capabilities are available is a separate question from whether Cockpit displays the state accurately, and each needs its own verification. Do not assume iOS is controlled through ADB; confirm a different supported path.</p>
+<p>The state display can distinguish device identity, last frame time, whether input is possible, the running case, and whether evidence was saved. If the connection drops, the display must show that the screen is stale, even if it keeps the last image. If a button stays enabled while remote input cannot be delivered, users may wrongly believe an action succeeded.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Expected UI state for a hypothetical connection loss</h2>
+<p>Assume test device D-7, build B-12, and case T-2 are selected. The last frame arrives at 10:00:05 and the connection drops at 10:00:07. The expected screen shows the device ID, the last frame time, and a connection-lost state, and it blocks further input. It does not keep showing the old image as if it were the current screen.</p>
+<p>On reconnection, the design should specify that the app state is read again and that a decision is made on whether the previous attempt can be continued. The tool must never connect automatically to a different device that has the same name. This example is not an observation from running a real Cockpit, and it did not measure latency, recovery time, or real-device compatibility.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">A state card for reviewing Cockpit</h2>
+<p>When the information below is tied to a single run ID, you can review the relationship between screen observation and test verdict. You also need to distinguish whether the user is operating manually or an agent is executing, which reduces input conflicts and misread results.</p>
+<dl>
+<dt>Target identity</dt><dd>Shows the device ID, OS, app build, and selected case version.</dd>
+<dt>Observation freshness</dt><dd>Records the frame time, capture resolution, and connection state together.</dd>
+<dt>Input ownership</dt><dd>Separates manual control, agent execution, locked, and interruptible states.</dd>
+<dt>Evidence state</dt><dd>Checks separately whether the screen displayed and whether the file was saved successfully or failed.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Limits on using an observed screen as the basis for a verdict</h2>
+<p>A shrunken mirrored view may not be sufficient evidence for fine-grained size measurement or for confirming a font. Separate whether you have the original capture, scale, density, and accessibility information, and allow for "not measurable" as an outcome. Data storage or external integrations that are not visible on screen need separate observation.</p>
+<p>This article does not fix a UI layout to implement or a specific mirroring technology. A first step is to use synthetic frames and connection events to inject stale screens, device swaps, and evidence-save failures, and to review whether the state display prevents confusion. Real-device validation should follow later, with a separate environment specification and an execution record.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgments and sources to check</h2><ul><li><a href="https://developer.android.com/tools/adb">Android Developers — Android Debug Bridge</a> — ADB's device communication, shell, and screenshot capabilities. It does not guarantee the accuracy of UI test verdicts.</li></ul></section>

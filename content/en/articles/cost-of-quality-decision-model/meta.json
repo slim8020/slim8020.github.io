@@ -1,0 +1,18 @@
+{
+  "slug": "cost-of-quality-decision-model",
+  "title": "How to Use Software Quality Costs in Decision-Making",
+  "description": "Quality cost is a starting point for comparing what you spend on prevention and appraisal with what failures cost, over the same period and scope. To claim savings, check maintenance costs and actual changes in losses, not just the investment.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "How to Use Software Quality Costs in Decision-Making",
+  "summary": "Quality cost is a starting point for comparing what you spend on prevention and appraisal with what failures cost, over the same period and scope. To claim savings, check maintenance costs and actual changes in losses, not just the investment.",
+  "scope": "A conceptual guide and application design on how to use software quality costs in decision-making. Hypothetical examples are not actual execution or measurement results and do not claim adoption outcomes for any organization.",
+  "topics": [
+    "How to Use Software Quality Costs in Decision-Making"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024) — 1.2.1, 6.2",
+      "supports": "Automation brings both benefits and risks. Specific hypothetical policies, procedures, and checklists are proposals in this article and are not used as evidence of empirical effects."
+    }
+  ]
+}

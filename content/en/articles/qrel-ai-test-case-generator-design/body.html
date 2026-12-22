@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Produce Grounded Drafts Rather Than Many</h2>
+<p>An AI test case generator can be designed to take the original requirement text and confirmed policies as input and produce a draft that can be reviewed. Instead of filling in ambiguous conditions arbitrarily, it should return them as clarifying questions. It is better to treat generating execution commands and justifying expected results as separate responsibilities.</p>
+<p>The earlier structure in the plan was a design that read Jira requirements and handed them to an execution tool, and the end-to-end path was unverified at the time. This article did not verify the implementation, integration, or accuracy of the current generator. It treats "building the generator" not as a completed case but as a design problem of inputs, outputs, and review.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Do Not Fill In Missing Policies as if They Were Answers</h2>
+<p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1</a> describes the risk that generative AI presents incorrect content with confidence. A test draft can also produce expected values with no basis, so separate the location in the source from the assumptions that were inferred. This material does not give an error rate for any particular generator.</p>
+<p>The input includes the requirement ID, version, source text, business policy, platform, and limits on test data. Divide the output into preconditions, input, action, expected result, basis, and open questions. Expected results that cannot be executed or observed should be filtered out in review, and a draft should not be approved just because its sentences are fluent.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Expected Draft for a Hypothetical Cancellation Requirement</h2>
+<p>The input is R-8 version 1, "A user can cancel before the reservation starts." Assume it does not specify whether the time is server time or the user's device time. The expected output is candidates for a normal cancellation and for the start-time boundary, plus the question "confirm the time reference," and it does not write an arbitrary time zone as a confirmed value.</p>
+<p>Once a server processing time reference is approved, make the cases concrete: allow cancellation one second before the start, and reject it at exactly the start time. The expected result is to write the cancellation status and the user notice so that each is observable. This example is not output obtained by actually calling a model. It is a design that explains the generator's acceptance criteria.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Generation Requests and Review Records</h2>
+<p>The fields below are the minimum card for confirming a draft's source and approval scope. Changing the model does not automatically improve results, so you can plan a comparison using fixed synthetic inputs and expected review items. When using real customer requirements as evaluation material, check permissions and sensitive information separately.</p>
+<dl>
+<dt>Input source</dt><dd>Record the requirement ID, version, source location, confirmed policies, and usage restrictions.</dd>
+<dt>Generation record</dt><dd>Keep the model identifier, instruction version, generation time, and input scope.</dd>
+<dt>Review items</dt><dd>Check correctness, omissions, duplicates, observability, and ambiguous assumptions.</dd>
+<dt>Approval boundary</dt><dd>Separate drafts from confirmed cases and pin the approved version.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Evaluate Execution Success and Generation Quality Separately</h2>
+<p>Whether a generated case fits the tool's syntax, can actually run, covers the important risks, and has correct expected values are different metrics. A draft that passes automated execution can still check the wrong policy. Include omissions, duplicates, unfounded assumptions, and observability in the review criteria together.</p>
+<p>This article did not measure generation accuracy or time savings by model or prompt. In a first evaluation, it is useful to split requirements into ambiguous ones and ones with confirmed policies, and check whether the generator asks questions where it should. The actual AI model connection status of the current QREL should be confirmed separately with implementation evidence.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the Judgment and Sources to Check</h2><ul><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST — AI 600-1 (2024)</a> — Risks of generative AI such as confabulation. The article does not demonstrate the actual effect of the proposed evaluation framework.</li></ul></section>

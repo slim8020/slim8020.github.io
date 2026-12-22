@@ -1,0 +1,30 @@
+<p><strong>Key answer:</strong> The basic testing principles are not rules that declare complete safety. They are a way to interpret evidence and risk within limited time. Distinguish finding defects from proving their absence, and the amount of execution from the confirmation of important conditions.</p>
+<section id="section-1">
+<h2 id="section-1-title">Do Not Stretch a Pass into "No Defects"</h2>
+<p>You can find the relevant criteria in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">Section 1.3 of the ISTQB® CTFL v4.0.1 authors (2024)</a>. Exhaustive testing has limits. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>When a test finds a mismatch, you get evidence of a problem, but a pass only means the result matched the expectation under the conditions that were run. It may not mean every input, state, and combination was checked. A report should therefore record not only the passed items but also the version, the conditions, and the scope that was not checked. As features grow, accumulating only the earlier pass counts makes it hard to explain current risk. First confirm the important user goals and the failure impact of this change.</p>
+
+<p>A short paraphrase of the seven CTFL v4.0.1 principles follows. The names below are summaries to help you understand the source, and they do not mean this article measured cost savings or defect concentration ratios.</p><ol><li>Testing shows the presence of defects.</li><li>Exhaustive testing is generally not feasible.</li><li>Early review creates an opportunity to reduce later rework.</li><li>Defects may cluster in some areas.</li><li>Repeating the same tests has limits in finding new defects.</li><li>The approach depends on context.</li><li>Fixing defects can still miss user needs.</li></ol>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Review Early and Choose Where to Focus</h2>
+<p>Asking about contradictions in requirements and design before implementation can expose unclear expectations without running any code. When you see areas where defects often gather, you can look more deeply at the related change and adjacent flows. However, do not automatically exclude a new area just because it has had no past defects. Decide the depth by looking at the risk and the content of the change together. Also distinguish between continuing to run the same tests and exploring new failure conditions.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical Case: Repeating the Same Login Test</h2>
+<p>Suppose a hypothetical team repeats only the login with a correct password, and every run passes. This result does not explain session expiry, locked accounts, permission changes, or lost responses. In the next review, choose additional questions about account state, retries, and actual business access after login. Instead of simply increasing the number of tests, link each one to the new risk it checks. This does not report an actual login defect discovery or the success rate of any particular test strategy.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Choose an Approach That Fits the Context</h2>
+<p>An internal one-off conversion tool and a service that keeps users' data for a long time differ in failure impact and recovery conditions. Comparing them by applying the same template and pass rate can miss the purpose of verification. Write down the domain, users, change frequency, and operating constraints, and choose the checks you need. Also ask whether the specification itself is free of errors. A product can match its specification perfectly and still not fit the users' work. This view makes the reason for an approach clearer than the name of a methodology does.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Turn the Principles into Report Sentences</h2>
+<p>Instead of "everything passed, so it is safe," write "for this version, the specified conditions were checked, and the remaining risks are these." Update the repeated test list as changes and new information arrive, and verify the basis for areas where risk concentrates. Do not stop at training that memorizes the basic principles. Review which sentences in your recent plans and reports need to change. Simply picking one scope and adding what was not performed and the basis for the expected results may make the limits of the judgment easier to see.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to Check in Your Next Task</h2><ul>
+<li>Did you explain the scope of a pass together with the version and conditions?</li>
+<li>Did you reflect new risks and changes in the repeated list?</li>
+<li>Did you also ask whether the product's purpose and the specification fit each other?</li>
+</ul>
+<p>The principles do not set the same number or ratio of tests for every project. The additional items in the hypothetical case do not guarantee overall login safety, and security suitability needs a separate review.</p></section>

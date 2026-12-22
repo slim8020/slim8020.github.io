@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> Early-stage review and post-release observation are complementary quality activities. Decide together how to find defects early and how to learn from real use, and feed production signals back into requirements and tests.</p>
+<section id="section-1">
+<h2 id="section-1-title">Choose concretely which activities to move earlier</h2>
+<p>Related criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">2.1.5 and 2.3 of the ISTQB® CTFL v4.0.1 authors (2024)</a>. Early review moves the timing of testing earlier. The procedure and hypothetical example below are proposals in this article.</p>
+<p>If you understand Shift Left as simply moving the test schedule earlier, it is easy to stall because there is no product to run yet. Look for work you can do before or during implementation, such as exception questions on requirements, state reviews of the design, and small rule tests. Deciding which defects you want to surface earlier is what makes it possible to observe the effect of adoption. It does not remove the need to verify end-user flows. You still need to confirm that assumptions reviewed early hold up in the real integration.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Decide what questions to learn from production observation</h2>
+<p>This article uses the working term Shift Right for quality checks after release to users. You can observe signals that are hard to learn fully in pre-release environments, such as error rates, task completion failures, recovery time, and user inquiries. However, when collecting user data, first confirm permissions, the principle of minimal collection, and organizational policy. Experimenting in production does not justify shifting unlimited risk onto users. Also decide the conditions for stopping and rolling back.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: learning from searches with no results</h2>
+<p>A hypothetical book search service reviews its empty-query and long-query policies before implementation and confirms the calculation rules. After release, it plans to observe whether users can search again or go to help after the no-results screen. If inquiries about a particular synonym are found in production, the search dictionary requirement and representative examples are supplemented. The example explains collection design and is not the result of analyzing actual logs or user behavior. Nor is it a proposal that raw search queries must always be stored.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Turn signals into reproducible checks</h2>
+<p>When a production error is found, reproduce it with the relevant version and conditions anonymized, and look at which requirement or verification was missing. If possible, add a small regression test and check that production monitoring keeps identifying the same problem. Do not settle on a cause from aggregate production figures alone; compare changes in deployment, data, and external integrations as well. If an earlier hypothesis was wrong, revise the requirement and the alert conditions too. Learning ends not with looking at a chart but with updating the basis for judging the next change.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Set the order of adoption by risk and observability</h2>
+<p>You do not need to add early review and live metrics to every feature at once. Pick one flow that changes often and has high failure impact, and connect the initial question, the pre-release check, and the production signal in one line. If a metric has no owner and no response procedure, it is hard to act even when an alert arrives. Conversely, a quiet production signal may also result from missed collection or low usage. You need to record the observation scope and confidence together.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in the next task</h2><ul>
+<li>Is the risk to find in the early stage concrete?</li>
+<li>Are there permission, stop, and response conditions for production observation?</li>
+<li>Do you reflect production problems in requirements and regression tests?</li>
+</ul>
+<p>Production metric design cannot capture every problem in the real user environment. This article is not a record of performing or measuring production experiments or the effect of adopting Shift Right.</p></section>

@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Record the interactions the consumer actually uses as a contract</h2>
+<p>Contract testing checks, at each boundary, whether communicating components honor the requests, responses, or messages they agreed on. It is meaningful only when the behavior the consumer needs is connected to what the provider actually returns. The existence of a specification file or a passing mock does not complete contract verification.</p>
+<p>We have not confirmed any experience or results from adopting API contract verification directly. This article is a conceptual guide to dividing responsibilities between a hypothetical order consumer and provider. It does not claim that adopting contract tests removes all E2E tests or guarantees connectivity in the real deployment environment.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Separate schema checks from interaction checks</h2>
+<p>The <a href="https://docs.pact.io/">official Pact introduction</a> describes verifying that messages match a shared understanding in HTTP and message integrations. Here we borrow its structure, in which the provider verifies a contract produced from consumer examples. Tool-specific implementation and how contracts are stored and distributed need separate confirmation.</p>
+<p>A schema describes the possible shapes of a response, while a contract test can make concrete the interaction that is needed under a specific precondition. However, if the consumer sets the wrong expected value, both sides can conform to a wrong contract. This is why the policy rationale and contract review should be kept separate.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">A change scenario for a hypothetical order-list consumer</h2>
+<p>Suppose a hypothetical mobile app uses the id and status of GET /orders/O-7 and shows a cancel button when status is PAID. The contract's precondition is "O-7 is paid," and the expected response is id=O-7, status=PAID. The consumer test is designed to check the cancel-button display rule against this response.</p>
+<p>If the provider wants to change status to COMPLETED and the consumer cannot handle the new value, contract verification should expose the impact of the change. The provider test must actually set up that precondition and compare the response. If only the consumer's mock returns PAID and the process stops there, the provider change goes undetected. This is not the result of an actual run.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">An approval card for contract changes</h2>
+<p>A contract can inform a deployment decision only when the consumer version, provider version, and verification result are linked. Recording the items below lets you explain which combination a passing contract file applies to. If unsupported consumers remain, also decide the retirement and migration policy.</p>
+<dl>
+<dt>Consumer need</dt><dd>Record the fields used, the meaning of their values, and the required precondition.</dd>
+<dt>Provider verification</dt><dd>Set up the state with the real implementation and check the contract's response.</dd>
+<dt>Version link</dt><dd>Tie together the consumer, provider, and contract versions and the time of verification.</dd>
+<dt>Remaining risk</dt><dd>Record conditions to examine separately in the real network, authentication, and business flow.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Check user tasks and operational connectivity separately</h2>
+<p>A passing contract does not mean that operational conditions such as authentication settings, DNS, the actual deployed address, or service availability were checked. Even when the messages between two services match, the full flow in which a user completes payment and finds the order can still fail. Keep the distinct roles of representative E2E tests and post-deployment observation.</p>
+<p>With any tool, including Pact, setting matchers for dynamic values too broadly can hide important changes in meaning. Conversely, pinning unimportant details such as time or ordering can increase unhelpful failures. A contract should reflect the real consumer's needs and clearly narrow down the meaning it verifies.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgment and sources to check</h2><ul><li><a href="https://docs.pact.io/">Pact — Introduction</a> — The concept of contract testing for HTTP and message interactions. It is not used as evidence that contract testing replaces end-to-end business verification.</li></ul></section>

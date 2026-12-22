@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Process survival versus business success</h2>
+<p>If the server responds but saving a document fails, the user's task has not succeeded. A healthy status-check page alone cannot represent the availability of a critical function. First decide which user tasks count as successful and under what conditions.</p>
+<p>Google SRE distinguishes service level indicators, objectives, and agreements. <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE — Service Level Objectives</a> An indicator is an observed value, an objective is the desired level, and a contractual commitment is a separate agreement. Using an internal objective does not automatically make it an external contract.</p>
+</section>
+
+<section>
+<h2 id="section-2">State the numerator, denominator, and period</h2>
+<p>Request-based availability can be defined as the ratio of successful requests to valid requests, and time-based availability as the ratio of usable time to the observation period. The two calculations do not guarantee the same result. You must decide how to treat scheduled maintenance, invalid input, retries, and partial failures.</p>
+<p>Set a separate condition for whether a response that takes too long counts as a success. A period when the monitoring tool was down should be marked as a data gap rather than assumed to be a success. Changing a metric definition affects comparisons with earlier results.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical example: a metric based on save requests</h2>
+<p>Suppose a hypothetical observation window contains 1,000 valid save requests, of which 990 were saved and re-read within the time allowed by policy. The success ratio under this definition is 99%. The remaining 10 are split into errors, timeouts, and unconfirmed state. The expected deliverable is a table that links the formula to the raw data for each event.</p>
+<p>The 1,000 requests are an illustrative figure, not actual operating results. Reporting 100% availability because the process stayed alive, or dropping the 10 unconfirmed requests from the denominator, changes the definition.</p>
+</section>
+
+<section>
+<h2 id="section-4">Evaluation card and agreeing on objectives</h2>
+<p>The card records the user flow, definition of a valid request, success condition, time boundary, aggregation window, measurement point, objective, exceptions, and owner. A monthly objective alone can hide short, severe outages, so alerts on a shorter observation window can be designed separately.</p>
+<p>The checklist covers success per user role, dependent services, duplicate records, retries, observation gaps, and the action to take when an objective is missed. Do not just show dashboard numbers; explain which events are included in the denominator.</p>
+
+<p>The following is an example of turning this article's proposals into a record. When applying it for real, fill in the relevant evidence and owner status, and leave unchecked items marked as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Definition review for availability calculation"><table><caption>Definition review for availability calculation</caption><thead><tr><th scope="col">Decision item</th><th scope="col">What to define</th><th scope="col">Risk of miscounting</th></tr></thead><tbody><tr><th scope="row">Valid request</th><td>Boundaries of role, task, and allowed input</td><td>Counting inherently invalid input as a service failure</td></tr><tr><th scope="row">Success event</th><td>Time, content, and re-read conditions</td><td>Counting a fast error response as a success</td></tr><tr><th scope="row">Observation window</th><td>Period, time zone, and measurement point</td><td>Comparing values from different periods as if equivalent</td></tr><tr><th scope="row">Data gap</th><td>Handling of instrumentation failures, omissions, and duplicates</td><td>Assuming missing data means normal operation</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Look at reliability and recovery data together</h2>
+<p>Looking at repeated failures, data inconsistencies, error recovery, failure frequency, and time to recovery together makes service behavior easier to understand than a single success ratio. Even at the same ratio, frequent short outages and one long outage can have different user impact.</p>
+<p>A metric such as mean time between failures requires an event definition and an observation period. Do not infer unlimited reliability from a short observation with no failures, and do not present an average over few events as a guarantee about the future.</p>
+</section>
+
+<section>
+<h2 id="section-6">Limits to state in the report</h2>
+<p>Record the gap between internal metrics and the state users experienced, the roles, regions, and clients that were excluded, and any data gaps. Requirements not included in the success ratio, such as data retention and content accuracy, must also be checked separately so the overall quality is not misread.</p>
+<p>This article did not measure operational availability or reliability figures. First align the success definition and data collection path for one representative function, then use actual event records to review whether the metric explains the user experience.</p>
+</section>

@@ -1,0 +1,23 @@
+{
+  "slug": "test-automation-priorities",
+  "title": "Test Automation: Where Should You Start?",
+  "description": "What to decide before choosing a tool. This article looks at automation candidates by the cost of repetition and the risk of failure.",
+  "audience": "QA and development teams starting automation",
+  "question": "Which tests should you review first as automation candidates?",
+  "summary": "Start by reviewing flows that run repeatedly, have clear expected results, and have a large impact when they fail. Comparing execution frequency and maintenance cost together lets you set priorities before choosing a tool. This article proposes questions to support that judgment.",
+  "scope": "A situation in which you are planning regression tests for a web service. It does not cover performance comparisons of specific tools or measurement results from actual teams.",
+  "topics": [
+    "Test automation",
+    "Test design"
+  ],
+  "sources": [
+    {
+      "title": "Playwright — Best practices",
+      "supports": "Referenced for the approach of testing behavior that is visible to users. The priority table in this article is an editorial proposal."
+    },
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024), Section 6.2: Benefits and risks of test automation",
+      "supports": "A basis for considering the effort needed to introduce and maintain tools together with the risks of automation. The candidate selection table is an editorial proposal of this article."
+    }
+  ]
+}

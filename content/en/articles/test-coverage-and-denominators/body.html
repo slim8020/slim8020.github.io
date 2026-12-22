@@ -1,0 +1,30 @@
+<p><strong>Key answer:</strong> Coverage is a ratio of how much of a chosen set of items has been checked. Distinguish ratios built on different bases, such as requirements, branches, states, and environments, and do not use execution, passing, and quality assurance as if they meant the same thing.</p>
+<section id="section-1">
+<h2 id="section-1-title">The number 100% alone does not show the scope</h2>
+<p>The relevant criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">Sections 1.4.3 and 4.3 of the ISTQB® CTFL v4.0.1 syllabus (2024)</a>. Coverage items can be defined in several ways. The application steps and hypothetical examples below are this article's proposals.</p>
+<p>Having run the whole test list is different from having checked every requirement. Executing every code statement can still miss important condition combinations or user goals. When you use the word coverage, first name the target and the items. A number can only be interpreted when the denominator is defined, such as 12 requirements in this change, 8 model transitions, or 6 selected environments. If the denominator itself is incomplete, real-world risk remains even when the ratio is high.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Decide which events to observe for each target</h2>
+<p>Requirement coverage becomes different metrics depending on whether a case is linked to the requirement, whether it was actually executed, and whether it met expectations. Code coverage also differs in what statements and branches mean. Separate the record that something ran at least once from the record that the verification result passed. If you aggregate several runs, also check that the versions and settings are identical. Combining results from different builds and presenting them as the current version's coverage can distort the evidence.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical calculation: ratios of planned, executed, and passed</h2>
+<p>Assume that of 10 hypothetical important requirements, 8 have cases, 6 were executed, and 5 passed. The linked ratio is 8/10, the executed ratio is 6/10, and the passed-requirement ratio is 5/10. If you look only at what was executed as the denominator, it is 5/6, but the risk of the 4 not executed is not visible. When one requirement has several cases, you also need to agree on how to define a passed requirement. The numbers are a synthetic example and not measured values from a real project.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of metrics for 10 hypothetical requirements"><table><caption>Comparison of metrics for 10 hypothetical requirements</caption><thead><tr><th scope="col">Metric</th><th scope="col">Calculation</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">Case linkage</th><td>8/10=80%</td><td>Requirements with a linked definition</td></tr><tr><th scope="row">Execution confirmed</th><td>6/10=60%</td><td>Requirements actually executed</td></tr><tr><th scope="row">Passed requirements</th><td>5/10=50%</td><td>Requirements that passed in this example</td></tr></tbody></table></div>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Look at overlapping evidence and empty areas together</h2>
+<p>Even when several cases check the same requirement, you may choose not to count the requirement more than once. On the other hand, if only the normal flow is linked, the exception policy may be empty. Connect the denominator's items to risk and look first at the important unverified ones. An arbitrary weighted score can hide different meanings, so preserve the original figures and their definitions. A low ratio is not always bad. There may be a reasonable basis for excluding scope and for accepting the risk.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Use coverage for the next action</h2>
+<p>Include in a metric report the value, the denominator definition, the baseline version, the time of aggregation, and the unverified items and how they are being handled. When a new requirement is added, the denominator grows, so explain the change when comparing with earlier ratios. Review to make sure meaningless cases are not added just to hit a coverage target. If a user problem is found despite a high ratio, look back at whether the target model and the oracle were appropriate. It is more useful to treat a metric as a tool for discussing the scope of what was checked than as final proof of quality.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Did you state the denominator, observation criterion, version, and time point?</li>
+<li>Do you distinguish linked, executed, and passed?</li>
+<li>Do you review important unverified items and omissions from the denominator?</li>
+</ul>
+<p>No coverage guarantees the absence of all defects. The hypothetical ratios do not represent the share of automation or the results of any real team's quality measurement.</p></section>

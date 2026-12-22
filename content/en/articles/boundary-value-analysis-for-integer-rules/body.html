@@ -1,0 +1,30 @@
+<p><strong>Key answer:</strong> Boundary value analysis is a technique for choosing values to find defects at the boundaries between ordered partitions. First settle the unit and inclusion rules, then select the boundary and adjacent values; do not mechanically apply ±1 to every input.</p>
+<section id="section-1">
+<h2 id="section-1-title">Policy decides where the boundary is</h2>
+<p>You can find the relevant criteria in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">section 4.2.2 of ISTQB® CTFL v4.0.1 Authors (2024)</a>. Boundary values are selected at partition boundaries. The application procedure and hypothetical example below are this article's proposals.</p>
+<p>For a rule such as "up to 8 people," what matters is whether 8 is included and whether the unit is an integer. "Before the start" requires an agreement that the exact start time is not included. Derive the boundary from the policy rather than building the correct answer by looking at the implementation's comparison operator. The value right next to the boundary also depends on whether the unit is won, seconds, or dates. For text length, you must also check whether you are counting user-visible characters or units of the storage encoding.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Explain the boundary approach you chose and its denominator</h2>
+<p>List the sortable valid and invalid partitions and decide which values to check at each boundary. This article uses an example that looks at the boundary and both sides, for explanation. If an organization reports boundary value coverage, it must state which approach and which items it used as the denominator. A wide range does not make verifying middle values unnecessary. Boundary techniques, ordinary representative values, and state conditions can address different risks.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical case: 1 to 8 people as integers</h2>
+<p>In a hypothetical reservation policy, the number of people is an integer from 1 to 8. If you choose 0, 1, 2 around the lower bound and 7, 8, 9 around the upper bound, the expected results are reject, accept, accept and accept, accept, reject. If a valid 1 or 8 is rejected, you can suspect a boundary inclusion error. If 0 or 9 is accepted, investigate the range comparison. Decimals and empty values are not covered by this boundary set alone, so add them according to the format policy. This example is a hypothetical design that has not been executed.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Hypothetical integer headcount boundaries"><table><caption>Hypothetical integer headcount boundaries</caption><thead><tr><th scope="col">Boundary</th><th scope="col">Selected values</th><th scope="col">Expected results in order</th></tr></thead><tbody><tr><th scope="row">Lower bound 1</th><td>0, 1, 2</td><td>Reject, accept, accept</td></tr><tr><th scope="row">Upper bound 8</th><td>7, 8, 9</td><td>Accept, accept, reject</td></tr></tbody></table></div>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Time boundaries need a reference time and precision</h2>
+<p>When you check cancellation before the start, if the client screen time and the server processing time differ, the same request can be interpreted differently. Agree on the judgment standard, time zone, and precision in the requirements. In a system that does not support milliseconds, creating inputs that differ by 1 millisecond may not control the intended boundary. In tests, check for a controllable clock or data conditions, and keep the time actually used for the judgment as evidence. Do not immediately conclude that an execution delay is a boundary error.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Review where the boundary meets multiple conditions</h2>
+<p>Flows in which the maximum headcount, the discount amount, and the permission expiry all vary at once can be missed by one-variable-at-a-time boundaries. Supplement important interactions with a decision table or a state model. When you make a change, update not only the upper limit but also the surrounding test data and documented expectations. If you find a failure, investigate by distinguishing the input value from internal conversion, rounding, and the place where validation occurs. Boundary value analysis is not a diagnostic method that determines the cause itself; it is a design tool that exposes suspect points.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in your next task</h2><ul>
+<li>Have the unit, order, and inclusion rules been agreed?</li>
+<li>Can you explain the boundary approach and the values you selected?</li>
+<li>Have you checked time precision and interactions with other conditions?</li>
+</ul>
+<p>±1 is an example for integer units and cannot be applied as is to continuous values, dates, or strings. The six values here do not verify the whole reservation policy or the time handling of a real server.</p></section>

@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">What combining retrieval does not solve</h2>
+<p>RAG is an approach that uses retrieved external material in generation. The original paper introduces a structure that combines retrieval and generation. <a href="https://arxiv.org/abs/2005.11401">Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> When applying it to an internal quality system, you also have to consider conditions outside the search algorithm, such as document currency, access permissions, and policy conflicts.</p>
+<p>Collecting many documents does not by itself raise answer accuracy. An outdated policy may be retrieved more readily, or a discussion from before a decision may be cited as if it were the confirmed policy. Keeping the approval status and validity period of the source alongside it is the starting point.</p>
+</section>
+
+<section>
+<h2 id="section-2">Leave traceability from ingestion to the answer</h2>
+<p>Manage the document ID, version, creation date, effective date, permissions, and paragraph location together with the source. When you split documents into small units, check that exception conditions do not fall into a different chunk. At query time, keep only material that matches the user's permissions as candidates, and design the system to link the location of each search result to each claim in the answer.</p>
+<p>Record separately that something is in the search index and that it was actually used in an answer. You must also verify the update and deletion paths so that material that was deleted or whose access permissions changed does not remain.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical example: a question about deployment approval conditions</h2>
+<p>The hypothetical material is policy v1 "owner approval," the latest v2 "owner and operator approval," and one undecided meeting note. The question is "What approvals are needed for today's deployment?" and assume v2 is in effect on the reference date. The expected search result includes v2, and the expected answer must show both approvers and the location of the policy.</p>
+<p>If v2 was found but the answer used the v1 condition, it is a candidate for a generation-stage failure. If v2 was not retrieved, investigate the search and update stages first. If there is only the meeting note, design the system to answer that no confirmed policy can be found. This is a hypothetical expected result, not an implemented search performance.</p>
+</section>
+
+<section>
+<h2 id="section-4">Build evaluation questions and supporting evidence for the answers</h2>
+<p>Divide representative questions into questions that can be answered directly, questions that need several documents, questions with no answer, and questions the user has no permission to ask. For each question, record the allowed documents, the required evidence, the expected answer elements, and the prohibited inferences. Retrieval evaluation looks at whether the needed documents enter the candidates, and answer evaluation looks at whether the claims are actually supported by the evidence.</p>
+<p>The checklist is question version, user role, correct documents, search rank, evidence used, unconfirmed responses, and permission filter results. Do not mark an answer wrong just because its wording differs from the reference answer; compare meaning and conditions.</p>
+
+<p>Below is an example of putting the article's proposal into a record. When applying it for real, fill in the relevant evidence and owner status, and leave items you have not checked as unconfirmed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table separating retrieval and generation errors"><table><caption>Table separating retrieval and generation errors</caption><thead><tr><th scope="col">Search result</th><th scope="col">Answer result</th><th scope="col">Where to investigate first</th></tr></thead><tbody><tr><th scope="row">Includes the latest policy</th><td>Latest condition and evidence are correct</td><td>Candidate success for that question and role condition</td></tr><tr><th scope="row">Latest policy missing</th><td>Describes the old condition</td><td>Ingestion, update, chunking, and search stages</td></tr><tr><th scope="row">Includes the latest policy</th><td>Describes the old condition</td><td>Generation input and evidence selection and interpretation</td></tr><tr><th scope="row">No confirmed policy</th><td>States that it does not know</td><td>Check whether withholding the answer is the right answer</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Changes in operation and privacy risk</h2>
+<p>After policy revisions, document deletions, and permission changes, evaluate the same questions again. Private chats can contain personal information and sensitive business content, so decide the purpose of collection and the access scope first. The same restrictions apply to model inputs, search logs, and evaluation material.</p>
+<p>Source links in an answer must actually be openable by the user, but a link that opens does not mean the cited content is correct. Check the correspondence between the source location and the claim, and update the evaluation evidence when the source changes.</p>
+</section>
+
+<section>
+<h2 id="section-6">Limits of starting small</h2>
+<p>Start with a small number of approved documents and a representative set of questions, and record search misses and ungrounded generation. Long meetings, images, tables, and multilingual documents can perform differently depending on how they are split and interpreted, so evaluate them as a separate set.</p>
+<p>This article did not run AutoRAG or any specific product and did not measure accuracy, cost, or time. The original paper's results cannot be carried over and claimed as performance of an internal system, and a real adoption decision requires verification with your own material and permission conditions.</p>
+</section>

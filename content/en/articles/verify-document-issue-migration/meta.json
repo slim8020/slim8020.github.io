@@ -1,0 +1,20 @@
+{
+  "slug": "verify-document-issue-migration",
+  "title": "How to Verify Data Integrity in a Document and Issue Management System Migration",
+  "description": "Migration integrity cannot be confirmed by total counts and file hashes alone. This article proposes a verification plan that defines per-object mapping and preservation rules for body, attachments, permissions, links, and history, and includes exception comparison and restore experiments.",
+  "audience": "QA, development, and product staff who want to connect product requirements with verification evidence",
+  "question": "After a document and issue migration, what should be compared to conclude that business information was preserved?",
+  "summary": "Migration integrity cannot be confirmed by total counts and file hashes alone. This article proposes a verification plan that defines per-object mapping and preservation rules for body, attachments, permissions, links, and history, and includes exception comparison and restore experiments.",
+  "scope": "Concept and design proposals with explicitly labeled hypothetical cases. No claims are made about actual organizational adoption results, predicted performance, or completion of the QREL implementation.",
+  "topics": [
+    "Data migration",
+    "Integrity",
+    "Restore verification"
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL — SQL Dump",
+      "supports": "Used as a reference for the point that dump and restore are separate procedures. It is not material that guarantees full feature preservation in a document or issue migration."
+    }
+  ]
+}

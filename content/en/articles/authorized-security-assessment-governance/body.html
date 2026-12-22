@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">State the purpose, not just the name of the assessment</h2>
+<p>Reviewing documents, settings, and components and verifying that controls work in a real environment can require different permissions and carry different risks. Only when it is clear whether the assessment's purpose is to confirm contractual controls or to review risk before release can you interpret the results without exaggeration.</p>
+<p>OWASP ASVS is a reference standard that organizes web security requirements systematically. <a href="https://asvs.owasp.org/">OWASP — Application Security Verification Standard 5.0.0</a> The fact that a particular vendor or tool uses it does not mean every requirement or the entire service has been verified.</p>
+</section>
+
+<section>
+<h2 id="section-2">The scope of authorization to set in writing</h2>
+<p>Agree in writing on the target assets, accounts, environments, period, performers, contact channels, prohibited areas, data retention, and stop conditions. Do not include third-party services or real customer data in scope unless the owner's authorization and handling procedures are confirmed. Also decide who is responsible for recovery and reporting if something is affected by mistake.</p>
+<p>This article covers the procedure for preparing an authorized professional assessment and reviewing its results.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical example: commissioning an assessment of a document service</h2>
+<p>The hypothetical engagement is a review of role-based permissions, error handling, and security logging requirements for a synthetic document service separated from production. Assume the scope is test accounts and synthetic data, with external integrations excluded. The expected deliverables are, per requirement, the scope performed, observations, impact, evidence references, remediation suggestions, and re-review status.</p>
+<p>If a suspicion arises about an external service outside the scope, the agreement is not to keep investigating but to pass it to the owner for a scope-change review. This hypothetical contract is not a case of a completed real assessment or a discovered vulnerability.</p>
+</section>
+
+<section>
+<h2 id="section-4">Items to review in the report</h2>
+<p>For each candidate finding, check the target version, the expected result under policy, the observed facts, the conditions of impact, the confidence level of the evidence, the owner, and the status. Even if detailed attack steps are not made public, the requester must be able to review sufficient grounds internally through an approved, protected channel.</p>
+<p>The checklist asks: Are there no exaggerated titles? Are tool warnings distinguished from confirmed results? Are actual impact and potential impact separated? Are duplicate items reasonably consolidated? Are unchecked environments stated explicitly? Interpret "no findings" only as a result within the scope performed.</p>
+
+<p>Below is an example of turning the suggestions in the text into records. When applying it in practice, fill in the relevant evidence and owner status, and leave any item you have not confirmed as unconfirmed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Documents a security assessment requester should review"><table><caption>Documents a security assessment requester should review</caption><thead><tr><th scope="col">Document</th><th scope="col">Required content</th><th scope="col">Approver or confirmer</th></tr></thead><tbody><tr><th scope="row">Scope of work</th><td>Target, period, accounts, permitted actions, exclusions</td><td>Asset owner and the person accountable for the work</td></tr><tr><th scope="row">Safety plan</th><td>Stop contacts, external impact, recovery, data handling</td><td>Service operations and security owners</td></tr><tr><th scope="row">Results report</th><td>Requirement, observation, evidence, impact, unchecked scope</td><td>Reviewers who can read the policy and technical grounds</td></tr><tr><th scope="row">Re-review record</th><td>Fixed version, defensive requirement met, remaining risk</td><td>The fixer and the person who re-verifies</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Responsibility for fixes and reassessment</h2>
+<p>The fixer records the purpose of the control and the version it was applied to, and the assessor re-verifies that the requirement is met within the approved scope. Status should change together with its evidence, for example received, under review, awaiting fix, re-verification needed, and closed. Do not declare something resolved merely because a fix was deployed.</p>
+<p>If any items were not performed because of budget or time, assign an owner and a follow-up deadline. Even simple risk acceptance is a decision by an approved owner, and the report author must not arbitrarily change the status to resolved.</p>
+</section>
+
+<section>
+<h2 id="section-6">The boundary between disclosure and confidentiality</h2>
+<p>Do not put customer names, internal addresses, accounts, sensitive settings, or unprotected evidence into public cases. Decide the sharing scope and retention period, and follow the organization's disclosure policy. Do not reuse data collected during an assessment for purposes other than the originally authorized one.</p>
+<p>This article does not claim any track record of performing assessments, nor any qualifications or certifications. When professional security activity is needed, it should proceed only after the organization's owners and the performing firm agree on specific authorization, safety, and evidence conditions.</p>
+</section>

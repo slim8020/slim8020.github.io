@@ -1,0 +1,18 @@
+{
+  "slug": "model-based-testing-planning",
+  "title": "What to Decide Before Adopting Model-Based Testing",
+  "description": "Model-based testing is an approach that derives tests from a chosen behavior model and manages the links between them. Decide first the purpose and abstraction scope of the model, the coverage criteria, and how to interpret execution results.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "What to decide before adopting model-based testing",
+  "summary": "Model-based testing is an approach that derives tests from a chosen behavior model and manages the links between them. Decide first the purpose and abstraction scope of the model, the coverage criteria, and how to interpret execution results.",
+  "scope": "A conceptual guide and application design on what to decide before adopting model-based testing. Hypothetical examples are not real execution or measurement results and do not claim organizational adoption outcomes.",
+  "topics": [
+    "What to decide before adopting model-based testing"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® — Certified Tester Model-Based Tester — Model-Based Testing description",
+      "supports": "Test work products are derived from a model. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of empirical effects."
+    }
+  ]
+}

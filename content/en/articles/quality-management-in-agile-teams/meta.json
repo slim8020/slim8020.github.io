@@ -1,0 +1,13 @@
+{
+  "slug": "quality-management-in-agile-teams",
+  "title": "How to Build Quality into Iterations on Agile Teams",
+  "description": "Even in short iterations, quality activities should be included in the completion criteria and the workload. This article proposes a flow in which teams review requirement examples together, confirm evidence of implementation, verification, and fixes within the iteration, and do not hide unfinished work.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "How to build quality into iterations on agile teams",
+  "summary": "Even in short iterations, quality activities should be included in the completion criteria and the workload. This article proposes a flow in which teams review requirement examples together, confirm evidence of implementation, verification, and fixes within the iteration, and do not hide unfinished work.",
+  "scope": "This is a conceptual guide and application design on how to build quality into iterations on agile teams. The hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes at any organization.",
+  "topics": ["How to build quality into iterations on agile teams"],
+  "sources": [
+    {"title": "Ken Schwaber and Jeff Sutherland — Scrum Guide 2020 — Definition of Done", "supports": "Scrum uses a Definition of Done. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of demonstrated effectiveness."}
+  ]
+}

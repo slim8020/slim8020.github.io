@@ -1,0 +1,20 @@
+{
+  "slug": "ai-agent-reliability-verification-plan",
+  "title": "Verifying AI Agent Reliability: Evaluating State Transitions and Recovery",
+  "description": "Agent reliability should include not only the number of successes but also whether the agent recognizes failure and recovers without duplicate side effects. This article proposes a verification plan that makes state transitions, completion conditions, and retry boundaries explicit.",
+  "audience": "QA, development, and product staff who define software quality criteria and verification plans",
+  "question": "Does one successful run mean an agent can be trusted?",
+  "summary": "Agent reliability should include not only the number of successes but also whether the agent recognizes failure and recovers without duplicate side effects. This article proposes a verification plan that makes state transitions, completion conditions, and retry boundaries explicit.",
+  "scope": "A conceptual and verification-design guide based on public source documents. Cases and figures are hypothetical and do not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "AI agents",
+    "Reliability",
+    "Recovery design"
+  ],
+  "sources": [
+    {
+      "title": "NIST — AI Risk Management Framework",
+      "supports": "A public introduction to a framework for managing AI risk in context. The role, approval, and evaluation designs in the text are editorial proposals."
+    }
+  ]
+}

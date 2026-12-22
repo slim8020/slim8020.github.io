@@ -1,0 +1,13 @@
+{
+  "slug": "rag-quality-knowledge-system-design",
+  "title": "A Quality Knowledge System Using RAG: Evaluating Retrieval and Answers Separately",
+  "description": "RAG quality depends separately on the ability to find relevant material and on the ability to produce a sound answer from what was found. This article proposes a design that evaluates the two stages separately with a small question set that preserves permissions, versions, and evidence locations.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "If you collect many quality documents, will you get accurate answers?",
+  "summary": "RAG quality depends separately on the ability to find relevant material and on the ability to produce a sound answer from what was found. This article proposes a design that evaluates the two stages separately with a small question set that preserves permissions, versions, and evidence locations.",
+  "scope": "A conceptual and verification-design guide that draws on public sources. The cases and numbers are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": ["RAG", "Quality knowledge", "Retrieval evaluation"],
+  "sources": [
+    {"title": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", "supports": "The original RAG paper, which combines retrieval and generation. It does not demonstrate the internal search design or the hypothetical evaluation performance described in the text."}
+  ]
+}

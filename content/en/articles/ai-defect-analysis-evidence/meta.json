@@ -1,0 +1,20 @@
+{
+  "slug": "ai-defect-analysis-evidence",
+  "title": "Defect Analysis with AI: Narrowing Root-Cause Candidates with Evidence",
+  "description": "In defect analysis, the role of AI can be limited to organizing observed facts and proposing root-cause candidates. Recording the evidence to check and the refutation conditions for each candidate keeps unsupported conclusions from turning into fixes.",
+  "audience": "QA, development, and product staff who define software quality criteria and verification plans",
+  "question": "How do you tell an AI-proposed explanation from the actual cause of a defect?",
+  "summary": "In defect analysis, the role of AI can be limited to organizing observed facts and proposing root-cause candidates. Recording the evidence to check and the refutation conditions for each candidate keeps unsupported conclusions from turning into fixes.",
+  "scope": "A conceptual and verification-design guide based on public source documents. Cases and figures are hypothetical and do not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Defect analysis",
+    "Cause hypotheses",
+    "Evidence"
+  ],
+  "sources": [
+    {
+      "title": "NIST AI 600-1 — Generative Artificial Intelligence Profile",
+      "supports": "The source document describing generative AI risks such as confabulation. The hypothetical examples and evaluation criteria are this article's proposals, not measured evidence of effectiveness."
+    }
+  ]
+}

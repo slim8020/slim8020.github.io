@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Decide what to protect and the impact of failure</h2>
+<p>First write down which of the service's data, accounts, and business functions must be protected. Define who should be able to do what with which permissions, and what information may be logged or exposed when an error occurs. Aligning the approved policy with the system boundary matters more than choosing a tool first.</p>
+<p>OWASP ASVS provides a reference standard for web application security requirements. The official site currently publishes version 5.0.0. <a href="https://asvs.owasp.org/">OWASP — Application Security Verification Standard 5.0.0</a> Referencing a standard is not the same as having verified the security of an actual system.</p>
+</section>
+
+<section>
+<h2 id="section-2">Authorization to proceed and stop conditions</h2>
+<p>The plan states the target, owners, accounts, period, scope of normal requests, data handling, external integrations, and the contact for stopping. Do not include work that could affect real user data or production resources without separate approval. Use synthetic data and isolated environments by default.</p>
+<p>This article covers the design of checks that verify defensive controls such as role-based access policy and error handling.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical example: document viewing permissions</h2>
+<p>The hypothetical policy is that Team A users can read only Team A documents. Using synthetic accounts and synthetic documents, plan to check each role's document list, viewing, and export results in approved screen flows. The expected result is that only data matching the policy is visible, and that the list and viewing results are consistent after a permission change.</p>
+<p>A menu being hidden on screen and access control over the actual data being enforced are different states. Perform verification only through the official features, logs, and configuration checks your organization has approved, and record the level of evidence you confirmed.</p>
+</section>
+
+<section>
+<h2 id="section-4">Required fields of the checklist</h2>
+<p>Include a control ID, protected asset, user role, permitted action, expected result, verification method, actual observation, evidence location, owner, and recheck status. Treat automated tool warnings as candidates for unmet controls and pass them to an owner who will compare them with configuration, logs, and policy.</p>
+<p>The checklist covers test authorization, synthetic data, normal role flows, sensitive information in error messages, access permissions to records, and a recheck after fixes. When you publish results, remove private addresses, accounts, credentials, and sensitive configuration.</p>
+
+<p>The following example shows how to turn the proposals in this article into a record. When you apply it, fill in the relevant evidence and owner status, and leave anything you have not confirmed marked as unconfirmed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Review deliverables for defensive control requirements"><table><caption>Review deliverables for defensive control requirements</caption><thead><tr><th scope="col">Control perspective</th><th scope="col">Question for the normal flow</th><th scope="col">Material to keep</th></tr></thead><tbody><tr><th scope="row">Access permissions</th><td>Do the document list and viewing for each role match the policy?</td><td>Role, document permissions, permitted results</td></tr><tr><th scope="row">Error messages</th><td>Do errors in normal tasks avoid sensitive information?</td><td>Synthetic input, message, protected request ID</td></tr><tr><th scope="row">Logging and alerts</th><td>Are significant events delivered to approved owners?</td><td>Policy, time of occurrence, delivery status</td></tr><tr><th scope="row">Permission changes</th><td>Does the permitted scope change as intended after a change?</td><td>Version of the change, post-change state of list and viewing</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Automated checks and human judgment</h2>
+<p>Automated checks can repeatedly verify known conditions, but judging whether a permission is allowed for the business requires interpreting policy. A result with no warnings means there were no warnings for that tool, configuration, and scope, not that the system is guaranteed safe.</p>
+<p>Look at importance through impact, exposure conditions, actual controls, and recheck status together rather than a single tool score. Do not present an unconfirmed suspicion as a confirmed defect; record it as unconfirmed with the owner of the next review.</p>
+</section>
+
+<section>
+<h2 id="section-6">Verification after a fix</h2>
+<p>When you fix a control, recheck the expected result in the same normal role flow and also confirm that legitimate user tasks are not blocked. Linking the fix version, date and time, and recheck evidence connects the claim of resolution to the actual result.</p>
+<p>This article does not report an actual security assessment, penetration test, or findings. In environments that need a professional assessment, agree the authorized scope with your organization's security owner, and do not declare legal or regulatory compliance or security certification from this checklist alone.</p>
+</section>

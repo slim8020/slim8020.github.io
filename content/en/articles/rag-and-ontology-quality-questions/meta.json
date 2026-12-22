@@ -1,0 +1,14 @@
+{
+  "slug": "rag-and-ontology-quality-questions",
+  "title": "How Do an Internal RAG and an Ontology Answer Quality Questions Differently?",
+  "description": "RAG finds material related to a question and uses it as evidence for an answer, while an ontology is used to make the meaning of business entities and their relationships explicit. Rather than asserting that one replaces the other, this article proposes separating the need to find material from the need to judge relationships, and reviewing both with the same set of questions.",
+  "audience": "QA engineers, developers, and product owners who want to connect product requirements to verification evidence",
+  "question": "In quality knowledge retrieval, how do you distinguish RAG from an ontology and evaluate them together?",
+  "summary": "RAG finds material related to a question and uses it as evidence for an answer, while an ontology is used to make the meaning of business entities and their relationships explicit. Rather than asserting that one replaces the other, this article proposes separating the need to find material from the need to judge relationships, and reviewing both with the same set of questions.",
+  "scope": "This covers conceptual and design proposals and explicitly labeled hypothetical cases. It does not claim adoption results at a real organization, predictive performance, or completion of the QREL implementation.",
+  "topics": ["RAG", "Ontology", "Quality knowledge"],
+  "sources": [
+    {"title": "Lewis et al. (2020) — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", "supports": "Referenced for the basic structure of RAG, which combines retrieval and generation. It does not demonstrate accuracy on internal data or performance relative to an ontology."},
+    {"title": "W3C OWL Working Group — OWL 2 Document Overview, Second Edition", "supports": "An overview of OWL 2, with classes, properties, individuals, and formal semantics. This article's quality domain model and comparison examples are editorial proposals."}
+  ]
+}

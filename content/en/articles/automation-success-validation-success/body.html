@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Separate success of command, observation, and judgment</h2>
+<p>That an automation command finished without errors, that evidence was obtained, and that the product met its expected result are three different facts. A click command can succeed on the wrong target, and a save message can appear even though no data was stored. Only by reporting the results of these three layers separately can you avoid misreading the success rate.</p>
+<p>The concern in the plan about confirming whether automatic records were actually saved is the motivation for this distinction. It is not a result of measuring detection rates in a real automation system. This article defines the metrics using hypothetical data with intentional failures, and it does not claim the judgment accuracy of any particular AI tool.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Decide the denominator of each metric first</h2>
+<p>The <a href="https://github.com/callstack/agent-device/blob/main/website/docs/docs/introduction.md">official role description of agent-device</a> also distinguishes app operation and evidence collection from test selection and judgment responsibility. Here, that distinction is applied as a tool-independent result model. The ability to move a device and the ability to know the product's correct answer are not the same measurement target.</p>
+<p>Command success rate can be defined as the share of execution requests whose command completed, and evidence acquisition rate as the share of cases in which the required observations were gathered. Verification performance must be calculated separately, as defect detection and false judgments of normal cases, on samples with known correct answers. The product's normal rate and the judge's accuracy must also be kept apart.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">False passes in 10 hypothetical cases</h2>
+<p>A hypothetical evaluation set has 6 normal cases and 4 with intentionally injected defects. Assume the commands completed for all 10, but only 3 of the 4 defects were caught, and 1 of the 6 normal cases was wrongly judged a failure. The command success rate is 100% and the defect detection rate is 75%. The false positive rate on normal cases is 1÷6.</p>
+<p>The fact that one defect was missed may not be visible from the final pass count alone. For a case in which the saved result could not be read, do not turn it into an automatic pass even if the correct answer is normal; separate it as insufficient evidence. These figures are calculation examples and not data from evaluating a real system. The ground-truth labels must also be set from evidence independent of the tool output.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">The minimum items in a success report</h2>
+<p>The card below turns a short report of "it went well" into information that can be reviewed again. Separate real product failures, failures of the automation tool's own operation, and insufficient evidence, and decide follow-up actions for each category. Do not hide results that say a quality judgment could not be made.</p>
+<dl>
+<dt>Command result</dt><dd>Record whether it ran, timed out, had an unknown target, or hit a tool error.</dd>
+<dt>Observation result</dt><dd>Record whether the required screens, queries, and logs were obtained, and what is missing.</dd>
+<dt>Product verdict</dt><dd>Distinguish the expected value, observed value, basis for the correct answer, and pass, fail, or hold.</dd>
+<dt>Evaluation metrics</dt><dd>Calculate the denominator, composition of correct answers, misses, false positives, and retries separately.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Generalizing beyond the evaluation set has limits</h2>
+<p>Catching a few intentionally injected errors does not mean every real defect will be detected. Results can change when the error types, devices, languages, screens, or data distribution change. If you evaluate a judge on normal samples alone, even a tool that misses every defect can look good.</p>
+<p>This article does not set a minimum sample size or a passing threshold. You need to build a ground-truth set that fits your team's risks and real failure types and review the evidence. The next step is to keep the work of improving execution stability of the automation and the work of improving the accuracy of product judgment as separate improvement lists.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://github.com/callstack/agent-device/blob/main/website/docs/docs/introduction.md">Callstack — agent-device Introduction</a> — The distinction between the device-operation and evidence-collection layer and the test-selection and judgment responsibility. It does not confirm that this is the same tool as at the time of the roadmap.</li></ul></section>

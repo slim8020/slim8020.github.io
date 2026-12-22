@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Define the problem of judgment breaking down before automated execution</h2>
+<p>The motivation for developing QREL can be explained by a problem: when requirements, tests, execution results, defects, and regressions are not connected to one another, it is hard to find the evidence for a quality judgment again. The product's value is a design hypothesis that lies not only in creating many tests but in making it possible to trace what was checked and why a judgment was made.</p>
+<p>The content planning includes a record of building a QA system and of considering a quality-focused brand and solution business. We do not extend that into a problem common to all organizations or into statistics proving market demand. This article frames the reason for development as a verifiable product problem and does not claim customer adoption, revenue, or effects.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Decide the questions to answer, not a feature list</h2>
+<p><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">ISTQB CTFL v4.0.1</a> covers verification and validation together. You can take the view that both meeting the requirement specification and meeting actual user needs must be examined as a basis for the product hypothesis. This material does not prove QREL's necessity or the effect of its implementation.</p>
+<p>The questions a team must answer do not stop at "how many test cases are there." Look at what the important risks of this change are, which version of the requirement was used for checking, whether the failure was fixed, and whether there is evidence of a re-run. If tools you already use can easily answer these questions, the benefit of a new product must be demonstrated separately.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Check the value in a hypothetical cancellation policy change</h2>
+<p>Assume hypothetical requirement R-9 changes from "cancel up to 10 minutes before the reservation starts" to "cancel before it starts." The existing case T-3 uses the old boundary value. The expected product behavior is to link the new version of R-9 with T-3's needs-review status and to show the affected regression candidates.</p>
+<p>Even if an execution result is a pass, if it was run against the old-version policy, it cannot serve as pass evidence for the new requirement. Users should be able to look at the linked source text, expected values, and run number and decide whether to redesign. This is a hypothetical product acceptance condition, neither a fact confirming whether it is unimplemented nor a description of actual screen behavior.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">An interview card for validating the product problem</h2>
+<p>When confirming actual needs, the questions below can separate the discomfort in current work from the hypothesis about the new tool. Rather than "would you like this feature," it helps to ask how one recent judgment was made, confirming the specific work and evidence. Permission to disclose internal materials is a separate matter.</p>
+<dl>
+<dt>Current decision</dt><dd>Write which questions had to be answered in a recent release or regression judgment.</dd>
+<dt>Evidence location</dt><dd>Record where the requirements, cases, results, and defects were found.</dd>
+<dt>Product hypothesis</dt><dd>Write both the confusion the linking feature would reduce and the new burden it would create.</dd>
+<dt>Validation condition</dt><dd>Check whether users can trace the evidence themselves in one synthetic change.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Development motivation and business viability validation are different tasks</h2>
+<p>Even with a concern about quality systems, it has not been confirmed whether users would adopt a new product and pay for it. The costs of changing work tools, migrating data, managing permissions, and training may exceed the value. A product hypothesis should state both the benefit over existing approaches and the adoption friction.</p>
+<p>This article has not independently tested QREL's current features. We propose a small validation: first connect the evidence for one requirement change end to end in a synthetic project, then give real users a task and observe omissions, difficulty of understanding, and manual workarounds. Without results, plans and implementation must be disclosed as distinct.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgment and sources to check</h2><ul><li><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">ISTQB CTFL v4.0.1 Authors — Foundation Level Syllabus</a> — General concepts of test levels, risk, and test tools. The specific design and figures are this article's proposals.</li></ul></section>

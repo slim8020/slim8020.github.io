@@ -1,0 +1,20 @@
+{
+  "slug": "ai-self-verification-trap",
+  "title": "The Self-Verification Trap When AI Produces Requirements, Code, and Tests Together",
+  "description": "Requirements, code, and tests built on the same wrong assumption can agree with each other. This article proposes a review structure that does not stretch passing tests into evidence of business fit, and links independent expected results to external policy.",
+  "audience": "QA, development, and product staff who want to link a product's requirements to its verification evidence",
+  "question": "When AI-made requirements, implementation, and tests all agree, what should be checked separately?",
+  "summary": "Requirements, code, and tests built on the same wrong assumption can agree with each other. This article proposes a review structure that does not stretch passing tests into evidence of business fit, and links independent expected results to external policy.",
+  "scope": "It covers concept and design proposals and clearly labeled hypothetical cases. It does not claim adoption results at any real organization, predictive performance, or a completed QREL implementation.",
+  "topics": [
+    "AI self-verification",
+    "Test independence",
+    "Test oracle"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors — Foundation Level Syllabus",
+      "supports": "The concepts of test analysis, planning, traceability, risk, and independence are referenced in the relevant sections. The schedule, hypothetical case, table, and templates below are this article's proposals for applying them, not mandatory procedures of the standard."
+    }
+  ]
+}

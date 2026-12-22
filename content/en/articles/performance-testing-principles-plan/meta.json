@@ -1,0 +1,20 @@
+{
+  "slug": "performance-testing-principles-plan",
+  "title": "Performance Testing Basics: Define the Question Before You Measure",
+  "description": "Performance testing starts with clarifying the question, the environment, the measurement boundaries, and functional success, not with generating load. This article proposes a design that breaks down the time of a hypothetical task and preserves comparable raw data.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "When starting a performance test, what should you compare and what should you hold fixed?",
+  "summary": "Performance testing starts with clarifying the question, the environment, the measurement boundaries, and functional success, not with generating load. This article proposes a design that breaks down the time of a hypothetical task and preserves comparable raw data.",
+  "scope": "This is a conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Performance testing",
+    "Measurement design",
+    "Comparison conditions"
+  ],
+  "sources": [
+    {
+      "title": "Grafana k6 — Load test types",
+      "supports": "Distinguishes load testing purposes such as average-load, stress, and soak tests. The tool was not run and no results were observed."
+    }
+  ]
+}

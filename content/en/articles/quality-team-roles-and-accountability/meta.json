@@ -1,0 +1,13 @@
+{
+  "slug": "quality-team-roles-and-accountability",
+  "title": "Designing QA Team Roles and Responsibilities with No Gaps",
+  "description": "A QA team's responsibilities should be designed around the chain of quality decisions rather than a list of test executions. Decide who judges expected results, verification scope, fixes, and release risk, and make missing responsibilities visible even on a small team.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Designing QA team roles and responsibilities with no gaps",
+  "summary": "A QA team's responsibilities should be designed around the chain of quality decisions rather than a list of test executions. Decide who judges expected results, verification scope, fixes, and release risk, and make missing responsibilities visible even on a small team.",
+  "scope": "This is a conceptual guide and application design on designing QA team roles and responsibilities with no gaps. The hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes at any organization.",
+  "topics": ["Designing QA team roles and responsibilities with no gaps"],
+  "sources": [
+    {"title": "ISTQB® CTFL v4.0.1 authors (2024) — 1.4.4, 1.5", "supports": "Testing has management and execution roles. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of demonstrated effectiveness."}
+  ]
+}

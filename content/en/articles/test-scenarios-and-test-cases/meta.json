@@ -1,0 +1,18 @@
+{
+  "slug": "test-scenarios-and-test-cases",
+  "title": "Separating Test Scenarios and Test Cases by Purpose",
+  "description": "A scenario describes the user situation and flow to check, and a case makes the reproducible, decidable conditions and expected results concrete. Terminology differs between teams, so agree on the level of detail you need rather than on document names.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Separating Test Scenarios and Test Cases by Purpose",
+  "summary": "A scenario describes the user situation and flow to check, and a case makes the reproducible, decidable conditions and expected results concrete. Terminology differs between teams, so agree on the level of detail you need rather than on document names.",
+  "scope": "A conceptual guide and application design for separating test scenarios and test cases by purpose. Hypothetical examples are not actual execution or measurement results, and the article makes no claims about adoption outcomes in any organization.",
+  "topics": [
+    "Separating test scenarios and test cases by purpose"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024) — 1.4.3, 4.5.2",
+      "supports": "Test work products are made concrete according to their purpose. The specific hypothetical policies, procedures, and checklists are proposals in this article and are not evidence of real-world effectiveness."
+    }
+  ]
+}

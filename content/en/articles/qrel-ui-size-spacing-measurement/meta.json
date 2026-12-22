@@ -1,0 +1,13 @@
+{
+  "slug": "qrel-ui-size-spacing-measurement",
+  "title": "Measuring UI Component Size and Spacing: A QREL Cockpit Verification Design",
+  "description": "Pixel lengths seen on a mirrored screen alone cannot establish the real UI's dp or font information. This article proposes a measurement design that records the source resolution, display scale, density, and measurement boundaries, and checks error against a known synthetic screen.",
+  "audience": "QA engineers, developers, and product owners who want to connect product requirements to verification evidence",
+  "question": "Under what conditions can UI size and spacing measured on a mirrored screen be trusted?",
+  "summary": "Pixel lengths seen on a mirrored screen alone cannot establish the real UI's dp or font information. This article proposes a measurement design that records the source resolution, display scale, density, and measurement boundaries, and checks error against a known synthetic screen.",
+  "scope": "This is a design proposal for QREL Cockpit's UI measurement requirement. It covers Android units and calculation examples under stated assumptions; it does not verify real-device measurement, completion of the feature implementation, or font identification performance.",
+  "topics": ["QREL Cockpit", "UI measurement", "Mirroring"],
+  "sources": [
+    {"title": "Android Developers — Support different pixel densities", "supports": "The distinction between dp and screen density, and between dp and sp, the unit for text size. The mirroring measurement formula and error example are calculations under stated assumptions."}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-cockpit-mobile-environment-design",
+  "title": "QREL Cockpit: Designing the Observation and Execution Boundary of a Mobile Validation Environment",
+  "description": "When you connect a mirrored screen to a test case, which states should the screen show?",
+  "audience": "Developers, QA engineers, and product owners who define the scope and evidence of automated and quality validation",
+  "question": "When you connect a mirrored screen to a test case, which states should the screen show?",
+  "summary": "A mobile validation Cockpit can be designed as a workspace that shows the relationships among device, app build, executing case, and evidence, not just a window onto the device screen. A screen that stays visible is not the same as a connection that is still alive. The time of observation and the target of control must match.",
+  "scope": "This is conceptual and design guidance, not a hands-on execution tutorial. It uses hypothetical inputs and expected results, and it did not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "QREL Cockpit",
+    "Mobile environment",
+    "Execution state"
+  ],
+  "sources": [
+    {
+      "title": "Android Developers — Android Debug Bridge",
+      "supports": "ADB's device communication, shell, and screenshot capabilities. It does not guarantee the accuracy of UI test verdicts."
+    }
+  ]
+}

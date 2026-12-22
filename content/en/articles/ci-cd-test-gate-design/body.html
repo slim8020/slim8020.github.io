@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Running checks is different from approving a release</h2>
+<p>In CI/CD, the role of test automation is to run a consistent set of checks on every change and link the results and evidence. A quality gate is a policy that decides, for each kind of result, whether to proceed, stop, or review. Design the conditions so that a successful pipeline means the required tests were actually performed and the verification scope was sufficient.</p>
+<p>The requirement in the plan to check documents and previews directly is not evidence that an automated quality gate is already in operation. This article explains the inputs and failure policy of a gate against a hypothetical repository. It did not modify any real project's workflow or test a deployment.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Look at how events, check jobs, and deploy jobs connect</h2>
+<p>The <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">official GitHub Actions workflow concepts</a> explain a structure in which an event starts a workflow and jobs and steps run. Which tests go into that structure and how the required conditions are set are team policy. Do not conclude that a check was performed just because a job named test exists.</p>
+<p>You must link whether the changed commit, the tested commit, and the approved artifact are the same. Distinguish check error, cancellation, skip, failure, and pass, and set a contract that a missing result file is not treated as a pass. If a check was skipped because an environment setting was missing, it should still block progress when it falls in the required scope.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Gate inputs and the expected decision for a hypothetical PR</h2>
+<p>Assume commit C-12 of a hypothetical PR has 40 unit checks and 3 required order E2E tests. If all 40 unit tests pass but none of the 3 E2E tests ran because the device connection failed, the expected gate decision is hold. It need not be marked as a product failure, but it must not be reported as all required checks passing, either.</p>
+<p>If C-13 was checked in a rerun, do not carry over the approval record of C-12 as is. The expected result is that only evidence from the same commit as the final deployment artifact is linked. If you allow exception approvals, record who accepted which unverified risk, together with an expiry time. This example is not the result of a real workflow run.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Gate policy card</h2>
+<p>Fill in the following items to fit your repository's policy. The failure reason and an evidence link that developers can easily see are also required. Rather than building many complex rules, a small gate that checks that status is conveyed accurately for one required user flow can be more useful.</p>
+<dl>
+<dt>Applied change</dt><dd>Fix the commit, build, and artifact IDs and the check environment.</dd>
+<dt>Required scope</dt><dd>Write the checks that must run and the skip conditions you allow.</dd>
+<dt>Status handling</dt><dd>Separate the decisions for pass, fail, skip, cancel, error, and not collected.</dd>
+<dt>Exception approval</dt><dd>Record the risk, owner, validity period, and follow-up verification conditions.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Record the boundaries a green mark can hide</h2>
+<p>Tests that use only stand-ins, some supported devices, and quarantined flaky tests remain in the unverified scope regardless of whether the gate passes. If you treat every warning as a failure, work can come to a halt; if you ignore every warning, you can miss important signals. You need an exception policy with a risk and an owner.</p>
+<p>This article did not measure the stability of production deployments or check duration. The CI provider's settings, permissions, and required status rules must be confirmed in a real repository. The next step is to plan to verify that the gate really stops, by deliberately introducing a required test failure and a missing result file.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">GitHub Docs — Workflows</a> — The concept of a GitHub Actions workflow made up of events, jobs, and steps.</li></ul></section>

@@ -1,0 +1,20 @@
+{
+  "slug": "ai-agent-exploratory-testing-charter",
+  "title": "AI Agent-Based Exploratory Testing: Designing Charters and Observation Records",
+  "description": "AI assistance in exploratory testing starts from a charter that sets the goal, time, permitted actions, and observation criteria. This article explains how to separate exploration suggestions from actual observed execution, and defect candidates from confirmed problems.",
+  "audience": "QA, development, and product staff who define software quality criteria and verification plans",
+  "question": "Instead of telling an AI to look around freely, what should you define?",
+  "summary": "AI assistance in exploratory testing starts from a charter that sets the goal, time, permitted actions, and observation criteria. This article explains how to separate exploration suggestions from actual observed execution, and defect candidates from confirmed problems.",
+  "scope": "A conceptual and verification-design guide based on public source documents. Cases and figures are hypothetical and do not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Exploratory testing",
+    "AI agents",
+    "Test charter"
+  ],
+  "sources": [
+    {
+      "title": "NIST — AI Risk Management Framework",
+      "supports": "A public introduction to a framework for managing AI risk in context. The role, approval, and evaluation designs in the text are editorial proposals."
+    }
+  ]
+}

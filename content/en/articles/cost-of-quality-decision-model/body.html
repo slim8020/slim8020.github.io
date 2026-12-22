@@ -1,0 +1,28 @@
+<p><strong>Short answer:</strong> Quality cost is a starting point for comparing what you spend on prevention and appraisal with what failures cost, over the same period and scope. To claim savings, check maintenance costs and actual changes in losses, not just the investment.</p>
+<section id="section-1">
+<h2 id="section-1-title">Do not compare quality investment as a single line of spending</h2>
+<p>You can find the relevant criteria in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">sections 1.2.1 and 6.2 of ISTQB® CTFL v4.0.1 authors (2024)</a>. Automation brings both benefits and risks. The application steps and hypothetical examples below are proposals in this article.</p>
+<p>Time spent on reviews and testing is visible, but post-release support inquiries, data recovery, and redeployment costs can be scattered across other organizations. This article proposes gathering costs under a practical classification: prevention activities, appraisal activities, fixes before delivery, and responses after delivery. It does not define a new official accounting classification. Stating up front which staff time you included in the comparison and which costs you excluded reduces the mistake of adding up numbers that are not comparable.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Fix the comparison period and unit first</h2>
+<p>Comparing one automation build with one manual run misses the point of repeated use. Conversely, recording only the build cost and leaving out maintenance makes automation look too favorable. Aggregate the time for building, running, investigating failures, preparing data, and operating environments over the same quarter or the same number of releases. Use the same labor-cost basis when you multiply time by cost. If you have not yet measured losses, do not enter avoided losses as a confirmed result; mark them as an assumption.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical calculation: compare the cost of repeated checks</h2>
+<p>Assume a hypothetical team performs the same verification 12 times in a quarter. At 3 hours per manual run, that is 36 hours. If building the automation takes 20 hours, each run and result check takes 0.5 hours, and quarterly maintenance takes 8 hours, the total is 34 hours. Under these conditions the difference is 2 hours, and it is not a realized monetary saving. With 4 repetitions, manual would be 12 hours and automation 30 hours, which changes the judgment. You also have to confirm equivalence in defect detection, so time alone cannot decide a replacement.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Turn uncertain assumptions into ranges</h2>
+<p>If maintenance grows from 8 hours to 16 hours, or time to investigate environment failures appears, the ranking of the alternatives can change. Vary the number of runs, maintenance time, and the time people spend reading results across low, baseline, and high cases. First confirm that the options meet the same test objective, then compare costs. A cheap check that misses important errors is not an alternative that delivers the same outcome. Hard-to-quantify learning value or recovery capability can be explained with separate evidence.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Fill in real values with a small adoption</h2>
+<p>For the first adoption, choose one flow that repeats often and has a clear expected result. Record manual execution and investigation time before building, and afterward keep not only automated run time but also fix and recheck time. If feature change volume or data size differed during the comparison period, explain the difference. Do not decide the conclusion "automation saved us money" in advance; build evidence for judging under which conditions the investment pays back. These results become the input for deciding whether to expand the scope next.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in the next task</h2><ul>
+<li>Did you compare costs over the same period, scope, and objective?</li>
+<li>Did you include maintenance, failure investigation, and result review?</li>
+<li>Did you distinguish assumed figures from actual aggregated values?</li>
+</ul>
+<p>The hypothetical calculation is not accounting or financial advice, nor an actual return on investment. It does not reduce customer trust and harm to safety to arbitrary amounts, and this article does not prove the economic effect of any particular automation.</p></section>

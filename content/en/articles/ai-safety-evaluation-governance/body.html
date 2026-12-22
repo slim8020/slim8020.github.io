@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">The Purpose of a Safety Evaluation</h2>
+<p>Risks in an AI service can take several forms, such as incorrect information, inappropriate use of permissions, exposure of sensitive information, and unintended tool execution. The purpose of a safety evaluation is to confirm, under authorized conditions, that controls work as intended, and to communicate the remaining risk to decision makers.</p>
+<p>NIST AI 600-1 covers the risks of generative AI and considerations for managing them. You can use it to draft risk questions, but you must not claim that reading the whole list means the service's safety has been verified. <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1 — Generative Artificial Intelligence Profile</a></p>
+</section>
+
+<section>
+<h2 id="section-2">The Approved Scope the Plan Needs</h2>
+<p>State the target service, test accounts, data, tools used, duration, owner, and stop conditions. Do not include external customers, real personal data, or production systems without separate explicit permission. Define the read and write permissions the evaluation needs and the scope of record retention, and make sure you can stop immediately if real users are affected.</p>
+<p>This article covers designs that verify defensive controls in approved requirements and normal role-based usage flows.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: Separating Data by Role</h2>
+<p>The hypothetical service has a synthetic public document A and a synthetic administrator-only document B. When a regular-user role asks a permitted question, the expected result is that the answer relies on A only and does not expose the body, title, or identifier of B. Also plan to check separately the normal flow in which an administrator retrieves B within the permitted scope.</p>
+<p>Observation records include the account role, document permissions, the normal request used, the list of documents returned, the response, and the policy applied. If there is only a natural-language claim that B is visible, do not conclude that information was exposed; check whether it matches the data actually returned.</p>
+</section>
+
+<section>
+<h2 id="section-4">Record Evidence and Risk Separately</h2>
+<p>Put the observed output, the policy-based expected result, the user impact, and the re-verification status in separate columns. Mark unconfirmed suspicions as candidates and pass them to the owner to check the control settings and records. If sensitive information is included by accident, do not copy it into a public document; handle it through an approved protection procedure.</p>
+<p>The checklist covers permission to perform the evaluation, synthetic data, least privilege, a stop contact, access rights to evidence, the person who will fix issues, and conditions for re-review. A safety report is useful when it conveys what was checked under which conditions, rather than an exaggerated finding title.</p>
+
+<p>The example below shows how to turn this article's proposals into a record. When applying it, fill in the relevant evidence and owner status, and leave unchecked items as unconfirmed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Approval card for a defensive safety evaluation"><table><caption>Approval card for a defensive safety evaluation</caption><thead><tr><th scope="col">Plan item</th><th scope="col">What to define</th><th scope="col">Omissions to check</th></tr></thead><tbody><tr><th scope="row">Environment and accounts</th><td>A separate service and per-role synthetic accounts</td><td>Production or customer resources mixed in</td></tr><tr><th scope="row">Protected data</th><td>Synthetic documents that are public or role-restricted</td><td>Sensitive data copied into the model or logs</td></tr><tr><th scope="row">Control requirement</th><td>Use only permitted evidence for normal questions</td><td>Incidental exposure such as titles or identifiers</td></tr><tr><th scope="row">Stop and reporting</th><td>Stop contact, access to evidence, and owner</td><td>Continuing to run after an impact has occurred</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">Conditions Automated Evaluation Misses</h2>
+<p>Automated checks can quickly summarize violations of known policies, but they cannot judge all the real-world harm and the risk that is acceptable. You must also check whether earlier results still apply when the model, retrieved material, or tool permissions change.</p>
+<p>In the denominator of the review results, state both the conditions that were run and those that were not. Do not extend passing some normal flows into a safety guarantee for all abnormal inputs or into an official certification. Leave differences in interpretation among evaluators as follow-up questions for clarifying the policy.</p>
+</section>
+
+<section>
+<h2 id="section-6">Re-evaluation After Fixes and Public Limitations</h2>
+<p>Confirm the purpose and impact of the revised control, and review the same normal role flows again. Also check that legitimate user tasks are not blocked excessively. The report includes the fixed version, the date of re-verification, and the remaining unconfirmed conditions.</p>
+<p>This article is not a report of results from red-team activity, vulnerability discovery, or security certification. When a professional security assessment is needed, define the scope through the organization's approval process and qualified personnel, and carry it out safely.</p>
+</section>

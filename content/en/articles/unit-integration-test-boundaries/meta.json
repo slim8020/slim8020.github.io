@@ -1,0 +1,20 @@
+{
+  "slug": "unit-integration-test-boundaries",
+  "title": "Unit Tests vs. Integration Tests: Separating Them by Dependency Boundary",
+  "description": "After a unit test passes, which real connections should you check additionally?",
+  "audience": "Developers, QA engineers, and product owners who design the scope and evidence of automation and quality verification",
+  "question": "After a unit test passes, which real connections should you check additionally?",
+  "summary": "Unit tests isolate small behaviors to find rule failures quickly, while integration tests can be placed to check whether the connections between components work under real conditions. The size of a unit can differ between teams, so recording which dependencies are real and which are replaced is what makes comparison possible.",
+  "scope": "This is a conceptual and design guide, not a hands-on tutorial. It uses hypothetical inputs and expected results, and it does not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "Unit tests",
+    "Integration tests",
+    "Dependencies"
+  ],
+  "sources": [
+    {
+      "title": "Ham Vocke — The Practical Test Pyramid",
+      "supports": "The pyramid metaphor for placing tests of different scope. It is not evidence for a fixed ratio or for the benefits of adoption."
+    }
+  ]
+}

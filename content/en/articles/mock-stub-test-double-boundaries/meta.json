@@ -1,0 +1,20 @@
+{
+  "slug": "mock-stub-test-double-boundaries",
+  "title": "Mocks and Stubs: Deciding What a Test Double Proves",
+  "description": "How far can you trust a passing test that replaces a dependency?",
+  "audience": "Developers, QA engineers, and product owners who design the scope and evidence of automated and quality verification",
+  "question": "How far can you trust a passing test that replaces a dependency?",
+  "summary": "A stub can be used to supply a fixed response and create a condition, and a mock to check that an expected interaction happened. Names vary between libraries, so it is more accurate to write down what was replaced and which calls were checked. A test double passing is not the same evidence as a real integration passing.",
+  "scope": "A conceptual and design guide, not a hands-on tutorial. It uses hypothetical inputs and expected results, and it did not verify running the tools, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "Mock",
+    "Stub",
+    "Test doubles"
+  ],
+  "sources": [
+    {
+      "title": "pytest — monkeypatch",
+      "supports": "A feature that replaces dependencies and the environment during a test and reverts the changes afterward."
+    }
+  ]
+}

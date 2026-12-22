@@ -1,0 +1,20 @@
+{
+  "slug": "resilience-recovery-testing-plan",
+  "title": "Failure Recovery and Resilience Testing: Conditions Beyond Turning Back On",
+  "description": "Recovery means checking not only that the service is reachable but also data preservation, duplicate prevention, work resumption, and state consistency. This article proposes a verification plan that defines expected states by failure point in an authorized, isolated environment.",
+  "audience": "QA, development, and product owners who set software quality criteria and verification plans",
+  "question": "Once the connection is back, can we say the service has recovered?",
+  "summary": "Recovery means checking not only that the service is reachable but also data preservation, duplicate prevention, work resumption, and state consistency. This article proposes a verification plan that defines expected states by failure point in an authorized, isolated environment.",
+  "scope": "A conceptual and verification-design guide based on public sources. Cases and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Failure recovery",
+    "Resilience",
+    "Data preservation"
+  ],
+  "sources": [
+    {
+      "title": "Google SRE — Service Level Objectives",
+      "supports": "The distinction between service level indicators and objectives, and measuring from the user's perspective. The target figures for the hypothetical service are this article's own examples."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Three Tasks in Looking at a Screen</h2>
+<p>Element recognition is finding where the Save button is, dimension measurement is determining actual widths and spacing, and quality judgment is applying the specification and its tolerance. Success at one task does not guarantee the others. Reading the text does not identify the font file, and finding a button does not tell you its touch target size.</p>
+<p>This article is not a report on implementing or measuring the visual analysis features of QREL or of any particular model. It explains the conditions under which verification is possible on a mirrored screen and the additional data that is needed.</p>
+</section>
+
+<section>
+<h2 id="section-2">Fix the Ground Truth and the Coordinate System First</h2>
+<p>Record the units of the design specification, the pixel size of the original screenshot, the device density, the operating system's text scaling, and the mirroring scale. Android dp and sp are units with different purposes, so do not compare image pixel values directly with specification values. <a href="https://developer.android.com/training/multiscreen/screendensities">Android Developers — Support different pixel densities</a></p>
+<p>Screen cropping, margins, and compression affect coordinate conversion. First check whether a single scale can be applied to the whole image, and if you do not know, mark the result as an estimate. For the font family, the app's style and font settings are more direct evidence.</p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: Comparing the Spacing Between Buttons</h2>
+<p>The hypothetical input is an image of a 1080px-wide original screen uniformly scaled down to 540px, and the device density is assumed to be 3px/dp. If the gap between two buttons is 12px in the scaled image, it is 24px in the original and 8dp in specification units. The expected result is the calculation of 8dp, only if the conversion assumptions hold.</p>
+<p>If the specification is 8dp±1dp, this calculation lets you classify it as a candidate for conformance. However, if boundary detection error, compression, and non-uniform scaling were not checked, hold the final conformance judgment. This figure is not a real-device measurement.</p>
+</section>
+
+<section>
+<h2 id="section-4">How to Build the Evaluation Set</h2>
+<p>Create synthetic screens with known correct positions for each element type, and split them by conditions such as small text, similar icons, partial occlusion, and zoom settings. Count missed detections, misidentification as another element, coordinate error, and specification judgment error separately. With a single overall accuracy figure, it is hard to tell which stage failed.</p>
+<p>The checklist includes the original image, specification version, coordinate system, basis for the scale, ground-truth regions, tolerance, and who handles uncertain results. Plan to re-compare on the same evaluation set when the model, input resolution, or instructions change.</p>
+
+<p>The table below shows how to turn the article's suggestions into a record. When applying it, fill in the relevant evidence and owner status, and leave unverified items marked as unverified.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Stage-by-stage judgment table for visual verification"><table><caption>Stage-by-stage judgment table for visual verification</caption><thead><tr><th scope="col">Stage</th><th scope="col">Ground-truth data</th><th scope="col">Failures to record</th></tr></thead><tbody><tr><th scope="row">Element recognition</th><td>Ground-truth regions and names of buttons and text</td><td>Misses, misidentification as another element, occlusion</td></tr><tr><th scope="row">Coordinate measurement</th><td>Original region and conversion scale and density</td><td>Boundary error, mismatched coordinate origin</td></tr><tr><th scope="row">Specification comparison</th><td>Values in the same unit and the tolerance</td><td>Mixed units, tolerance exceeded</td></tr><tr><th scope="row">Semantic check</th><td>Accessible name, role, and actual behavior</td><td>Mismatch between the visible element and the operable target</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">When Evidence Beyond Vision Is Needed</h2>
+<p>Clickable areas, accessible names, and keyboard focus order are not all visible in a static image. Use the DOM and accessibility tree for the web, and platform structure information together with real interaction checks for apps. Elements that look the same visually can have different behavioral meaning.</p>
+<p>WCAG 2.2 provides testable criteria for web accessibility. Screen-difference detection alone must not be described as having verified keyboard usability or overall accessibility conformance. <a href="https://www.w3.org/TR/WCAG22/">W3C — Web Content Accessibility Guidelines 2.2</a></p>
+</section>
+
+<section>
+<h2 id="section-6">Limits to Keep on Automated Judgment</h2>
+<p>An AI's expression of confidence cannot be read as an error margin. To know the measurement error, you must compute the actual differences against known ground truth under repeated conditions. Fonts, anti-aliasing, and multilingual line breaks can vary by environment, so manage the reference screens per condition as well.</p>
+<p>At first, use it to narrow down candidates for review rather than for automatic approval, and verify uncertain areas against the original structure or on the device. This article has no model comparison or measured success rate, and you need to distinguish technical possibility from the level of functionality actually measured.</p>
+</section>

@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Do not confirm coverage from whether a link exists</h2>
+<p>Traceability between requirements and tests is a relationship that lets you follow what evidence a case was built from and which run confirmed that condition. Counting a whole requirement as verified just because one link exists can hide omissions. We propose a design that also records the scope, version, and review status of each link.</p>
+<p>The product plan includes a need to organize deliverables and the paths for confirming them directly. There is no evidence that traceability between requirements and cases is fully implemented and verified in QREL. The relationship and state names in this article are candidates for review, not descriptions of real features.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Preserve the activity and agent that created a relationship</h2>
+<p>You can link source text, derived results, and review actions by referring to the provenance model of <a href="https://www.w3.org/TR/prov-o/">W3C PROV-O</a>. This article does not claim that QREL implements PROV. The point is to be able to read what was derived from which version and who confirmed the link.</p>
+<p>You also need a criterion for splitting requirements finely. Instead of linking one case to an entire "login feature," write down the conditions to check, such as successful authentication, invalid credentials, permissions, and session end. Distinguish whether a link is an automatic suggestion or a completed review, and be able to mark it as an impact candidate when the source text changes.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Impact candidates for a hypothetical requirement version change</h2>
+<p>Hypothetical requirement R-6 version 1 requires a lockout after 5 failed logins, and version 2 changes it to 3. Say T-1 verifies a normal login and T-2 verifies the 5-attempt lockout. The expected impact result is that T-2 becomes a candidate needing review, and the old-version run E-2 drops out as a basis for passing version 2.</p>
+<p>T-1 is also related, but the owner decides whether it must change after looking at the policy and its inputs. It is important not to display an automatic impact candidate as a confirmed impact. Until the revised T-2 version 2 is run, R-6's new lockout condition is unverified. This is not the result of running a real traceability engine.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">A relationship review card</h2>
+<p>Attaching the items below to case reviews makes clear what the "linked" state means. Several cases can share the verification of one requirement, and one case can verify several requirements. Even then, you need an explanation of which steps and expected values verify which condition.</p>
+<dl>
+<dt>Condition to check</dt><dd>Write which sentence, boundary, or exception of the requirement the case verifies.</dd>
+<dt>Relationship state</dt><dd>Keep auto-suggested, needs review, confirmed, and released, with the reason.</dd>
+<dt>Version linking</dt><dd>Link specific versions and cycles of the requirement, case, and run.</dd>
+<dt>Change review</dt><dd>Distinguish impact candidate, confirmed impact, re-run needed, and unverified.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Automatic impact analysis has omissions and over-linking</h2>
+<p>Similar wording can describe different work, and different titles can depend on the same policy. For links made by AI or search, keep the location of the evidence and the reason for any uncertainty. More important than increasing the number of links is checking with counterexamples that important changes are not missed.</p>
+<p>This article did not measure improvements in impact-analysis accuracy, traceability coverage, or review time. You can first have a person write the list of impacts they expect for one synthetic change and compare it with the automatic candidates. The expected list itself also needs review by the policy owner; do not build the answer from tool output alone.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgments and sources to check</h2><ul><li><a href="https://www.w3.org/TR/prov-o/">W3C — PROV-O Recommendation (2013)</a> — A model that expresses provenance relationships among entities, activities, and agents. It is not evidence of a QREL implementation.</li></ul></section>

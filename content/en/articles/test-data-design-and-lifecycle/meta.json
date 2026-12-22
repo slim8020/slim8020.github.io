@@ -1,0 +1,18 @@
+{
+  "slug": "test-data-design-and-lifecycle",
+  "title": "Designing Test Data Conditions, Reproducibility, and Lifecycle",
+  "description": "Test data includes not only input values but also account, state, relationship, and time conditions. Prepare the needed partitions and scenarios as synthetic data, and manage responsibility and evidence for creation, verification, isolation, and cleanup.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Designing test data conditions, reproducibility, and lifecycle",
+  "summary": "Test data includes not only input values but also account, state, relationship, and time conditions. Prepare the needed partitions and scenarios as synthetic data, and manage responsibility and evidence for creation, verification, isolation, and cleanup.",
+  "scope": "A conceptual guide and application design for designing test data conditions, reproducibility, and lifecycle. Hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes for any organization.",
+  "topics": [
+    "Designing test data conditions, reproducibility, and lifecycle"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024), Sections 1.4.1 and 1.4.3",
+      "supports": "Test design includes data requirements. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of effectiveness."
+    }
+  ]
+}

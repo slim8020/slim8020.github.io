@@ -1,0 +1,20 @@
+{
+  "slug": "compatibility-testing-environment-matrix",
+  "title": "Compatibility Testing: Reducing Environment Combinations by Risk",
+  "description": "Compatibility verification should connect critical user flows to the support commitments you actually make, not just list environments. This article proposes a plan that records why each combination was chosen and what was left untested, and that separates differences in function, presentation, and data exchange.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "When you cannot test every device and browser, what do you choose first?",
+  "summary": "Compatibility verification should connect critical user flows to the support commitments you actually make, not just list environments. This article proposes a plan that records why each combination was chosen and what was left untested, and that separates differences in function, presentation, and data exchange.",
+  "scope": "A conceptual and verification-design guide based on public sources. Examples and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Compatibility",
+    "Environment matrix",
+    "Support scope"
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 25010:2023 — Product quality model",
+      "supports": "A public abstract of the product quality model: the edition, its scope, its nine characteristics, and its use in requirements, measurement, and evaluation. We did not review the full paid standard or certify against it."
+    }
+  ]
+}

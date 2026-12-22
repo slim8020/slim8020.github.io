@@ -1,0 +1,20 @@
+{
+  "slug": "privacy-data-quality-design",
+  "title": "Privacy and Data Quality: A Structure You Can Verify While Collecting Less",
+  "description": "Define data quality by purpose-specific conditions such as accuracy, completeness, timeliness, and duplication, and design personal data handling together with collection purpose, access rights, retention, and deletion. This article proposes a review method that does not add unnecessary sensitive data in the name of better quality.",
+  "audience": "QA engineers, developers, and product owners who define software quality criteria and verification plans",
+  "question": "How do you handle accuracy and privacy together when cleaning up data?",
+  "summary": "Define data quality by purpose-specific conditions such as accuracy, completeness, timeliness, and duplication, and design personal data handling together with collection purpose, access rights, retention, and deletion. This article proposes a review method that does not add unnecessary sensitive data in the name of better quality.",
+  "scope": "This is a conceptual and verification-design guide based on public sources. Cases and numbers are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Personal data",
+    "Data quality",
+    "Collection minimization"
+  ],
+  "sources": [
+    {
+      "title": "NIST — Privacy Framework",
+      "supports": "A public introduction to a framework for managing privacy risk. It is not a legal compliance determination or legal advice for any jurisdiction."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "latency-throughput-concurrency-explained",
+  "title": "Response Time, Throughput, and Concurrent Users: Reading Metrics with Different Units Together",
+  "description": "Response time is the delay of a task, throughput is the amount completed per unit of time, and concurrency is the number of tasks in progress at the same moment. Distinguish the number of logged-in users from the number of concurrent requests, and interpret successes, errors, and waiting together.",
+  "audience": "QA, development, and product owners who set software quality criteria and verification plans",
+  "question": "If there are many users and throughput is high, can we say performance is good?",
+  "summary": "Response time is the delay of a task, throughput is the amount completed per unit of time, and concurrency is the number of tasks in progress at the same moment. Distinguish the number of logged-in users from the number of concurrent requests, and interpret successes, errors, and waiting together.",
+  "scope": "This is a conceptual and verification-design guide that draws on public source texts. The cases and figures are hypothetical, and the article does not report actual experiments, user research, performance measurements, or product implementation results.",
+  "topics": [
+    "Response time",
+    "Throughput",
+    "Concurrency"
+  ],
+  "sources": [
+    {
+      "title": "Google SRE — Service Level Objectives",
+      "supports": "The distinction between service level indicators and objectives, and measurement from the user's perspective. The target figures for the hypothetical service are this article's own examples."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">A failure that passes on rerun is still a signal to analyze</h2>
+<p>Flaky Test is a term used when the result of a run intended to have the same conditions changes unstably. First, though, check whether the conditions were really the same. If you only increase the number of retries without distinguishing variation in the product, data, environment, wait conditions, and the verdict itself, you can hide failures.</p>
+<p>Having evaluated alternatives to a mobile automation tool is not the same as having analyzed and resolved repeated failures. This article designs cause collection and a rerun policy without any actual flaky rate or record of resolution. Do not conclude that a defect lies in the test code merely because a failure is intermittent.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Separate first-attempt and retry results</h2>
+<p>The <a href="https://playwright.dev/docs/test-retries">Playwright Retries documentation</a> distinguishes passing on the first attempt, passing on retry after a failure, and final failure. You can use this distinction as a reference for aggregating results. A tool's classification does not automatically determine the cause of a failure.</p>
+<p>For example, looking only at the final pass rate can make a flow that often fails on the first attempt look healthy. Record the run ID, attempt number, environment, initial data state, and the screen and logs at the time of failure, and note what changed before the retry. A timeout and a delayed product response are also different observed values.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Numbers to interpret in a hypothetical repeated run</h2>
+<p>Assume a synthetic plan runs a search test on the same build 20 times with independent initialization. If the input records show 16 first-attempt passes, 3 retry passes, and 1 final failure, the first-attempt pass rate is 80% and the final pass rate is 95%. This is a calculation example and not a value measured by a real tool.</p>
+<p>If the cause of the 3 retry passes was changes to shared product data, examine data independence rather than lengthening wait times. If a screen readiness condition was missing, you can replace it with an explicit state wait. Do not exclude the 1 failure with an unidentified cause to improve the figures; leave it as an unconfirmed cause.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">An investigation card for a single failure</h2>
+<p>Gathering the information below helps the team distinguish environment errors from product defects. If you cannot reproduce the same input, record the missing evidence instead of fixing a cause. Do not overwrite the original failure record with a successful retry.</p>
+<dl>
+<dt>Invariant conditions</dt><dd>Write down the build, input, account, device, OS, time zone, and the initialization method.</dd>
+<dt>Failure evidence</dt><dd>Preserve the screen, logs, requests, and expected values from the first failure.</dd>
+<dt>Hypothesis testing</dt><dd>Compare candidate causes in wait, data, environment, and product one at a time.</dd>
+<dt>Return conditions</dt><dd>Define the person who will fix it, the reproduction input, the repetition criteria, and the expiry date.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Quarantine needs return criteria</h2>
+<p>Temporary quarantine can be considered when a high-signal failure keeps blocking other changes. But without an owner, a reason, a deadline, and return verification, an important check disappears. The product risk that the quarantined test covered should continue to appear in the results report.</p>
+<p>This article did not evaluate the success rate of any particular wait strategy or the stability of any tool. The actual product can also be intermittently wrong, so do not blame the environment alone. After a fix, check both that the same failure conditions no longer reproduce and that the test still detects an intentional product failure.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the judgments and sources to verify</h2><ul><li><a href="https://playwright.dev/docs/test-retries">Playwright — Retries</a> — The distinction among passing on the first run, passing on retry, and final failure. This is not the article's own statistics or a root cause analysis result.</li></ul></section>

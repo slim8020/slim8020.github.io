@@ -1,0 +1,28 @@
+<p><strong>Key answer:</strong> A good test case answers an important question and lets someone else reproduce the conditions and reach a verdict on the same evidence. Review purpose, initial state, expected results, and the risk of omissions rather than whether the format is complete.</p>
+<section id="section-1">
+<h2 id="section-1-title">Filled-in fields are not the same as quality</h2>
+<p>Related criteria can be found in <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">3.2 and 4.5.2 of the ISTQB® CTFL v4.0.1 authors (2024)</a>. Reviews find defects and ambiguity. The procedure and hypothetical example below are proposals in this article.</p>
+<p>Even with an ID, steps, and an expected result, a case that only says "works normally" lacks a pass/fail criterion. Conversely, even a short case can be useful if the target policy and data are clear. First ask which user risk or requirement the case is meant to check. The purpose of a review is not to make every sentence the same length but to narrow the gap between execution and judgment. Do not treat the number of cases or lines written as the only measure of quality.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Review three axes: basis, reproducibility, and verdict</h2>
+<p>Basis is where the expected result came from, reproducibility is whether version, state, data, and actions are sufficient, and verdict is what you observe to decide a pass. If permissions and timing conditions are needed but missing, different people may see different results. Also distinguish whether the steps merely describe the implementation's current screen or check a business rule. The document and the implementation may share the same assumptions, so compare against the original requirement or an approved example.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Hypothetical review: "Cancel and it processes normally"</h2>
+<p>A hypothetical case reads "Click cancel on reservation details; processed normally." After review, it becomes more specific: user A's confirmed reservation before its start, a cancellation request, the cancelled status reflected in the detail and list, and no duplicate effect on a repeat request. For the duplicate-request policy, attach the basis that it is a hypothetical condition agreed with the owner. Conditions after the start and for a non-owner are left as separate cases. Making the wording more detailed does not prove that an actual run would pass or that defects would be found.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">Look for omissions, duplicates, and excessive coupling</h2>
+<p>Compare against the list of conditions to see whether several cases repeat only the same normal flow, or whether important boundaries and failure recovery are missing. A case that is too long can make the result ambiguous after a mid-sequence failure, so you may split the judgment purposes. Do not skip state preparation just to make a case shorter. For automated cases, also review whether the assertions actually check the real result and whether evidence remains on failure. Do not consider the expected result met just because the run command succeeded.</p>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Leave review comments as questions that can be acted on</h2>
+<p>Instead of "the cases are insufficient," write the location and a question, such as "the expectation at the exact start time is missing; what is the policy?" Separate comments that need a policy decision from document errors to correct, and assign an owner. After revisions, confirm that related cases and data were also updated. Even if you build a scoring sheet, preserve the problem and the basis for each item. What matters in judging quality is actual criteria and reproducibility, not whether a person or AI wrote the case.</p>
+</section>
+<section id="checklist"><h2 id="checklist-title">Items to check in the next task</h2><ul>
+<li>Does the expected result link to the original policy?</li>
+<li>Can another person create the same initial state?</li>
+<li>Do you distinguish failed from not performed, and have you looked for important omissions?</li>
+</ul>
+<p>A case review does not replace actual execution and environment checks. The hypothetical before-and-after example explains the review method; it does not measure error reduction or productivity effects.</p></section>

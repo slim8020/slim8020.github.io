@@ -1,0 +1,20 @@
+{
+  "slug": "qrel-multimodal-screen-analysis-design",
+  "title": "QREL Multimodal Screen Analysis: A Design That Separates Observation from Inference",
+  "description": "When AI describes a screen, how much of that description can be recorded as observed fact?",
+  "audience": "Developers, QA engineers, and product owners who define the scope and evidence of automated and quality validation",
+  "question": "When AI describes a screen, how much of that description can be recorded as observed fact?",
+  "summary": "A multimodal AI that takes an image and context as input can be a candidate for describing the objects, text, and state on a screen. But you must separate what is visible from the business meaning that was inferred. Recognizing a button, interpreting that button as performing a payment, and judging that the payment completed each require different evidence.",
+  "scope": "This is conceptual and design guidance, not a hands-on execution tutorial. It uses hypothetical inputs and expected results, and it did not verify direct tool execution, comparative measurements, or the current implementation status of QREL.",
+  "topics": [
+    "QREL",
+    "Multimodal AI",
+    "Screen analysis"
+  ],
+  "sources": [
+    {
+      "title": "NIST — AI 600-1 (2024)",
+      "supports": "Risks of generative AI such as confabulation. It does not demonstrate the actual effectiveness of the proposed evaluation framework."
+    }
+  ]
+}

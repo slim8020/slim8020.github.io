@@ -1,0 +1,38 @@
+<section>
+<h2 id="section-1">Action Success Is Not Business Success</h2>
+<p>Even if a button-click request ends normally, the screen may have pointed at a different item or the server save may have failed. So action completion is an intermediate event, and test success is the satisfaction of a stated postcondition. If you store the AI's natural-language explanation directly as a success status, the two stages are easily blurred.</p>
+<p>This article is not a hands-on exercise that verified the supported scope of any specific device-control tool or the results of end-to-end automation. It covers an execution and evidence contract that you can keep when you swap tools.</p>
+</section>
+
+<section>
+<h2 id="section-2">The Four Parts of the Execution Contract</h2>
+<p>The plan holds the requirement ID, precondition state, and permitted actions; the action record holds the target, time, and tool result; the observation holds the screen and external state; and the verdict holds the expected result and the comparison result. If you lack permission to check external state, you need a status that records it as unverifiable rather than as success.</p>
+<p>The NIST AI RMF is a starting point for AI risk management. The execution contract proposed here is a design for tracing the effects of automated work and is not evidence of framework compliance or certification. <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></p>
+</section>
+
+<section>
+<h2 id="section-3">Hypothetical Example: A Memo Save Flow</h2>
+<p>The hypothetical input is an empty list, the synthetic title "Verification memo A," and the expected result that exactly one such memo can be retrieved from the list after saving. When the AI performs the input and the save, record the tool exit code and the screen. Then you can confirm the completion condition only by reading the title and unique identifier after a refresh.</p>
+<p>If a save notice appears but the list lookup fails, record it as "save action performed, post-state unconfirmed." Retrying the same task unconditionally can create duplicate memos, so design it to first check the identifier or the duplicate-prevention condition.</p>
+</section>
+
+<section>
+<h2 id="section-4">Failure States for Handling Nondeterminism</h2>
+<p>Use separate codes for recognition failure, action failure, expected state not met, and evidence collection failure. When a screen loads slowly, rather than only lengthening a fixed wait, define the state to check and a maximum wait time. When the deadline passes, stop along with the observed state, and do not allow infinite retries.</p>
+<p>The checklist covers the execution environment, reset method, test data, external side effects, stop conditions, retry safety, and the location of raw data. If a person intervened midway, record that scope too so it is not mixed into the automatic execution success rate.</p>
+
+<p>The example below shows how to turn this article's proposals into a record. When applying it, fill in the relevant evidence and owner status, and leave unchecked items as unconfirmed.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Outcome state design for automated execution"><table><caption>Outcome state design for automated execution</caption><thead><tr><th scope="col">State</th><th scope="col">Evidence to keep</th><th scope="col">Next action</th></tr></thead><tbody><tr><th scope="row">Action performed</th><td>Tool call, target, time, and returned status</td><td>Move to the post-state lookup step</td></tr><tr><th scope="row">Success confirmed</th><td>Expected state and the actual identifier and content</td><td>Close the case with the raw data</td></tr><tr><th scope="row">Expectation not met</th><td>Observed screen, external state, and policy</td><td>Pass it on as a defect candidate and do not retry unconditionally</td></tr><tr><th scope="row">Evidence collection failed</th><td>Record of the permission, connection, or lookup failure</td><td>Leave it as unverifiable and request review</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="section-5">A Small Comparison to Evaluate the Effect</h2>
+<p>You can plan to compare existing automation with AI-assisted execution under the same initial state and expected results. Besides success rate, collect false-positive successes, actions on the wrong target, retry counts, review time, and execution cost. How you interpret the results depends on the goal, as when something is slower but handles a wider range of inputs.</p>
+<p>If the app version before and after a change, or the model, device, and network differ, it is hard to isolate the cause of a difference. Robustness to screen layout changes must also be tested on actual modified screens, and do not assume that "being AI means no maintenance is needed."</p>
+</section>
+
+<section>
+<h2 id="section-6">Conditions for Expanding Adoption</h2>
+<p>Start with flows that are reversible and have limited external harm, and confirm that evidence collection and failure classification work. For tasks involving money, account permissions, or real-user notifications, first define an authorized isolated environment and an explicit approved scope.</p>
+<p>The technical possibility that an AI can flexibly find an execution path is different from a measured claim that it works reliably in a specific product. This article does not claim completed implementation, success rates, or speed improvements; the next step is to check the contract for gaps in a small verification environment.</p>
+</section>

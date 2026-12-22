@@ -1,0 +1,24 @@
+<section id="part-1">
+  <h2 id="part-1-title">We have not confirmed a completed switch or a speedup.</h2>
+<p>The QREL planning includes deliberation about moving from an Electron-based architecture to Rust and other desktop app frameworks. There is no measured data showing that a switch has been completed or that it became faster by a specific ratio. This article designs a comparison experiment that could answer that question.</p><p>First make the phrase "switch to Rust" concrete. The work and risks differ depending on whether you are moving part of the core processing to Rust, replacing the UI host, or rebuilding every screen. Fix the functions to compare and the functions to keep first.</p>
+</section>
+<section id="part-2">
+  <h2 id="part-2-title">Measure the slow segments separately.</h2>
+<p>The <a href="https://www.electronjs.org/docs/latest/tutorial/performance">official Electron performance guide</a> emphasizes profiling running code to find bottlenecks. Record app startup, screen response, device control requests, screenshot transfer, and the wait for model responses and saving results separately, so you can see which segments a switch could touch.</p><p>The <a href="https://v2.tauri.app/concept/architecture/">Tauri v2 architecture</a> describes a structure that uses a Rust core and a webview. Here it is referenced as one example of a Rust-based UI host candidate, and it does not mean that QREL chose Tauri or verified that it is faster than Electron. You also need to confirm compatibility with per-OS webviews and with existing modules and device connections.</p>
+</section>
+<section id="part-3">
+  <h2 id="part-3-title">A hypothetical calculation makes you think about the upper bound of the overall effect.</h2>
+<p>Assume a hypothetical task runs sequentially with 1 second of local processing and 4 seconds waiting for an external response, for a total of 5 seconds. Even if only the local processing drops to 0.5 seconds, the total is 4.5 seconds, and the reduction is 0.5/5 = 10%. This is a simplified calculation example and is not a measured value for QREL or any framework.</p><p>Actual tasks can differ from a simple sum because of parallel processing, caching, and duplicate requests. If waiting for external responses dominates, you can review the request flow and unnecessary calls before replacing the host. Conversely, if local image processing is the bottleneck, there is also the smaller choice of separating out just that segment.</p>
+</section>
+<section id="part-4">
+  <h2 id="part-4-title">Compare with a small equivalent feature.</h2>
+<ol><li>Define the experiment scope as the same device connection, screen display, and one verification flow implemented in both candidates.</li><li>Record the OS, hardware, device, app build, model, network, and data.</li><li>Do not mix development mode and release builds, and distinguish cold start from restart.</li><li>Alternate the execution order, restore the initial state, and keep the raw data of the repetitions.</li><li>First confirm that functional results, failures, and abort behavior are the same, then compare time, memory, and CPU.</li></ol><p>For memory, state whether the scope is a single process or all app processes. The definitions of the start and end points must also be the same. We have not yet obtained a sample size or actual results.</p>
+</section>
+<section id="part-5">
+  <h2 id="part-5-title">Put the cost of switching next to the performance table.</h2>
+<p>Review together the migration of existing modules, connecting device control tools, per-OS deployment, signing, and updates, incident investigation, and the team's capacity to maintain it. Whether a small performance difference justifies a large loss of compatibility depends on product requirements. Do not compare the fast run of a candidate that is missing features as if it were the full effect of a switch.</p><ul><li>Is the bottleneck in the segment the switch would actually target?</li><li>Does it deliver the same user results and quality conditions?</li><li>Did you avoid leaving failure and retry time out of the measurement?</li><li>Can you disclose the unit, statistic, and sample of the figures?</li><li>Is there a criterion for reverting or postponing the switch?</li></ul>
+</section>
+<section id="part-6">
+  <h2 id="part-6-title">Even after measuring, keep the claimed scope narrow.</h2>
+<p>Even if the PoC results are good, that does not mean the same effect appears on every device and model. Describe results with the tested version, task, and environment attached, and separately confirm the change users actually feel. Package size, runtime memory, and task latency are different metrics.</p><p>What we can answer now is not how much faster it became but what data is needed to make the judgment. First record the bottlenecks of the current app, and also compare whether a smaller improvement other than switching could achieve the same goal.</p>
+</section>

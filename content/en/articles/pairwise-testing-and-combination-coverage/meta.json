@@ -1,0 +1,18 @@
+{
+  "slug": "pairwise-testing-and-combination-coverage",
+  "title": "Pairwise Testing: What Does a Reduced Set of Combinations Include?",
+  "description": "Pairwise testing builds a test set that includes every combination of two values across the chosen factors. It does not guarantee full combinations or interactions among three or more factors, so review the model and the exclusion conditions first.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Pairwise testing: what does a reduced set of combinations include?",
+  "summary": "Pairwise testing builds a test set that includes every combination of two values across the chosen factors. It does not guarantee full combinations or interactions among three or more factors, so review the model and the exclusion conditions first.",
+  "scope": "A conceptual guide and application design on pairwise testing: what a reduced set of combinations includes. Hypothetical examples are not real execution or measurement results and do not claim organizational adoption outcomes.",
+  "topics": [
+    "Pairwise testing"
+  ],
+  "sources": [
+    {
+      "title": "NIST — Combinatorial Methods for Trust and Assurance — Overview",
+      "supports": "Combinatorial testing addresses interactions among factors. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of empirical effects."
+    }
+  ]
+}

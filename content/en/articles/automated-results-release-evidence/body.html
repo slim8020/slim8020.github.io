@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">A pass rate can only be read with its denominator and risks</h2>
+<p>Automated test results are evidence of whether expectations were met within the scope that was executed. They cannot be converted directly into a quality score for the whole product. To use them in a release decision, you must connect which important flows were checked, what could not be run, and what the failures and unverified risks are.</p>
+<p>The plan includes a requirement to confirm implementation results directly and to approve key steps. There is no established result of deciding a deployment based on actual automated results. This article proposes a way to interpret results using a hypothetical report and does not reproduce the release decision of any specific project.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Decide the judgment question before aggregating results</h2>
+<p>Referring to the <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">test management perspective of ISTQB CTFL v4.0.1</a>, monitoring and completion reporting should be tied to context and risk. The report structure in this article is an editorial proposal that applies that general principle. It is not a standard that demands the same numeric threshold for every product.</p>
+<p>Connect the relevant cases, environments, and evidence to a question such as "Can a user complete payment with this change?" Besides the success count, show failed, blocked, skipped, and inconclusive results, and keep a pass on retry separate from a first-run pass. If you quietly drop unexecuted cases from the denominator, the number improves but the evidence shrinks.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Re-reading the 98% in a hypothetical report</h2>
+<p>Assume 98 of 100 planned tests passed and 2 failed. If the 2 failures are payment duplicate prevention and access to another person's order, the high pass rate alone is not enough to release. Conversely, if the same 2 are setup errors in a test environment that has been shut down, you need a rerun plan that separates them from product failures. The two cases call for different decisions.</p>
+<p>Likewise, even if another report says "all 98 executed tests passed," it is not complete if 2 required tests in the plan were dropped for lack of devices. The expected judgment is to state the important unexecuted items explicitly and have the responsible owner decide to hold the release or to accept the risk. These numbers are hypothetical inputs for calculation and are not real product quality results.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">A one-page record to hand to the release review</h2>
+<p>Attaching the pass count to the card below links the result to the decision. The report author separates facts from interpretation, and the release owner records the risks to accept and the remedial actions. Do not leave it to an automated judge to decide whether every business risk is acceptable.</p>
+<dl>
+<dt>Judgment question</dt><dd>Write the changed feature and the important user risk in one sentence.</dd>
+<dt>Verification scope</dt><dd>Present the scope of what was planned, executed, in which environment, not executed, and stubbed, side by side.</dd>
+<dt>Failures and evidence</dt><dd>Link defect impact, reproduction conditions, logs, screens, and fix status.</dd>
+<dt>Residual risk</dt><dd>Record unverified conditions, the accepting owner, remedial actions, and the re-review point.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Keep a record of quality outside the automated results</h2>
+<p>There may be areas that automated checks do not include, such as usability, fit for real work, accessibility, and operational recovery. Saying "unverified" does not assert that quality is poor; it means there is no evidence. Neither turning insufficient evidence into a pass nor lumping it in with failures improves the accuracy of reporting.</p>
+<p>This article did not measure the correlation between pass rates and production incidents. After release, you can compare real user failures, inquiries, and incidents against existing checks to fill in important gaps. The purpose of a report is not to dress up numbers but to enable the next verification and a responsible decision.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for judgment and sources to check</h2><ul><li><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">ISTQB CTFL v4.0.1 Authors — Foundation Level Syllabus</a> — General concepts of test levels, risk, and test tools. The specific design and figures are this article's proposals.</li></ul></section>

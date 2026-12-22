@@ -1,0 +1,31 @@
+<section id="section-1">
+<h2 id="section-1-title">Separate What a Double Checked from the Real Connection</h2>
+<p>A stub can be used to supply a fixed response and create a condition, and a mock to check that an expected interaction happened. Names vary between libraries, so it is more accurate to write down what was replaced and which calls were checked. A test double passing is not the same evidence as a real integration passing.</p>
+<p>No results from using mocks or stubs directly were confirmed in the planning. This article explains the uses and limits of test doubles with a hypothetical notification service as the example. It is not a tutorial that ran a particular library's syntax, nor a record of reproducing an outage in a real external service.</p>
+</section>
+<section id="section-2">
+<h2 id="section-2-title">Decide Which Dependencies to Control and Which Responsibilities to Observe</h2>
+<p>The <a href="https://docs.pytest.org/en/stable/how-to/monkeypatch.html">official pytest monkeypatch guide</a> describes replacing functions, the environment, and similar items during a test and reverting the changes afterward. The feature itself does not guarantee that the replacement values are realistic or conform to the contract. The test designer decides what to simulate.</p>
+<p>Controlling dependencies that make results vary, such as clocks, random numbers, and the network, makes it possible to check a specific branch clearly. But fixing the internal call order too tightly can make tests fail on every refactoring even when user behavior is unchanged. You need to tell apart interactions that matter to the business from mere implementation details.</p>
+</section>
+<section id="section-3">
+<h2 id="section-3-title">Two Doubles That Create a Hypothetical Notification Failure</h2>
+<p>Assume a hypothetical order completion function sends a notification to a mail service. The stub is set to return TIMEOUT for the mail request. If the policy is "keep the order and queue the notification for retry," the expected result is order status COMPLETE and notification status PENDING. No real mail server is connected.</p>
+<p>The mock observes whether a notification request for order O-8 was delivered once to recipient U-4. Even if this check passes, you cannot say a real email arrived. If a bug that sends the request twice is introduced, the expected check should fail. This is also a design that was not run, and the actual detection rate of the doubles was not measured.</p>
+</section>
+<section id="section-4">
+<h2 id="section-4-title">What to Include in a Double's Specification</h2>
+<p>The card below lets you check whether a double returns only overly ideal responses. For example, if it simulates only network errors and ignores format changes by the provider, a separate contract verification is needed. You also need to confirm in the execution environment that the replacement does not persist after the test.</p>
+<dl>
+<dt>Replacement scope</dt><dd>State which boundaries among real mail, the clock, and storage are not connected.</dd>
+<dt>Response set</dt><dd>Write the exact return values for success, error, delay, and malformed formats.</dd>
+<dt>Observation conditions</dt><dd>Check only what the business needs among call count, arguments, and final state.</dd>
+<dt>Follow-up checks</dt><dd>Record the conditions to verify in a real contract or test integration, and the cleanup of the double.</dd>
+</dl>
+</section>
+<section id="section-5">
+<h2 id="section-5-title">Connect to Real Integration Checks</h2>
+<p>A double cannot reproduce every characteristic of a slow or risky dependency. Problems at real boundaries, such as encoding, authentication, limits, latency, and partial success, are examined additionally through contract verification and an authorized test environment. Conversely, error branches that are hard to produce through real integration alone can be checked more clearly with a double.</p>
+<p>Do not rate a test as good just because it uses many doubles. Check whether a test that mocks every dependency only re-verifies the implementation's calls. A check that cannot explain which product risk it would reveal when it fails can be cleaned up in view of its maintenance cost and replaced with a more direct outcome check.</p>
+</section>
+<section id="sources"><h2 id="sources-title">Basis for the Judgment and Sources to Check</h2><ul><li><a href="https://docs.pytest.org/en/stable/how-to/monkeypatch.html">pytest — monkeypatch</a> — A feature that replaces dependencies and the environment during a test and reverts the changes afterward.</li></ul></section>

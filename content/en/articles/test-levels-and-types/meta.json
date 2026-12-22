@@ -1,0 +1,18 @@
+{
+  "slug": "test-levels-and-types",
+  "title": "Separating Test Levels and Test Types as Two Axes",
+  "description": "Test levels are an axis of the object under test and the scope of integration, and test types are an axis of the purpose of checking, such as functional or non-functional. Since several types can be performed at the same level, plan the two axes side by side.",
+  "audience": "Practitioners and team leads responsible for software development, testing, and product quality",
+  "question": "Separating test levels and test types as two axes",
+  "summary": "Test levels are an axis of the object under test and the scope of integration, and test types are an axis of the purpose of checking, such as functional or non-functional. Since several types can be performed at the same level, plan the two axes side by side.",
+  "scope": "A conceptual guide and application design for separating test levels and test types as two axes. Hypothetical examples are not actual execution or measurement results, and the article does not claim adoption outcomes for any organization.",
+  "topics": [
+    "Separating test levels and test types as two axes"
+  ],
+  "sources": [
+    {
+      "title": "ISTQB® CTFL v4.0.1 authors (2024), Section 2.2",
+      "supports": "Test levels and test types are distinct. The specific hypothetical policies, procedures, and checklists are this article's proposals and are not used as evidence of effectiveness."
+    }
+  ]
+}
