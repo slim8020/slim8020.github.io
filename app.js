@@ -1,4 +1,5 @@
-import {interpret} from './reading.js?v=3';
+import {interpret} from './reading.js?v=5';
+import {english,t} from './language.js';
 
 const $=id=>document.getElementById(id);
 const panel=$('panel'), video=document.querySelector('video'), oval=document.querySelector('.oval');
@@ -48,14 +49,14 @@ function show(state,title,hint='',actions=[]){
 function failure(message){
   stop();
   clearPhoto();
-  show('error','다시 시도해 주세요',message,['again','other']);
+  show('error',t('다시 시도해 주세요',"Please try again"),message,['again','other']);
 }
 function exit(){
   if($('sharePanel').open)$('sharePanel').close();
   clean();
   panel.close();
 }
-$('guide').onclick=()=>show('tips','이용 안내');
+$('guide').onclick=()=>show('tips',t('이용 안내',"How it works"));
 $('close').onclick=$('ok').onclick=$('reset').onclick=exit;
 panel.oncancel=e=>{e.preventDefault();exit()};
 panel.onclick=e=>{if(e.target===panel)exit()};
@@ -67,26 +68,26 @@ document.addEventListener('visibilitychange',()=>{
 async function openCamera(){
   clean();
   const current=session;
-  if(!navigator.mediaDevices?.getUserMedia)return failure('이 브라우저에서는 카메라를 열 수 없어요. 기본 브라우저로 열거나 사진을 선택해 주세요.');
-  show('waiting','카메라 연결 중','브라우저에서 카메라 사용을 허용해 주세요.',['other']);
+  if(!navigator.mediaDevices?.getUserMedia)return failure(t('이 브라우저에서는 카메라를 열 수 없어요. 기본 브라우저로 열거나 사진을 선택해 주세요.',"This browser cannot access the camera. Use your default browser or choose a photo."));
+  show('waiting',t('카메라 연결 중',"Connecting to your camera"),t('브라우저에서 카메라 사용을 허용해 주세요.',"Allow camera access when your browser asks."),['other']);
   try{
     const next=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}}});
     if(session!==current){next.getTracks().forEach(t=>t.stop());return}
     stream=next;
-    stream.getVideoTracks()[0].onended=()=>{if(current===session)failure('카메라 연결이 끊어졌어요. 다시 연결하거나 사진을 선택해 주세요.')};
+    stream.getVideoTracks()[0].onended=()=>{if(current===session)failure(t('카메라 연결이 끊어졌어요. 다시 연결하거나 사진을 선택해 주세요.',"The camera disconnected. Reconnect it or choose a photo."))};
     video.srcObject=stream;
     $('shoot').disabled=true;
-    show('camera','얼굴을 맞춰 주세요','카메라를 팔 길이만큼 떨어뜨리고 입을 편히 다문 채 정면을 봐 주세요.',['shoot','other']);
+    show('camera',t('얼굴을 맞춰 주세요',"Center your face"),t('카메라를 팔 길이만큼 떨어뜨리고 입을 편히 다문 채 정면을 봐 주세요.',"Hold the camera at arm’s length. Look straight ahead with your lips gently closed."),['shoot','other']);
     await video.play();
     if(current===session)$('shoot').disabled=false;
   }catch(e){
     if(session!==current)return;
     const errors={
-      NotAllowedError:'카메라 접근이 차단됐어요. 주소창의 사이트 설정에서 카메라를 허용하거나 사진을 선택해 주세요.',
-      NotFoundError:'연결된 카메라가 없어요. 카메라를 연결하거나 사진을 선택해 주세요.',
-      NotReadableError:'다른 앱이 카메라를 사용 중일 수 있어요. 그 앱을 닫거나 사진을 선택해 주세요.'
+      NotAllowedError:t('카메라 접근이 차단됐어요. 주소창의 사이트 설정에서 카메라를 허용하거나 사진을 선택해 주세요.',"Camera access is blocked. Allow it in your browser’s site settings or choose a photo."),
+      NotFoundError:t('연결된 카메라가 없어요. 카메라를 연결하거나 사진을 선택해 주세요.',"No camera found. Connect one or choose a photo."),
+      NotReadableError:t('다른 앱이 카메라를 사용 중일 수 있어요. 그 앱을 닫거나 사진을 선택해 주세요.',"Another app may be using the camera. Close it or choose a photo.")
     };
-    failure(errors[e.name]||'카메라를 켤 수 없어요. 다른 브라우저로 열거나 사진을 선택해 주세요.');
+    failure(errors[e.name]||t('카메라를 켤 수 없어요. 다른 브라우저로 열거나 사진을 선택해 주세요.',"Unable to start the camera. Try another browser or choose a photo."));
   }
 }
 $('open').onclick=$('again').onclick=openCamera;
@@ -105,11 +106,11 @@ function preview(source,w,h,mirror){
   if(mirror){ctx.translate(canvas.width,0);ctx.scale(-1,1)}
   ctx.drawImage(source,(w-sw)/2,(h-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
   stop();
-  show('check','이 사진으로 볼까요?','눈, 코, 입과 턱선이 잘 보이는지 확인해 주세요.',['read','again','other']);
+  show('check',t('이 사진으로 볼까요?',"Use this photo?"),t('눈, 코, 입과 턱선이 잘 보이는지 확인해 주세요.',"Make sure your eyes, nose, mouth and jawline are clear."),['read','again','other']);
 }
 $('shoot').onclick=()=>{
   try{preview(video,video.videoWidth,video.videoHeight,true)}
-  catch{failure('사진을 찍지 못했어요. 다시 시도해 주세요.')}
+  catch{failure(t('사진을 찍지 못했어요. 다시 시도해 주세요.',"Couldn’t take the photo. Please try again."))}
 };
 $('choose').onclick=$('other').onclick=()=>{
   if(mode==='waiting'||mode==='camera')exit();
@@ -120,8 +121,8 @@ file.onchange=async()=>{
   if(!photo)return;
   clean();
   const current=session;
-  if(photo.size>25*1024*1024)return failure('25MB 이하의 사진을 선택해 주세요.');
-  show('loading','사진을 여는 중');
+  if(photo.size>25*1024*1024)return failure(t('25MB 이하의 사진을 선택해 주세요.',"Choose a photo up to 25 MB."));
+  show('loading',t('사진을 여는 중',"Opening your photo"));
   const url=URL.createObjectURL(photo);
   try{
     const img=new Image();
@@ -129,7 +130,7 @@ file.onchange=async()=>{
     await img.decode();
     if(current===session)preview(img,img.naturalWidth,img.naturalHeight,false);
   }catch{
-    if(current===session)failure('이 사진을 열 수 없어요. JPG, PNG 또는 WebP 사진을 선택해 주세요.');
+    if(current===session)failure(t('이 사진을 열 수 없어요. JPG, PNG 또는 WebP 사진을 선택해 주세요.',"Couldn’t open this photo. Try a JPG, PNG or WebP file."));
   }finally{URL.revokeObjectURL(url)}
 };
 function element(tag,text){
@@ -138,23 +139,25 @@ function element(tag,text){
   return node;
 }
 function render({title,hint,items,count}){
-  $('count').textContent='대표 풀이 · '+items[0].name+'  |  '+count+'개 부위 풀이'+(count<6?' · '+(6-count)+'개 보류':'');
+  $('count').textContent=english
+    ? 'In focus · '+items[0].name+' | '+count+' of 6 areas read'
+    : '대표 풀이 · '+items[0].name+'  |  '+count+'개 부위 풀이'+(count<6?' · '+(6-count)+'개 보류':'');
   const rows=items.map(({name,area,reason,metrics,body,source,tradition})=>{
     const article=document.createElement('article'), h=element('h3',name);
     h.append(element('small',area));
     article.append(h);
     if(reason){
-      article.append(element('p','풀이 보류 · '+reason));
+      article.append(element('p',t('풀이 보류 · ',"Skipped · ")+reason));
       return article;
     }
     article.append(element('strong',metrics.map(m=>m.word).join(' · ')));
     if(body!==hint)article.append(element('p',body));
     const details=document.createElement('details');
-    details.append(element('summary','사진에서 잰 비율과 문헌 근거'));
+    details.append(element('summary',t('사진에서 잰 비율과 문헌 근거',"Measurements and sources")));
     const dl=document.createElement('dl');
     for(const {label,value} of metrics)dl.append(element('dt',label),element('dd',value));
     details.append(dl);
-    if(metrics.some(m=>m.border))details.append(element('p','구간 경계에 가까운 값이 있어 촬영 각도에 따라 풀이가 달라질 수 있어요.'));
+    if(metrics.some(m=>m.border))details.append(element('p',t('구간 경계에 가까운 값이 있어 촬영 각도에 따라 풀이가 달라질 수 있어요.',"A measurement falls near a cutoff. A different camera angle could change this reading.")));
     details.append(element('p',tradition),element('cite',source));
     article.append(details);
     return article;
@@ -164,7 +167,7 @@ function render({title,hint,items,count}){
 }
 $('read').onclick=async()=>{
   const current=session;
-  show('analyze','관상을 읽고 있어요','처음에는 분석 도구를 불러오는 데 시간이 걸릴 수 있어요.');
+  show('analyze',t('관상을 읽고 있어요',"Reading your features"),t('처음에는 분석 도구를 불러오는 데 시간이 걸릴 수 있어요.',"The first reading may take a moment while the tools load."));
   let timer;
   try{
     loading??=loadModel().catch(e=>{loading=null;throw e});
@@ -187,22 +190,22 @@ $('read').onclick=async()=>{
     if(reading.error)failure(reading.error);
     else render(reading);
   }catch{
-    if(current===session)show('check','분석을 완료하지 못했어요','인터넷 연결을 확인하고 다시 시도해 주세요. 계속 실패하면 최신 Chrome이나 Safari로 열어 주세요.',['read','again','other']);
+    if(current===session)show('check',t('분석을 완료하지 못했어요',"Couldn’t finish the reading"),t('인터넷 연결을 확인하고 다시 시도해 주세요. 계속 실패하면 최신 Chrome이나 Safari로 열어 주세요.',"Check your internet connection and try again. If the problem continues, open this page in the latest Chrome or Safari."),['read','again','other']);
   }finally{clearTimeout(timer)}
 };
 
 const sharePanel=$('sharePanel'), message=$('message');
-const siteUrl='https://slim8020.github.io/';
+const siteUrl=english?'https://slim8020.github.io/en/':'https://slim8020.github.io/';
 function prepareShare(result){
   // Share only the two public story strings. Never attach a photo or measurements.
   const caption=result
-    ? '🌙 월하관상 · '+$('title').textContent+'\n'+$('hint').textContent+'\n\n너의 관상도 확인해 봐!'
-    : '🌙 월하관상 · 얼굴에 담긴 나의 관상은?\n사진 한 장으로 재미로 보는 관상, 같이 해 봐!';
+    ? t('🌙 월하관상 · ',"🌙 Wolha · ")+$('title').textContent+'\n'+$('hint').textContent+t('\n\n너의 관상도 확인해 봐!',"\n\nDiscover your own reading!")
+    : t('🌙 월하관상 · 얼굴에 담긴 나의 관상은?\n사진 한 장으로 재미로 보는 관상, 같이 해 봐!',"🌙 Wolha · What story does your face tell?\nTry a Korean face reading with just one photo.");
   message.value=caption+'\n'+siteUrl;
   $('feedback').textContent='';
   $('send').hidden=typeof navigator.share!=='function';
-  $('shareInfo').textContent=(result?'얼굴 사진과 측정값은 공유되지 않아요. ':'')+
-    ($('send').hidden?'아래 문구를 복사해 카카오톡 대화방에 붙여넣어 주세요.':'공유창에서 카카오톡을 선택하거나 아래 문구를 복사해 주세요.');
+  $('shareInfo').textContent=(result?t('얼굴 사진과 측정값은 공유되지 않아요. ',"Your photo and measurements stay private. "):'')+
+    ($('send').hidden?t('아래 문구를 복사해 카카오톡 대화방에 붙여넣어 주세요.',"Copy the message below and paste it into a chat."):t('공유창에서 카카오톡을 선택하거나 아래 문구를 복사해 주세요.',"Choose KakaoTalk or another app from the share menu, or copy the message below."));
   sharePanel.showModal();
   sharePanel.scrollTop=0;
 }
@@ -216,16 +219,16 @@ $('send').onclick=async()=>{
   try{
     await navigator.share({text:message.value});
   }catch(error){
-    if(error.name!=='AbortError')$('feedback').textContent='공유창을 열 수 없어요. 문구를 복사해 카카오톡에 붙여넣어 주세요.';
+    if(error.name!=='AbortError')$('feedback').textContent=t('공유창을 열 수 없어요. 문구를 복사해 카카오톡에 붙여넣어 주세요.',"The share menu couldn’t open. Copy the text and paste it into a chat.");
   }
 };
 $('copy').onclick=async()=>{
   try{
     await navigator.clipboard.writeText(message.value);
-    $('feedback').textContent='복사했어요. 카카오톡 대화방에 붙여넣어 주세요.';
+    $('feedback').textContent=t('복사했어요. 카카오톡 대화방에 붙여넣어 주세요.',"Copied. Paste the message into your chat.");
   }catch{
     message.focus();
     message.select();
-    $('feedback').textContent='자동 복사가 차단됐어요. 선택된 문구를 직접 복사해 주세요.';
+    $('feedback').textContent=t('자동 복사가 차단됐어요. 선택된 문구를 직접 복사해 주세요.',"Your browser blocked automatic copying. Copy the selected text manually.");
   }
 };

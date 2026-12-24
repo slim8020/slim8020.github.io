@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/locale.js?v=1"></script>
+<link rel="canonical" href="https://slim8020.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://slim8020.github.io/">
+<link rel="alternate" hreflang="en" href="https://slim8020.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://slim8020.github.io/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091427">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Explore a playful Korean face reading with one photo. Your photo stays on your device.">
+<title>Wolha · Korean Face Reading</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Wolha · What story does your face tell?">
+<meta property="og:description" content="Explore six features in a playful reading inspired by Korean tradition.">
+<meta property="og:url" content="https://slim8020.github.io/en/">
+<meta property="og:image" content="https://slim8020.github.io/moonlit.jpg">
+<meta property="og:image:alt" content="A portrait under a golden full moon">
+<link rel="icon" href="/moon.svg">
+<link rel="preload" href="/moonlit.jpg" as="image">
+<link rel="stylesheet" href="/style.css?v=5">
+<script type="module" src="/app.js?v=5"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cam" viewBox="0 0 24 24"><path d="M3.5 6.5h3L8.4 4h7.2l1.9 2.5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.25"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><circle cx="8.4" cy="8.5" r="1.8"/><path d="m3 18 4.7-4.5 3.5 3.1 5.5-6 4.6 4.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.65 2.65 0 1 1 4.3 2.2C12.5 12 12 12.5 12 13.6M12 17v.15"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="talk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5C5.95 2.5 1 6.3 1 11c0 3 2.03 5.63 5.13 7.13l-1.05 3.65c-.12.42.25.66.63.43l4.41-2.87c.61.08 1.24.13 1.88.13 6.06 0 11-3.79 11-8.47S18.06 2.5 12 2.5Z"/></symbol>
+</svg>
+<header>
+<a class="brand" href="./"><img src="/moon.svg" alt="" width="40" height="40">Wolha</a>
+<div class="tools">
+<a class="language" href="/?lang=ko" lang="ko" hreflang="ko" aria-label="한국어로 전환">한국어</a>
+<button class="help" id="guide"><svg><use href="#help"/></svg>Guide</button>
+<button class="talk" id="shareSite" aria-label="Share Wolha" title="Share Wolha"><svg aria-hidden="true"><use href="#talk"/></svg></button>
+</div>
+</header>
+<main>
+<div class="sky" aria-hidden="true"></div>
+<section class="intro">
+<div class="kicker">KOREAN FACE READING</div>
+<h1>What story does<br><span>your face tell?</span></h1>
+<p class="lead">Take a photo for a playful reading inspired by the Korean tradition of gwansang.</p>
+<div class="actions">
+<button class="gold" id="open"><svg><use href="#cam"/></svg>Open camera</button>
+<button class="outline" id="choose"><svg><use href="#pic"/></svg>Choose a photo</button>
+</div>
+<p class="privacy"><svg><use href="#lock"/></svg>Your photo stays on this device and isn’t saved.</p>
+</section>
+</main>
+<noscript>Enable JavaScript to get your reading.</noscript>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" hidden>
+<dialog id="panel" aria-labelledby="title">
+<div class="wrap">
+<button class="close" aria-label="Close" id="close"><svg><use href="#cross"/></svg></button>
+<img class="mini" src="/moon.svg" width="37" height="37" alt="">
+<h2 id="title" tabindex="-1"></h2>
+<p id="hint" role="status"></p>
+<section id="tips" hidden>
+<h3>How should I take the photo?</h3>
+<p>In good light, hold the camera at eye level about an arm’s length away. Look straight ahead with a relaxed expression. Keep your brows and chin visible and use a photo with just you in it.</p>
+<h3>What happens to my photo?</h3>
+<p>Your browser downloads a model and measures your features on this device. Wolha does not upload or save your photo or facial coordinates. The camera turns off after the shot.</p>
+<h3>How does the reading work?</h3>
+<p>Gwansang is a Korean tradition of reading the face. We compare six areas in your photo and its mirror image. Expand a section to see the measurements and the traditional symbolism. Wolha’s stories are for fun. They don’t predict your personality or future.</p>
+<a class="sources" href="https://github.com/slim8020/slim8020.github.io/blob/gh-pages/en/references.md" target="_blank" rel="noopener noreferrer">Sources and measurement guide ↗</a>
+<button class="gold" id="ok">Got it</button>
+</section>
+<div id="frame" hidden>
+<video muted playsinline autoplay hidden></video>
+<div class="oval" hidden></div>
+<canvas hidden></canvas>
+</div>
+<div id="busy" hidden></div>
+<div id="controls">
+<button class="gold" id="shoot" hidden><svg><use href="#cam"/></svg>Take photo</button>
+<button class="gold" id="read" hidden>Get my reading</button>
+<button class="outline" id="again" hidden>Retake photo</button>
+<button class="outline" id="other" hidden>Choose another photo</button>
+</div>
+<section id="result" hidden>
+<p id="count"></p>
+<div id="story"></div>
+<p class="note">These stories are for entertainment only.<br>They don’t predict your personality or future.</p>
+<a class="sources" href="https://github.com/slim8020/slim8020.github.io/blob/gh-pages/en/references.md" target="_blank" rel="noopener noreferrer">Sources and measurement guide ↗</a>
+<button class="talk" id="shareResult"><svg aria-hidden="true"><use href="#talk"/></svg>Share my reading</button>
+<button class="outline" id="reset">Start over</button>
+</section>
+</div>
+</dialog>
+<dialog id="sharePanel" aria-labelledby="shareTitle">
+<div class="wrap">
+<button class="close" id="shareClose" aria-label="Close sharing"><svg><use href="#cross"/></svg></button>
+<h2 id="shareTitle">Share Wolha</h2>
+<p id="shareInfo"></p>
+<textarea id="message" aria-label="Message to share" readonly rows="6"></textarea>
+<button class="talk" id="send"><svg aria-hidden="true"><use href="#talk"/></svg>Open share menu</button>
+<button class="outline" id="copy">Copy message</button>
+<p id="feedback" role="status"></p>
+</div>
+</dialog>
+</body>
+</html>

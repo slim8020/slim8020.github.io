@@ -94,3 +94,32 @@ video{transform:scaleX(-1);object-fit:cover;aspect-ratio:1;width:min(100%,42svh)
 #story small{font-size:13px;font-weight:400;color:#ced3e0}
 .note{margin-top:24px;font-size:13px;color:#adb6c9}
 @media(max-width:540px){.wrap{padding:24px 20px}h2{font-size:23px}.mini{width:32px}}
+.language{display:inline-flex;align-items:center;justify-content:center;color:#fff1d8;text-decoration:none;font-size:15px;padding:8px 5px;text-shadow:0 1px 5px #071329}
+.language:hover{text-decoration:underline;text-underline-offset:4px}
+html[lang=en]{--serif:Georgia,"Times New Roman",serif}
+html[lang=en] body{word-break:normal}
+html[lang=en] .brand{letter-spacing:.02em;font-size:30px}
+html[lang=en] h1{font-size:clamp(45px,min(4.65vw,8.3vh),94px);font-weight:500;letter-spacing:-.04em;line-height:1.08}
+html[lang=en] .kicker{font:600 13px/1.5 system-ui;letter-spacing:.2em}
+html[lang=en] .lead{max-width:clamp(300px,29vw,450px);letter-spacing:0;line-height:1.6}
+html[lang=en] :is(button,dialog p,h2,h3,.privacy){letter-spacing:0}
+html[lang=en] #story h3{display:block}
+html[lang=en] #story small{display:block;margin:2px 0 6px}
+html[lang=en] .privacy{max-width:435px;font-size:13px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  html[lang=en] .brand{font-size:24px}
+  html[lang=en] h1{font-size:clamp(36px,10.4vw,54px)}
+  html[lang=en] .lead{margin:auto;max-width:350px}
+  .language{font-size:14px}
+}
+@media(max-width:480px){
+  .tools{gap:6px}
+  header{width:92%}
+  .help{padding:0;gap:0;justify-content:center;width:36px;height:36px;font-size:0}
+  .help svg{width:20px;height:20px}
+  html[lang=en] .privacy{font-size:12px}
+}
+@media(max-width:360px){
+  .brand{font-size:17px;gap:3px}.brand img{width:26px}
+  .language{padding-inline:2px;font-size:13px}
+}

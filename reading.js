@@ -1,13 +1,16 @@
-import {chapters} from './stories.js?v=3';
+import {t,english} from './language.js';
+import {chapters as ko} from './stories.js?v=3';
+import {chapters as en} from './en/stories.js?v=5';
+const chapters=english?en:ko;
 
 // Both passes use the same *unmirrored* index conventions on their own image.
 // Distances, paired means and relative angles are invariant under reflection.
-const retry='얼굴 기준점이 선명하지 않아요. 이마와 턱을 가리지 말고 밝은 곳에서 찍어 주세요.';
+const retry=t('얼굴 기준점이 선명하지 않아요. 이마와 턱을 가리지 말고 밝은 곳에서 찍어 주세요.',"Your features aren’t clear enough. Try brighter light and keep your forehead and chin visible.");
 const angle=(x,y)=>Math.atan2(y,x)*180/Math.PI;
 function measure(result,w,h){
   const faces=result.faceLandmarks;
-  if(!faces?.length)return {error:'얼굴을 찾지 못했어요. 밝은 곳에서 정면을 바라봐 주세요.'};
-  if(faces.length!==1)return {error:'여러 얼굴이 보여요. 한 사람만 나온 사진을 골라 주세요.'};
+  if(!faces?.length)return {error:t('얼굴을 찾지 못했어요. 밝은 곳에서 정면을 바라봐 주세요.',"No face found. Look straight at the camera in good light.")};
+  if(faces.length!==1)return {error:t('여러 얼굴이 보여요. 한 사람만 나온 사진을 골라 주세요.',"We found more than one face. Choose a photo with just you in it.")};
   const points=faces[0];
   if(!w||!h||points.length<468 || points.some(p=>!p||!Number.isFinite(p.x+p.y)))return {error:retry};
   const p=points.map(({x,y})=>[x*w,y*h]);
@@ -16,12 +19,12 @@ function measure(result,w,h){
   const W=d(234,454), H=d(10,152), jaw=d(172,397);
   const edge=[10,54,284,127,356,234,454,172,397,152];
   if(W<85||edge.some(i=>[points[i].x,points[i].y].some(v=>v<.005||v>.995)))
-    return {error:'얼굴이 너무 작거나 잘렸어요. 얼굴 전체가 화면 가운데에 또렷하게 나오도록 찍어 주세요.'};
+    return {error:t('얼굴이 너무 작거나 잘렸어요. 얼굴 전체가 화면 가운데에 또렷하게 나오도록 찍어 주세요.',"Your face is too small or partly cropped. Center your whole face in the frame.")};
   const m=result.facialTransformationMatrixes?.[0]?.data;
   const tilt=m?Math.abs(angle(m[10],m[9])):0;
   const turn=m?Math.abs(angle(m[10],m[8])):0;
   if(tilt>19||turn>16||Math.abs(d(1,234)-d(1,454))/W>.21)
-    return {error:'얼굴 각도에 따라 비율이 달라져요. 턱을 들거나 숙이지 말고 카메라 정면을 봐 주세요.'};
+    return {error:t('얼굴 각도에 따라 비율이 달라져요. 턱을 들거나 숙이지 말고 카메라 정면을 봐 주세요.',"The angle can change the proportions. Look straight at the camera and keep your chin level.")};
   const E=(d(33,133)+d(362,263))/2, G=d(133,362), N=d(98,327), M=d(61,291);
   if(Math.min(E,G,N,M)<8||H<W*.75||H>W*2)return {error:retry};
   // Positive when the outer corners are above the inner corners.
@@ -36,7 +39,7 @@ function measure(result,w,h){
   const raised=expressive('browInnerUp','browOuterUpLeft','browOuterUpRight');
   const open=d(13,14)/M>.13||expressive('jawOpen');
   const smile=expressive('mouthSmileLeft','mouthSmileRight','mouthPucker','mouthFunnel','mouthStretchLeft','mouthStretchRight');
-  if(open && d(13,14)/M>.30)return {error:'입을 크게 벌리면 턱선과 입술 비율이 달라져요. 입을 편히 다물고 다시 찍어 주세요.'};
+  if(open && d(13,14)/M>.30)return {error:t('입을 크게 벌리면 턱선과 입술 비율이 달라져요. 입을 편히 다물고 다시 찍어 주세요.',"An open mouth changes the jaw and lip measurements. Try again with your lips gently closed.")};
   const values=[
     H/W,jaw/W,
     (d(70,107)+d(300,336))/(2*E),(bow(70,105,107)+bow(300,334,336))/2,
@@ -46,10 +49,10 @@ function measure(result,w,h){
     M/N,(d(0,13)+d(14,17))/M
   ];
   if(values.some(v=>!Number.isFinite(v)))return {error:retry};
-  const skip=[expressive('jawOpen')||d(13,14)/M>.22?'입을 벌려 턱선이 달라질 수 있어요.':'',raised||frown?'눈썹을 움직여 굽기를 읽기 어려워요.':'',
-    closed?'눈을 감거나 가늘게 뜨면 눈매를 읽기 어려워요.':'','',
-    frown?'미간에 힘이 들어가 눈썹 사이 간격이 달라질 수 있어요.':'',
-    smile||open?'웃거나 입을 움직이면 입술의 윤곽이 달라져요.':''];
+  const skip=[expressive('jawOpen')||d(13,14)/M>.22?t('입을 벌려 턱선이 달라질 수 있어요.',"An open mouth can change the outline of your jaw."):'',raised||frown?t('눈썹을 움직여 굽기를 읽기 어려워요.',"Brow movement makes it hard to measure the arch."):'',
+    closed?t('눈을 감거나 가늘게 뜨면 눈매를 읽기 어려워요.',"Your eyes appear closed or narrowed, which can affect the measurement."):'','',
+    frown?t('미간에 힘이 들어가 눈썹 사이 간격이 달라질 수 있어요.',"Drawing your brows together can change the gap between them."):'',
+    smile||open?t('웃거나 입을 움직이면 입술의 윤곽이 달라져요.',"Smiling or moving your mouth can change the outline of your lips."):''];
   return {values,skip};
 }
 
@@ -75,8 +78,8 @@ export function interpret(original,mirrored,w,h){
     const i=j*2;
     let reason=a.skip[j]||b.skip[j];
     if(!reason && [i,i+1].some(k=>Math.abs(a.values[k]-b.values[k])>bands[k][2]))
-      reason='좌우로 뒤집어 다시 잰 값의 차이가 커서 이 부위는 풀이를 보류했어요.';
-    if(reason)return {name,area,reason,source,tradition};
+      reason=t('좌우로 뒤집어 다시 잰 값의 차이가 커서 이 부위는 풀이를 보류했어요.',"The original and mirrored measurements differed too much for this reading.");
+    if(reason)return {name,area,reason,source,tradition,unstable:!a.skip[j]&&!b.skip[j]};
     const metrics=axes.map(([label,...words],k)=>{
       const n=i+k;
       const border=bands[n].slice(0,2).some(edge=>Math.abs(mean[n]-edge)<=Math.max(n===5?.25:.003,Math.abs(a.values[n]-b.values[n])/2));
@@ -92,9 +95,9 @@ export function interpret(original,mirrored,w,h){
   });
   const count=items.filter(item=>!item.reason).length;
   if(count<3){
-    const unstable=items.filter(item=>item.reason?.startsWith('좌우')).length;
-    const advice=unstable>=2?'조명을 밝게 하고 얼굴을 조금 더 크게 찍어 주세요.':'입을 다물고 눈과 눈썹에 힘을 빼고 정면을 봐 주세요.';
-    return {error:'여섯 부위 중 '+count+'곳만 확인됐어요. '+advice};
+    const unstable=items.filter(item=>item.unstable).length;
+    const advice=unstable>=2?t('조명을 밝게 하고 얼굴을 조금 더 크게 찍어 주세요.',"Try brighter light and fill a little more of the frame with your face."):t('입을 다물고 눈과 눈썹에 힘을 빼고 정면을 봐 주세요.',"Relax your eyes and brows, close your lips gently and face the camera.");
+    return {error:t('여섯 부위 중 ',"Areas measured reliably: ")+count+t('곳만 확인됐어요. '," of 6. ")+advice};
   }
   const lead=items.filter(item=>!item.reason).reduce((best,item)=>item.emphasis>best.emphasis+1e-8?item:best);
   return {title:lead.title,hint:lead.body,items:[lead,...items.filter(item=>item!==lead)],count};
