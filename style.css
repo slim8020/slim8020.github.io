@@ -74,12 +74,23 @@ dialog .talk{width:100%;min-height:50px;border-radius:12px;font-weight:650}
 }
 #frame{position:relative;width:100%;margin:20px auto 5px;border-radius:15px;overflow:hidden;background:#060c18}
 video,canvas{display:block;width:100%;object-fit:contain;max-height:42svh}
-video{transform:scaleX(-1);object-fit:cover;aspect-ratio:1}
+video{transform:scaleX(-1);object-fit:cover;aspect-ratio:1;width:min(100%,42svh);margin:auto}
+#frame:has(video:not([hidden])){width:min(100%,42svh)}
 .oval{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:83%;aspect-ratio:.76;border:2px dashed #fff0d4bf;border-radius:48%;box-shadow:0 0 0 1000px #03142c55}
 #busy{margin:22px auto 10px;width:34px;height:34px;border:3px solid #f3d09526;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 #story article{border-top:1px solid #ecc88a35;margin-top:18px}
-#story h3{display:flex;align-items:baseline;gap:11px;margin-top:15px}
+#story h3{display:flex;align-items:baseline;gap:2px 11px;flex-wrap:wrap;margin-top:15px}
+#story strong{display:block;font-size:14px;font-weight:550;line-height:1.6;color:#fbf1d9;margin-bottom:6px}
+#count,.sources,#story summary{font-size:13px;line-height:1.6}
+#count{color:#b5c6e0;margin-top:14px}
+#story details{margin-top:6px}
+#story summary,.sources{color:var(--gold);cursor:pointer;padding:9px 0}
+.sources{display:inline-block;text-underline-offset:4px}
+#story dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;background:#07102299;margin:0 0 10px;border-radius:10px;padding:12px;font-size:13px}
+#story dd{margin:0;color:var(--gold);font-variant-numeric:tabular-nums}
+#story details p{font-size:14px}
+#story cite{display:block;color:#acbdd5;margin-top:6px;font:normal 13px/1.55 system-ui}
 #story small{font-size:13px;font-weight:400;color:#ced3e0}
 .note{margin-top:24px;font-size:13px;color:#adb6c9}
 @media(max-width:540px){.wrap{padding:24px 20px}h2{font-size:23px}.mini{width:32px}}

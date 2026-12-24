@@ -1,4 +1,4 @@
-import {interpret} from './reading.js';
+import {interpret} from './reading.js?v=3';
 
 const $=id=>document.getElementById(id);
 const panel=$('panel'), video=document.querySelector('video'), oval=document.querySelector('.oval');
@@ -10,7 +10,8 @@ async function loadModel(){
   const vision=await FilesetResolver.forVisionTasks(cdn+'/wasm');
   return FaceLandmarker.createFromOptions(vision,{
     baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},
-    runningMode:'IMAGE',numFaces:2,minFaceDetectionConfidence:.55
+    runningMode:'IMAGE',numFaces:2,minFaceDetectionConfidence:.55,
+    outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true
   });
 }
 
@@ -75,7 +76,7 @@ async function openCamera(){
     stream.getVideoTracks()[0].onended=()=>{if(current===session)failure('카메라 연결이 끊어졌어요. 다시 연결하거나 사진을 선택해 주세요.')};
     video.srcObject=stream;
     $('shoot').disabled=true;
-    show('camera','얼굴을 맞춰 주세요','타원 안에 얼굴을 두고 정면을 바라봐 주세요.',['shoot','other']);
+    show('camera','얼굴을 맞춰 주세요','카메라를 팔 길이만큼 떨어뜨리고 입을 편히 다문 채 정면을 봐 주세요.',['shoot','other']);
     await video.play();
     if(current===session)$('shoot').disabled=false;
   }catch(e){
@@ -131,13 +132,31 @@ file.onchange=async()=>{
     if(current===session)failure('이 사진을 열 수 없어요. JPG, PNG 또는 WebP 사진을 선택해 주세요.');
   }finally{URL.revokeObjectURL(url)}
 };
-function render({title,hint,items}){
-  const rows=items.map(([name,detail,body])=>{
-    const article=document.createElement('article'), h=document.createElement('h3'), meta=document.createElement('small'), p=document.createElement('p');
-    meta.textContent=detail;
-    h.append(name,meta);
-    p.textContent=body;
-    article.append(h,p);
+function element(tag,text){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  return node;
+}
+function render({title,hint,items,count}){
+  $('count').textContent='대표 풀이 · '+items[0].name+'  |  '+count+'개 부위 풀이'+(count<6?' · '+(6-count)+'개 보류':'');
+  const rows=items.map(({name,area,reason,metrics,body,source,tradition})=>{
+    const article=document.createElement('article'), h=element('h3',name);
+    h.append(element('small',area));
+    article.append(h);
+    if(reason){
+      article.append(element('p','풀이 보류 · '+reason));
+      return article;
+    }
+    article.append(element('strong',metrics.map(m=>m.word).join(' · ')));
+    if(body!==hint)article.append(element('p',body));
+    const details=document.createElement('details');
+    details.append(element('summary','사진에서 잰 비율과 문헌 근거'));
+    const dl=document.createElement('dl');
+    for(const {label,value} of metrics)dl.append(element('dt',label),element('dd',value));
+    details.append(dl);
+    if(metrics.some(m=>m.border))details.append(element('p','구간 경계에 가까운 값이 있어 촬영 각도에 따라 풀이가 달라질 수 있어요.'));
+    details.append(element('p',tradition),element('cite',source));
+    article.append(details);
     return article;
   });
   $('story').replaceChildren(...rows);
@@ -151,8 +170,19 @@ $('read').onclick=async()=>{
     loading??=loadModel().catch(e=>{loading=null;throw e});
     const model=await Promise.race([loading,new Promise((_,reject)=>{timer=setTimeout(reject,40000)})]);
     if(current!==session)return;
-    const faces=model.detect(canvas).faceLandmarks;
-    const reading=interpret(faces,canvas.width,canvas.height);
+    const {width,height}=canvas;
+    const flip=document.createElement('canvas');
+    flip.width=width;flip.height=height;
+    let reading;
+    try{
+      const context=flip.getContext('2d');
+      context.translate(width,0);
+      context.scale(-1,1);
+      context.drawImage(canvas,0,0);
+      const first=model.detect(canvas);
+      const second=first.faceLandmarks.length===1?model.detect(flip):first;
+      reading=interpret(first,second,width,height);
+    }finally{flip.width=flip.height=0}
     clearPhoto();
     if(reading.error)failure(reading.error);
     else render(reading);

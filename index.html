@@ -10,14 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="월하관상 · 얼굴에 담긴 나의 관상은?">
-<meta property="og:description" content="정면 사진 한 장으로 재미로 보는 총운, 인연운, 재물운과 일의 기회">
+<meta property="og:description" content="얼굴 윤곽부터 눈썹과 입매까지, 여섯 부위의 특징과 옛 관상 이야기를 함께 살펴보세요.">
 <meta property="og:url" content="https://slim8020.github.io/index.html">
 <meta property="og:image" content="https://slim8020.github.io/moonlit.jpg">
 <meta property="og:image:alt" content="황금빛 보름달 아래의 월하관상 일러스트">
 <link rel="icon" href="moon.svg">
 <link rel="preload" href="moonlit.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script type="module" src="app.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -58,11 +58,12 @@
 <p id="hint" role="status"></p>
 <section id="tips" hidden>
 <h3>어떻게 찍으면 좋을까요?</h3>
-<p>밝은 곳에서 카메라를 눈높이에 두고 정면을 바라봐 주세요. 모자와 선글라스를 벗고 얼굴 전체가 나오게 찍으면 좋아요. 한 사람만 나온 본인 사진을 사용해 주세요.</p>
+<p>밝은 곳에서 카메라를 눈높이에 두고 팔 길이만큼 떨어뜨려 주세요. 눈썹과 턱이 보이도록 머리카락을 정리하고, 정면을 보며 표정을 편히 해 주세요. 한 사람만 나온 본인 사진을 사용해 주세요.</p>
 <h3>사진은 어디로 가나요?</h3>
 <p>브라우저에서 얼굴의 기준점을 찾아 비율을 계산해요. 분석 도구는 인터넷에서 불러오지만 사진이나 얼굴 좌표는 전송하거나 저장하지 않아요. 촬영 직후 카메라가 꺼져요.</p>
 <h3>풀이를 어떻게 읽을까요?</h3>
-<p>얼굴 비율에 전통 관상의 상징을 더해 만든 재미용 이야기예요. 표정과 각도에 따라 결과가 달라질 수 있고, 실제 성격이나 미래를 판단할 과학적 근거는 없어요.</p>
+<p>원본과 좌우를 뒤집은 사진에서 여섯 부위의 비율과 각도를 대조해요. 각 항목을 펼치면 사진에서 관찰한 값과 옛 문헌 속 의미를 확인할 수 있어요. 비율 구간과 운세 이야기는 월하관상이 만든 재미용 해석이에요.</p>
+<a class="sources" href="https://github.com/slim8020/slim8020.github.io/blob/gh-pages/references.md" target="_blank" rel="noopener noreferrer">참고 문헌과 측정 기준 보기 ↗</a>
 <button class="gold" id="ok">확인</button>
 </section>
 <div id="frame" hidden>
@@ -78,8 +79,10 @@
 <button class="outline" id="other" hidden>다른 사진 선택</button>
 </div>
 <section id="result" hidden>
+<p id="count"></p>
 <div id="story"></div>
-<p class="note">전통 관상의 상징을 빌린 재미용 풀이예요.<br>실제 성격이나 미래를 예측하지 않아요.</p>
+<p class="note">사진에 보이는 비율을 바탕으로 새로 지은 풀이예요.<br>실제 성격이나 미래를 예측하지 않아요.</p>
+<a class="sources" href="https://github.com/slim8020/slim8020.github.io/blob/gh-pages/references.md" target="_blank" rel="noopener noreferrer">참고 문헌과 측정 기준 보기 ↗</a>
 <button class="talk" id="shareResult"><svg aria-hidden="true"><use href="#talk"/></svg>카카오톡으로 공유하기</button>
 <button class="outline" id="reset">다시 보기</button>
 </section>
