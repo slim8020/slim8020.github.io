@@ -1,5 +1,6 @@
-import {chapters as ko} from '../stories.js';
-import {chapters as en} from '../en/stories.js';
+import {chapters as ko} from '../stories.js?v=8';
+import {chapters as en} from '../en/stories.js?v=8';
+import {combine} from './summary.js?v=8';
 
 function readOnce(){
   try{
@@ -8,30 +9,58 @@ function readOnce(){
     return JSON.parse(raw);
   }catch{return null}
 }
-function display(data){
+function node(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  if(cls)el.className=cls;
+  return el;
+}
+export function display(data){
   if(!data || !Array.isArray(data.titles) || data.titles.length<3 || data.titles.length>6)return;
   const {english,titles}=data;
   const chapters=english?en:ko;
-  const chosen=titles.map(title=>chapters.find(ch=>ch.titles.includes(title)));
-  if(chosen.includes(undefined)||new Set(chosen).size!==titles.length)return;
+  const chosen=titles.map(title=>{
+    const group=chapters.findIndex(c=>c.titles.includes(title)||c.legacyTitles.includes(title));
+    const chapter=chapters[group];
+    if(!chapter)return null;
+    const index=Math.max(chapter.titles.indexOf(title),chapter.legacyTitles.indexOf(title));
+    return {group,chapter,index};
+  });
+  if(chosen.includes(null)||new Set(chosen.map(r=>r.group)).size!==titles.length)return;
+  const t=(k,e)=>english?e:k;
   document.documentElement.lang=english?'en':'ko';
-  document.title=english?'Wolha · Full reading':'월하관상 · 나의 상세 풀이';
+  document.title=t('나의 상세 풀이','Your full reading');
   document.querySelector('h1').textContent=document.title;
   const holder=document.getElementById('chapters');
   holder.replaceChildren();
-  chosen.forEach((chapter,i)=>{
+  const overview=node('section',null,'overview');
+  const nav=node('nav');
+  nav.setAttribute('aria-label',t('부위별 풀이 바로가기','Jump to a reading'));
+  overview.append(node('h2',t('종합 관상 풀이','Your reading at a glance')),node('p',combine(chosen,english)),nav);
+  holder.append(node('p',t('사진에서 확인한 특징으로 지은 재미용 풀이예요. 실제 성격이나 미래를 알 수는 없어요.','These stories are for fun. A photo cannot tell your personality or future.'),'context'),overview);
+  chosen.forEach(({chapter,index,group})=>{
     const section=document.createElement('article');
-    const title=titles[i];
-    for(const [tag,text] of [['small',chapter.name+' · '+chapter.area],['h2',title],['p',chapter.lines[chapter.titles.indexOf(title)]],['p',chapter.tradition],['small',chapter.source]]){
-      const child=document.createElement(tag);
-      child.textContent=text;
-      section.append(child);
-    }
+    section.id='reading-'+group;
+    const title=chapter.titles[index];
+    const jump=node('a');
+    jump.href='#'+section.id;
+    jump.append(node('span',chapter.name),title);
+    nav.append(jump);
+    const [first,second]=chapter.features;
+    const feature=first[Math.floor(index/3)]+' '+second[index%3];
+    const caution=node('div',null,'caution');
+    caution.append(node('h3',t('조심할 점','What to watch for')),node('p',chapter.cautions[index]));
+    const ref=node('details');
+    ref.append(node('summary',t('옛 관상에서 본 부위와 출처','Traditional meaning and source')),node('p',chapter.tradition),node('small',chapter.source));
+    const up=node('a',t('종합 풀이로 ↑','Back to overview ↑'),'up');
+    up.href='#top';
+    section.append(node('small',chapter.name+' · '+chapter.area),node('h2',title),node('p',feature,'feature'),
+      node('p',chapter.lines[index]),node('p',chapter.examples[index]),caution,ref,up);
     holder.append(section);
   });
-  document.getElementById('note').textContent=english?'For entertainment only. Close this tab to see the measurements or share your story.':'재미로 보는 창작 풀이예요. 이 탭을 닫으면 원래 화면에서 측정값을 확인하거나 대표 풀이를 공유할 수 있어요.';
-  const home=document.querySelector('.folio a');
-  home.textContent=english?'Wolha home':'월하관상 홈';
+  document.getElementById('note').textContent=t('이 탭을 닫으면 원래 화면에서 측정값을 확인하거나 대표 풀이를 공유할 수 있어요.','Close this tab to see the measurements or share your story.');
+  const home=document.getElementById('home');
+  home.textContent=t('처음으로','Home');
   home.href=english?'/en/':'/ko/';
   if(location.hostname!=='moon.noleunja.com')return;
   // Google controls the reward, dismissal and no-fill behavior on this URL.
@@ -41,4 +70,4 @@ function display(data){
   script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1699435265696975';
   document.head.append(script);
 }
-display(readOnce());
+if(typeof document!=='undefined')display(readOnce());

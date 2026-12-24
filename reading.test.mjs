@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {interpret,bands} from './reading.js';
-import {chapters} from './stories.js?v=3';
+import {chapters} from './stories.js?v=8';
 
 // Synthetic frontal geometry. Only points read by the implementation need placement.
 function fixture(ratios=bands.map(([l,h])=>(l+h)/2)){
@@ -36,6 +36,8 @@ test('54 unique stories and titles, reachable for the specified band pairs',()=>
       assert.equal(out.count,6);
       assert.equal(out.title,c.titles[option]);
       assert.equal(out.hint,c.lines[option]);
+      assert.equal(out.items[0].example,c.examples[option]);
+      assert.equal(out.items[0].caution,c.cautions[option]);
     }
   }
 });
@@ -79,8 +81,8 @@ test('mask only unstable or expression-affected readings; abstain with fewer tha
 test('mouth changes do not drive work reading',()=>{
   const a=fixture(),b=fixture();b.faceLandmarks[0][61].x+=.03;
   const story=(f,name)=>read(f).items.find(i=>i.name===name).body;
-  assert.equal(story(a,'일과 기회'),story(b,'일과 기회'));
-  assert.notEqual(story(a,'말과 소통'),story(b,'말과 소통'));
+  assert.equal(story(a,'직업운'),story(b,'직업운'));
+  assert.notEqual(story(a,'소통운'),story(b,'소통운'));
 });
 test('nine jaw and brow variants with the same four legacy ratios yield nine readings',()=>{
   const previous=new Set(), current=new Set();

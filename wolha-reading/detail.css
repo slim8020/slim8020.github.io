@@ -1,0 +1,27 @@
+.folio{max-width:710px;padding:30px clamp(20px,6vw,42px) 55px;overflow-wrap:anywhere}
+.folio :is(h1,h2,h3,p){text-wrap:pretty}
+.folio :is(article,section){text-align:left;scroll-margin-top:14px}
+.folio article{padding:32px 0}
+.folio article h2{font-size:clamp(21px,5.8vw,25px);margin:7px 0 15px;text-wrap:balance}
+.folio p{line-height:1.78;margin:12px 0}
+.folio .feature{color:#fff4db;font-weight:600}
+.folio .context{font-size:14px;color:#c3cee3;text-align:center;margin:12px auto 24px}
+.folio .overview{margin:25px auto 32px}
+.folio .overview h2{font-size:20px}
+.folio .overview nav{border-block:1px solid #dfc59b54;margin:20px 0 0}
+.folio .overview a{display:grid;grid-template-columns:4.5em 1fr auto;gap:8px;align-items:center;padding:12px 0;text-decoration:none;color:#f1f2f8;font-size:15px;line-height:1.5}
+.folio .overview a+a{border-top:1px solid #dfc59b22}
+.folio .overview a::after{content:"↓";color:var(--gold)}
+.folio .overview a:hover{text-decoration:underline}
+.folio .overview a span{color:var(--gold);font-weight:600}
+.folio .caution{border-left:2px solid #efc888;padding:2px 15px;margin:20px 0 10px;background:#efc8880a}
+.folio .caution h3{font-size:15px;margin:10px 0 0}
+.folio .caution p{margin:3px 0 11px}
+.folio details{font-size:14px;color:#cbd6ea}
+.folio summary{cursor:pointer;color:#e9ce9d;padding:12px 0}
+.folio details p{margin:0 0 8px}
+.folio details small{font-size:13px}
+.folio .up{font-size:14px;display:inline-block;padding:9px 0}
+.folio .note{color:#bbc7dc;font-size:14px}
+html[lang=en] .overview a{grid-template-columns:7em 1fr auto}
+@media(max-width:390px){html[lang=en] .overview a{grid-template-columns:1fr auto;gap:3px}html[lang=en] .overview a span{grid-column:1/-1}}

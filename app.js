@@ -1,6 +1,6 @@
-import {interpret} from './reading.js?v=5';
+import {interpret} from './reading.js?v=8';
 import {english,t} from './language.js';
-import {chapters as stories} from './en/stories.js?v=5';
+import {chapters as stories} from './en/stories.js?v=8';
 
 for(const link of document.querySelectorAll('a[hreflang]')){
   link.addEventListener('click',()=>{
@@ -166,7 +166,7 @@ function render({title,hint,items,count}){
   $('count').textContent=english
     ? 'In focus · '+items[0].name+' | '+count+' of 6 areas read'
     : '대표 풀이 · '+items[0].name+'  |  '+count+'개 부위 풀이'+(count<6?' · '+(6-count)+'개 보류':'');
-  const rows=items.map(({name,area,reason,metrics,body,source,tradition})=>{
+  const rows=items.map(({name,area,reason,metrics,body,source,tradition,example,caution})=>{
     const article=document.createElement('article'), h=element('h3',name);
     h.append(element('small',area));
     article.append(h);
@@ -175,8 +175,9 @@ function render({title,hint,items,count}){
       return article;
     }
     article.append(element('strong',metrics.map(m=>m.word).join(' · ')));
-    if(body!==hint){
-      const line=element('p',body);
+    for(const text of [body!==hint?body:'',example,t('조심할 점 · ','What to watch for · ')+caution]){
+      if(!text)continue;
+      const line=element('p',text);
       line.dataset.reading='';
       line.hidden=true;
       article.append(line);
@@ -249,7 +250,7 @@ function prepareShare(result){
   if(english)return copyLink(result);
   // Share only the two public story strings. Never attach a photo or measurements.
   const caption=result
-    ? '🌙 월하관상 · '+$('title').textContent+'\n'+$('hint').textContent+'\n\n너의 관상도 확인해 봐!'
+    ? '🌙 '+$('title').textContent+'\n'+$('hint').textContent+'\n\n너의 관상도 확인해 봐!'
     : '🌙 월하관상 · 얼굴에 담긴 나의 관상은?\n사진 한 장으로 재미로 보는 관상, 같이 해 봐!';
   message.value=caption+'\n'+siteUrl;
   $('feedback').textContent='';
@@ -277,7 +278,7 @@ if(english){
   function openStory(){
     if(panel.open)return;
     for(const chapter of stories){
-      const i=chapter.titles.findIndex(title=>storyKey(title)===location.hash);
+      const i=chapter.titles.findIndex((title,k)=>storyKey(title)===location.hash||storyKey(chapter.legacyTitles[k])===location.hash);
       if(i<0)continue;
       history.replaceState(null,'',location.pathname+location.search);
       show('shared',chapter.titles[i],chapter.lines[i],['startReading']);

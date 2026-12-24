@@ -1,6 +1,6 @@
 import {t,english} from './language.js';
-import {chapters as ko} from './stories.js?v=3';
-import {chapters as en} from './en/stories.js?v=5';
+import {chapters as ko} from './stories.js?v=8';
+import {chapters as en} from './en/stories.js?v=8';
 const chapters=english?en:ko;
 
 // Both passes use the same *unmirrored* index conventions on their own image.
@@ -74,7 +74,7 @@ export function interpret(original,mirrored,w,h){
   // Apply the same precision used in the UI so a displayed boundary is reproducible.
   const mean=a.values.map((v,i)=>Number(((v+b.values[i])/2).toFixed(i===5?1:3)));
   const groups=mean.map((v,i)=>v<bands[i][0]?0:v<bands[i][1]?1:2);
-  const items=chapters.map(({name,area,source,tradition,axes,lines,titles},j)=>{
+  const items=chapters.map(({name,area,source,tradition,axes,lines,titles,examples,cautions},j)=>{
     const i=j*2;
     let reason=a.skip[j]||b.skip[j];
     if(!reason && [i,i+1].some(k=>Math.abs(a.values[k]-b.values[k])>bands[k][2]))
@@ -91,7 +91,7 @@ export function interpret(original,mirrored,w,h){
       const [lo,hi]=bands[k];
       return sum+Math.min(1,Math.abs(mean[k]-(lo+hi)/2)/(hi-lo));
     },0);
-    return {name,area,source,tradition,metrics,body:lines[index],title:titles[index],emphasis};
+    return {name,area,source,tradition,metrics,body:lines[index],title:titles[index],example:examples[index],caution:cautions[index],emphasis};
   });
   const count=items.filter(item=>!item.reason).length;
   if(count<3){
