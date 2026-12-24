@@ -50,6 +50,7 @@ function failure(message){
   show('error','다시 시도해 주세요',message,['again','other']);
 }
 function exit(){
+  if($('sharePanel').open)$('sharePanel').close();
   clean();
   panel.close();
 }
@@ -158,4 +159,43 @@ $('read').onclick=async()=>{
   }catch{
     if(current===session)show('check','분석을 완료하지 못했어요','인터넷 연결을 확인하고 다시 시도해 주세요. 계속 실패하면 최신 Chrome이나 Safari로 열어 주세요.',['read','again','other']);
   }finally{clearTimeout(timer)}
+};
+
+const sharePanel=$('sharePanel'), message=$('message');
+const siteUrl='https://slim8020.github.io/index.html';
+function prepareShare(result){
+  // Share only the two public story strings. Never attach a photo or measurements.
+  const caption=result
+    ? '🌙 월하관상 · '+$('title').textContent+'\n'+$('hint').textContent+'\n\n너의 관상도 확인해 봐!'
+    : '🌙 월하관상 · 얼굴에 담긴 나의 관상은?\n사진 한 장으로 재미로 보는 관상, 같이 해 봐!';
+  message.value=caption+'\n'+siteUrl;
+  $('feedback').textContent='';
+  $('send').hidden=typeof navigator.share!=='function';
+  $('shareInfo').textContent=(result?'얼굴 사진과 측정값은 공유되지 않아요. ':'')+
+    ($('send').hidden?'아래 문구를 복사해 카카오톡 대화방에 붙여넣어 주세요.':'공유창에서 카카오톡을 선택하거나 아래 문구를 복사해 주세요.');
+  sharePanel.showModal();
+  sharePanel.scrollTop=0;
+}
+$('shareSite').onclick=()=>prepareShare(false);
+$('shareResult').onclick=()=>prepareShare(true);
+$('shareClose').onclick=()=>sharePanel.close();
+sharePanel.onclick=e=>{if(e.target===sharePanel)sharePanel.close()};
+sharePanel.onclose=()=>{message.value='';$('feedback').textContent=''};
+$('send').onclick=async()=>{
+  $('feedback').textContent='';
+  try{
+    await navigator.share({text:message.value});
+  }catch(error){
+    if(error.name!=='AbortError')$('feedback').textContent='공유창을 열 수 없어요. 문구를 복사해 카카오톡에 붙여넣어 주세요.';
+  }
+};
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(message.value);
+    $('feedback').textContent='복사했어요. 카카오톡 대화방에 붙여넣어 주세요.';
+  }catch{
+    message.focus();
+    message.select();
+    $('feedback').textContent='자동 복사가 차단됐어요. 선택된 문구를 직접 복사해 주세요.';
+  }
 };

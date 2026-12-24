@@ -56,7 +56,22 @@ dialog p{font-size:15px;color:#d8deea;letter-spacing:-.025em;line-height:1.75}
 h3{margin:20px 0 6px;font-size:17px;color:var(--gold);letter-spacing:-.03em}
 #tips,#story{text-align:left}
 dialog .gold,dialog .outline{min-height:50px;margin-top:12px;font-size:16px}
-#tips button,#reset{margin-top:24px}
+#tips button,#shareResult{margin-top:24px}
+.tools{display:flex;align-items:center;gap:12px}
+.talk{background:#fee500;color:#191600}
+.talk:hover{background:#ffec45}
+#shareSite{width:42px;height:42px;border-radius:50%}
+#shareSite svg{width:23px;height:23px}
+dialog .talk{width:100%;min-height:50px;border-radius:12px;font-weight:650}
+#sharePanel h2{font-size:21px;margin:12px 0}
+#message{display:block;resize:none;width:100%;border-radius:12px;background:#070e20;border:1px solid #f3d09552;color:#f5efe3;padding:14px;margin:18px 0;font:inherit;font-size:16px;line-height:1.55}
+#feedback:not(:empty){color:var(--gold);font-size:14px;margin-top:12px}
+@media(max-width:760px){
+.tools{gap:8px}
+#shareSite{width:36px;height:36px}
+#shareSite svg{width:20px;height:20px}
+#sharePanel h2{font-size:19px;margin-top:20px}
+}
 #frame{position:relative;width:100%;margin:20px auto 5px;border-radius:15px;overflow:hidden;background:#060c18}
 video,canvas{display:block;width:100%;object-fit:contain;max-height:42svh}
 video{transform:scaleX(-1);object-fit:cover;aspect-ratio:1}

@@ -7,10 +7,17 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="정면 사진 한 장으로 얼굴형과 눈, 코, 입에 담긴 이야기를 만나 보세요. 사진은 기기 안에서만 분석합니다.">
 <title>월하관상 · 달빛 아래 펼쳐지는 나의 관상</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="월하관상 · 얼굴에 담긴 나의 관상은?">
+<meta property="og:description" content="정면 사진 한 장으로 재미로 보는 총운, 인연운, 재물운과 일의 기회">
+<meta property="og:url" content="https://slim8020.github.io/index.html">
+<meta property="og:image" content="https://slim8020.github.io/moonlit.jpg">
+<meta property="og:image:alt" content="황금빛 보름달 아래의 월하관상 일러스트">
 <link rel="icon" href="moon.svg">
 <link rel="preload" href="moonlit.jpg" as="image">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -19,10 +26,14 @@
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.65 2.65 0 1 1 4.3 2.2C12.5 12 12 12.5 12 13.6M12 17v.15"/></symbol>
 <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="talk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5C5.95 2.5 1 6.3 1 11c0 3 2.03 5.63 5.13 7.13l-1.05 3.65c-.12.42.25.66.63.43l4.41-2.87c.61.08 1.24.13 1.88.13 6.06 0 11-3.79 11-8.47S18.06 2.5 12 2.5Z"/></symbol>
 </svg>
 <header>
 <a class="brand" href="./"><img src="moon.svg" alt="" width="40" height="40">월하관상</a>
+<div class="tools">
 <button class="help" id="guide"><svg><use href="#help"/></svg>이용 안내</button>
+<button class="talk" id="shareSite" aria-label="카카오톡으로 사이트 공유하기" title="카카오톡으로 사이트 공유하기"><svg aria-hidden="true"><use href="#talk"/></svg></button>
+</div>
 </header>
 <main>
 <div class="sky" aria-hidden="true"></div>
@@ -69,8 +80,20 @@
 <section id="result" hidden>
 <div id="story"></div>
 <p class="note">전통 관상의 상징을 빌린 재미용 풀이예요.<br>실제 성격이나 미래를 예측하지 않아요.</p>
-<button class="gold" id="reset">다시 보기</button>
+<button class="talk" id="shareResult"><svg aria-hidden="true"><use href="#talk"/></svg>카카오톡으로 공유하기</button>
+<button class="outline" id="reset">다시 보기</button>
 </section>
+</div>
+</dialog>
+<dialog id="sharePanel" aria-labelledby="shareTitle">
+<div class="wrap">
+<button class="close" id="shareClose" aria-label="공유 닫기"><svg><use href="#cross"/></svg></button>
+<h2 id="shareTitle">카카오톡으로 공유하기</h2>
+<p id="shareInfo"></p>
+<textarea id="message" aria-label="공유할 문구" readonly rows="6"></textarea>
+<button class="talk" id="send"><svg aria-hidden="true"><use href="#talk"/></svg>공유창에서 카카오톡 선택</button>
+<button class="outline" id="copy">공유 문구 복사</button>
+<p id="feedback" role="status"></p>
 </div>
 </dialog>
 </body>
