@@ -1,5 +1,12 @@
 import {interpret} from './reading.js?v=5';
 import {english,t} from './language.js';
+import {chapters as stories} from './en/stories.js?v=5';
+
+for(const link of document.querySelectorAll('a[hreflang]')){
+  link.addEventListener('click',()=>{
+    try{localStorage.setItem('wolha.language',link.hreflang)}catch{}
+  });
+}
 
 const $=id=>document.getElementById(id);
 const panel=$('panel'), video=document.querySelector('video'), oval=document.querySelector('.oval');
@@ -195,17 +202,38 @@ $('read').onclick=async()=>{
 };
 
 const sharePanel=$('sharePanel'), message=$('message');
-const siteUrl=english?'https://slim8020.github.io/en/':'https://slim8020.github.io/';
+const siteUrl=english?'https://moon.noleunja.com/en/':'https://moon.noleunja.com/';
+const storyKey=title=>'#story-'+title.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-');
+let noticeTimer;
+async function copyLink(result){
+  const url=result?siteUrl+storyKey($('title').textContent):siteUrl;
+  try{
+    await navigator.clipboard.writeText(url);
+    const notice=$('notice');
+    (result?$('result'):document.body).append(notice);
+    notice.textContent=result?'Reading link copied':'Link copied';
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(()=>{notice.textContent=''},2400);
+  }catch{
+    message.value=url;
+    $('send').hidden=typeof navigator.share!=='function';
+    $('shareInfo').textContent='Select and copy the link below, or use the share menu if available.';
+    sharePanel.showModal();
+    message.focus();
+    message.select();
+  }
+}
 function prepareShare(result){
+  if(english)return copyLink(result);
   // Share only the two public story strings. Never attach a photo or measurements.
   const caption=result
-    ? t('🌙 월하관상 · ',"🌙 Wolha · ")+$('title').textContent+'\n'+$('hint').textContent+t('\n\n너의 관상도 확인해 봐!',"\n\nDiscover your own reading!")
-    : t('🌙 월하관상 · 얼굴에 담긴 나의 관상은?\n사진 한 장으로 재미로 보는 관상, 같이 해 봐!',"🌙 Wolha · What story does your face tell?\nTry a Korean face reading with just one photo.");
+    ? '🌙 월하관상 · '+$('title').textContent+'\n'+$('hint').textContent+'\n\n너의 관상도 확인해 봐!'
+    : '🌙 월하관상 · 얼굴에 담긴 나의 관상은?\n사진 한 장으로 재미로 보는 관상, 같이 해 봐!';
   message.value=caption+'\n'+siteUrl;
   $('feedback').textContent='';
   $('send').hidden=typeof navigator.share!=='function';
-  $('shareInfo').textContent=(result?t('얼굴 사진과 측정값은 공유되지 않아요. ',"Your photo and measurements stay private. "):'')+
-    ($('send').hidden?t('아래 문구를 복사해 카카오톡 대화방에 붙여넣어 주세요.',"Copy the message below and paste it into a chat."):t('공유창에서 카카오톡을 선택하거나 아래 문구를 복사해 주세요.',"Choose KakaoTalk or another app from the share menu, or copy the message below."));
+  $('shareInfo').textContent=(result?'얼굴 사진과 측정값은 공유되지 않아요. ':'')+
+    ($('send').hidden?'아래 문구를 복사해 카카오톡 대화방에 붙여넣어 주세요.':'공유창에서 카카오톡을 선택하거나 아래 문구를 복사해 주세요.');
   sharePanel.showModal();
   sharePanel.scrollTop=0;
 }
@@ -217,11 +245,26 @@ sharePanel.onclose=()=>{message.value='';$('feedback').textContent=''};
 $('send').onclick=async()=>{
   $('feedback').textContent='';
   try{
-    await navigator.share({text:message.value});
+    await navigator.share(english?{url:message.value}:{text:message.value});
   }catch(error){
     if(error.name!=='AbortError')$('feedback').textContent=t('공유창을 열 수 없어요. 문구를 복사해 카카오톡에 붙여넣어 주세요.',"The share menu couldn’t open. Copy the text and paste it into a chat.");
   }
 };
+if(english){
+  $('startReading').onclick=exit;
+  function openStory(){
+    if(panel.open)return;
+    for(const chapter of stories){
+      const i=chapter.titles.findIndex(title=>storyKey(title)===location.hash);
+      if(i<0)continue;
+      history.replaceState(null,'',location.pathname+location.search);
+      show('shared',chapter.titles[i],chapter.lines[i],['startReading']);
+      return;
+    }
+  }
+  window.addEventListener('hashchange',openStory);
+  openStory();
+}
 $('copy').onclick=async()=>{
   try{
     await navigator.clipboard.writeText(message.value);

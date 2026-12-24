@@ -7,7 +7,7 @@ import {chapters as en} from './en/stories.js';
 
 const script=readFileSync(new URL('./locale.js',import.meta.url),'utf8');
 function visit(path,zone,language='ko-KR',saved,blocked=false){
-  let href='https://slim8020.github.io'+path;
+  let href='https://moon.noleunja.com'+path;
   for(let n=0;n<3;n++){
     const location={href,replace:value=>href=value};
     const localStorage=blocked?null:{getItem:()=>saved,setItem:(_,value)=>saved=value};
@@ -33,6 +33,7 @@ test('manual preferences, direct English links, disabled storage and invalid val
   assert.equal(visit('/','Asia/Seoul','ko','en')[0],'/en/');
   assert.equal(visit('/','Europe/Paris','fr','ko')[0],'/');
   assert.equal(visit('/en/','Asia/Seoul','ko','ko')[0],'/en/');
+  assert.equal(visit('/ko/','Asia/Tokyo','en','en')[0],'/ko/');
   assert.equal(visit('/?lang=ko','Asia/Tokyo','en',undefined,true)[0],'/?lang=ko');
   assert.equal(visit('/?lang=en','Asia/Seoul','ko',undefined,true)[0],'/en/');
   assert.equal(visit('/?lang=unknown','America/Los_Angeles','ko','xx')[0],'/en/');

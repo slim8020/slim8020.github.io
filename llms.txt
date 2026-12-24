@@ -1,0 +1,13 @@
+# 월하관상 · Wolha
+
+> Free Korean face reading for entertainment. The browser measures a photo on the device and selects from 54 original stories across six themes. Wolha does not predict personality or future events.
+
+## 서비스 / Service
+
+- [한국어 관상 테스트](https://moon.noleunja.com/ko/): 정면 사진으로 보는 여섯 주제의 창작 풀이
+- [Korean face reading in English](https://moon.noleunja.com/en/): Try gwansang, see a worked example and learn how photos are processed.
+
+## 근거와 한계 / Sources and limitations
+
+- [한국어 참고 문헌과 측정 기준](https://moon.noleunja.com/references.md)
+- [English sources and measurement guide](https://moon.noleunja.com/en/references.md)

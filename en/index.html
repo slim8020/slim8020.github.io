@@ -2,27 +2,81 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/locale.js?v=1"></script>
-<link rel="canonical" href="https://slim8020.github.io/en/">
-<link rel="alternate" hreflang="ko" href="https://slim8020.github.io/">
-<link rel="alternate" hreflang="en" href="https://slim8020.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://slim8020.github.io/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#091427">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Explore a playful Korean face reading with one photo. Your photo stays on your device.">
-<title>Wolha · Korean Face Reading</title>
+<title>Korean Face Reading (Gwansang) from a Photo | Wolha</title>
+<meta name="description" content="Try a free Korean face reading with a selfie. Explore six themes inspired by gwansang and see how the reading works. Wolha processes your photo on your device.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-1699435265696975">
+<link rel="canonical" href="https://moon.noleunja.com/en/">
+<link rel="alternate" hreflang="ko" href="https://moon.noleunja.com/ko/">
+<link rel="alternate" hreflang="en" href="https://moon.noleunja.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://moon.noleunja.com/">
+<meta property="og:site_name" content="Wolha">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Wolha · What story does your face tell?">
-<meta property="og:description" content="Explore six features in a playful reading inspired by Korean tradition.">
-<meta property="og:url" content="https://slim8020.github.io/en/">
-<meta property="og:image" content="https://slim8020.github.io/moonlit.jpg">
-<meta property="og:image:alt" content="A portrait under a golden full moon">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Korean Face Reading (Gwansang) from a Photo | Wolha">
+<meta property="og:description" content="Try a free Korean face reading with a selfie. Explore six themes inspired by gwansang and see how the reading works. Wolha processes your photo on your device.">
+<meta property="og:url" content="https://moon.noleunja.com/en/">
+<meta property="og:image" content="https://moon.noleunja.com/moonlit.jpg">
+<meta property="og:image:width" content="1586">
+<meta property="og:image:height" content="992">
+<meta property="og:image:alt" content="Portrait under a golden full moon">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://moon.noleunja.com/#website",
+      "url": "https://moon.noleunja.com/",
+      "name": "월하관상",
+      "alternateName": "Wolha",
+      "inLanguage": [
+        "ko",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://moon.noleunja.com/#app",
+      "name": "Wolha",
+      "alternateName": "월하관상",
+      "url": "https://moon.noleunja.com/en/",
+      "description": "Try a free Korean face reading with a selfie. Explore six themes inspired by gwansang and see how the reading works. Wolha processes your photo on your device.",
+      "image": "https://moon.noleunja.com/moonlit.jpg",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "ko",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://moon.noleunja.com/en/#page",
+      "url": "https://moon.noleunja.com/en/",
+      "name": "Korean Face Reading (Gwansang) from a Photo | Wolha",
+      "description": "Try a free Korean face reading with a selfie. Explore six themes inspired by gwansang and see how the reading works. Wolha processes your photo on your device.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://moon.noleunja.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://moon.noleunja.com/#app"
+      }
+    }
+  ]
+}</script>
+<script src="/locale.js?v=2"></script>
 <link rel="icon" href="/moon.svg">
 <link rel="preload" href="/moonlit.jpg" as="image">
-<link rel="stylesheet" href="/style.css?v=5">
-<script type="module" src="/app.js?v=5"></script>
+<link rel="stylesheet" href="/style.css?v=6">
+<script type="module" src="/app.js?v=6"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,16 +85,17 @@
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.65 2.65 0 1 1 4.3 2.2C12.5 12 12 12.5 12 13.6M12 17v.15"/></symbol>
 <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-<symbol id="talk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5C5.95 2.5 1 6.3 1 11c0 3 2.03 5.63 5.13 7.13l-1.05 3.65c-.12.42.25.66.63.43l4.41-2.87c.61.08 1.24.13 1.88.13 6.06 0 11-3.79 11-8.47S18.06 2.5 12 2.5Z"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></symbol>
 </svg>
 <header>
-<a class="brand" href="./"><img src="/moon.svg" alt="" width="40" height="40">Wolha</a>
+<a class="brand" href="/en/"><img src="/moon.svg" alt="" width="40" height="40">Wolha</a>
 <div class="tools">
-<a class="language" href="/?lang=ko" lang="ko" hreflang="ko" aria-label="한국어로 전환">한국어</a>
+<a class="language" href="/ko/" lang="ko" hreflang="ko" aria-label="한국어로 전환">한국어</a>
 <button class="help" id="guide"><svg><use href="#help"/></svg>Guide</button>
-<button class="talk" id="shareSite" aria-label="Share Wolha" title="Share Wolha"><svg aria-hidden="true"><use href="#talk"/></svg></button>
+<button class="talk" id="shareSite" aria-label="Copy link" title="Copy link"><svg aria-hidden="true"><use href="#link"/></svg></button>
 </div>
 </header>
+<div role="status" id="notice"></div>
 <main>
 <div class="sky" aria-hidden="true"></div>
 <section class="intro">
@@ -54,6 +109,31 @@
 <p class="privacy"><svg><use href="#lock"/></svg>Your photo stays on this device and isn’t saved.</p>
 </section>
 </main>
+<section class="about" id="about">
+<div><h2>How does Korean face reading work?</h2>
+<p>In the Korean tradition of <em>gwansang</em>, different parts of the face carry symbolic meanings. Wolha uses a browser-based AI model to locate facial features. Two measurements per theme select one of nine stories, for a total of 54 original stories.</p>
+<dl>
+<dt>Which features does Wolha read?</dt>
+<dd>The face and jawline inspire the overall reading, brows suggest connections, and eyes relate to home. The nose represents prosperity, the forehead and brow gap suggest opportunities, and the mouth stands for communication.</dd>
+<dt>Why might a reading change?</dt>
+<dd>A close camera or a smile can change the proportions in a photo. Wolha compares the original with a mirrored view and skips unreliable measurements. For the clearest reading, face the camera at arm’s length with a relaxed expression.</dd>
+<dt>What happens to my photo?</dt>
+<dd>Wolha downloads the model and processes your photo in your browser. It does not upload or save the photo or facial coordinates. A reading link opens only the featured story.</dd>
+<dt>Can a photo predict my future?</dt>
+<dd>No. The readings are for entertainment. Wolha uses traditional symbols as writing prompts. The measurements cannot tell you what you will earn or whom you will meet.</dd>
+</dl></div>
+<div><h3>A reading in practice</h3>
+<p>The Palace of Siblings is traditionally associated with eyebrows. If the brow spans 1.5 times the eye width and its arch rises 14% of that span, Wolha selects <em>A Link Restored</em>.</p>
+<blockquote>An old link falls back into place. Revisiting the spot in a favorite photo could give you a reason to reach out again.</blockquote>
+<h3>Sources and method</h3>
+<ul>
+<li><a href="https://encykorea.aks.ac.kr/Article/E0004873">Encyclopedia of Korean Culture · Gwansang</a></li>
+<li><a href="https://zh.wikisource.org/zh/欽定古今圖書集成/博物彙編/藝術典/第631卷">Gujin Tushu Jicheng · The Twelve Palaces</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/37543968/">Camera distance and facial distortion</a></li>
+<li><a href="https://github.com/slim8020/slim8020.github.io/blob/gh-pages/en/references.md">See all 12 measurement rules and sources</a></li>
+</ul></div>
+</section>
+<footer><a href="/ko/" lang="ko" hreflang="ko">한국어</a><a href="/en/" lang="en" hreflang="en">English</a></footer>
 <noscript>Enable JavaScript to get your reading.</noscript>
 <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" hidden>
 <dialog id="panel" aria-labelledby="title">
@@ -79,6 +159,7 @@
 </div>
 <div id="busy" hidden></div>
 <div id="controls">
+<button class="gold" id="startReading" hidden>Get your own reading</button>
 <button class="gold" id="shoot" hidden><svg><use href="#cam"/></svg>Take photo</button>
 <button class="gold" id="read" hidden>Get my reading</button>
 <button class="outline" id="again" hidden>Retake photo</button>
@@ -89,7 +170,7 @@
 <div id="story"></div>
 <p class="note">These stories are for entertainment only.<br>They don’t predict your personality or future.</p>
 <a class="sources" href="https://github.com/slim8020/slim8020.github.io/blob/gh-pages/en/references.md" target="_blank" rel="noopener noreferrer">Sources and measurement guide ↗</a>
-<button class="talk" id="shareResult"><svg aria-hidden="true"><use href="#talk"/></svg>Share my reading</button>
+<button class="talk" id="shareResult"><svg aria-hidden="true"><use href="#link"/></svg>Copy reading link</button>
 <button class="outline" id="reset">Start over</button>
 </section>
 </div>
@@ -97,11 +178,11 @@
 <dialog id="sharePanel" aria-labelledby="shareTitle">
 <div class="wrap">
 <button class="close" id="shareClose" aria-label="Close sharing"><svg><use href="#cross"/></svg></button>
-<h2 id="shareTitle">Share Wolha</h2>
+<h2 id="shareTitle">Copy link</h2>
 <p id="shareInfo"></p>
-<textarea id="message" aria-label="Message to share" readonly rows="6"></textarea>
-<button class="talk" id="send"><svg aria-hidden="true"><use href="#talk"/></svg>Open share menu</button>
-<button class="outline" id="copy">Copy message</button>
+<textarea id="message" spellcheck="false" aria-label="Link to share" readonly rows="2"></textarea>
+<button class="talk" id="send"><svg aria-hidden="true"><use href="#link"/></svg>Share link</button>
+<button class="outline" id="copy">Copy link</button>
 <p id="feedback" role="status"></p>
 </div>
 </dialog>
