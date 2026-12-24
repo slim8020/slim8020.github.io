@@ -146,6 +146,23 @@ function element(tag,text){
   return node;
 }
 function render({title,hint,items,count}){
+  // A new tab receives only titles from the public catalogue. No image or landmarks.
+  const titles=items.filter(item=>!item.reason).map(item=>item.title);
+  $('fullReading').onclick=()=>{
+    let next;
+    try{
+      next=window.open('','_blank');
+      if(!next)throw Error();
+      next.opener=null;
+      next.sessionStorage.setItem('wolha.preview',JSON.stringify({english,titles}));
+      next.location.replace('/wolha-reading/');
+    }catch{
+      next?.close();
+      for(const row of $('story').querySelectorAll('[data-reading]'))row.hidden=false;
+      $('extras').hidden=true;
+    }
+  };
+  $('extras').hidden=false;
   $('count').textContent=english
     ? 'In focus · '+items[0].name+' | '+count+' of 6 areas read'
     : '대표 풀이 · '+items[0].name+'  |  '+count+'개 부위 풀이'+(count<6?' · '+(6-count)+'개 보류':'');
@@ -158,7 +175,12 @@ function render({title,hint,items,count}){
       return article;
     }
     article.append(element('strong',metrics.map(m=>m.word).join(' · ')));
-    if(body!==hint)article.append(element('p',body));
+    if(body!==hint){
+      const line=element('p',body);
+      line.dataset.reading='';
+      line.hidden=true;
+      article.append(line);
+    }
     const details=document.createElement('details');
     details.append(element('summary',t('사진에서 잰 비율과 문헌 근거',"Measurements and sources")));
     const dl=document.createElement('dl');
