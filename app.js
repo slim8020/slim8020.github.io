@@ -192,7 +192,7 @@ $('read').onclick=async()=>{
 };
 
 const sharePanel=$('sharePanel'), message=$('message');
-const siteUrl='https://slim8020.github.io/index.html';
+const siteUrl='https://slim8020.github.io/';
 function prepareShare(result){
   // Share only the two public story strings. Never attach a photo or measurements.
   const caption=result
