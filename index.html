@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091427">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="정면 사진 한 장으로 얼굴형과 눈, 코, 입에 담긴 이야기를 만나 보세요. 사진은 기기 안에서만 분석합니다.">
+<title>월하관상 · 달빛 아래 펼쳐지는 나의 관상</title>
+<link rel="icon" href="moon.svg">
+<link rel="preload" href="moonlit.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cam" viewBox="0 0 24 24"><path d="M3.5 6.5h3L8.4 4h7.2l1.9 2.5h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.25"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><circle cx="8.4" cy="8.5" r="1.8"/><path d="m3 18 4.7-4.5 3.5 3.1 5.5-6 4.6 4.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.65 2.65 0 1 1 4.3 2.2C12.5 12 12 12.5 12 13.6M12 17v.15"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header>
+<a class="brand" href="./"><img src="moon.svg" alt="" width="40" height="40">월하관상</a>
+<button class="help" id="guide"><svg><use href="#help"/></svg>이용 안내</button>
+</header>
+<main>
+<div class="sky" aria-hidden="true"></div>
+<section class="intro">
+<div class="kicker">月 下 觀 相</div>
+<h1>얼굴에 담긴<br><span>나의 관상은?</span></h1>
+<p class="lead">사진 한 장으로 얼굴형과 눈, 코, 입에 담긴<br>나만의 운세를 읽어보세요.</p>
+<div class="actions">
+<button class="gold" id="open"><svg><use href="#cam"/></svg>카메라로 시작하기</button>
+<button class="outline" id="choose"><svg><use href="#pic"/></svg>사진 불러오기</button>
+</div>
+<p class="privacy"><svg><use href="#lock"/></svg>사진은 기기에서만 분석하고 저장하지 않아요.</p>
+</section>
+</main>
+<noscript>관상 풀이를 보려면 자바스크립트를 허용해 주세요.</noscript>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" hidden>
+<dialog id="panel" aria-labelledby="title">
+<div class="wrap">
+<button class="close" aria-label="닫기" id="close"><svg><use href="#cross"/></svg></button>
+<img class="mini" src="moon.svg" width="37" height="37" alt="">
+<h2 id="title" tabindex="-1"></h2>
+<p id="hint" role="status"></p>
+<section id="tips" hidden>
+<h3>어떻게 찍으면 좋을까요?</h3>
+<p>밝은 곳에서 카메라를 눈높이에 두고 정면을 바라봐 주세요. 모자와 선글라스를 벗고 얼굴 전체가 나오게 찍으면 좋아요. 한 사람만 나온 본인 사진을 사용해 주세요.</p>
+<h3>사진은 어디로 가나요?</h3>
+<p>브라우저에서 얼굴의 기준점을 찾아 비율을 계산해요. 분석 도구는 인터넷에서 불러오지만 사진이나 얼굴 좌표는 전송하거나 저장하지 않아요. 촬영 직후 카메라가 꺼져요.</p>
+<h3>풀이를 어떻게 읽을까요?</h3>
+<p>얼굴 비율에 전통 관상의 상징을 더해 만든 재미용 이야기예요. 표정과 각도에 따라 결과가 달라질 수 있고, 실제 성격이나 미래를 판단할 과학적 근거는 없어요.</p>
+<button class="gold" id="ok">확인</button>
+</section>
+<div id="frame" hidden>
+<video muted playsinline autoplay hidden></video>
+<div class="oval" hidden></div>
+<canvas hidden></canvas>
+</div>
+<div id="busy" hidden></div>
+<div id="controls">
+<button class="gold" id="shoot" hidden><svg><use href="#cam"/></svg>촬영하기</button>
+<button class="gold" id="read" hidden>관상 보기</button>
+<button class="outline" id="again" hidden>다시 찍기</button>
+<button class="outline" id="other" hidden>다른 사진 선택</button>
+</div>
+<section id="result" hidden>
+<div id="story"></div>
+<p class="note">전통 관상의 상징을 빌린 재미용 풀이예요.<br>실제 성격이나 미래를 예측하지 않아요.</p>
+<button class="gold" id="reset">다시 보기</button>
+</section>
+</div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,161 @@
+import {interpret} from './reading.js';
+
+const $=id=>document.getElementById(id);
+const panel=$('panel'), video=document.querySelector('video'), oval=document.querySelector('.oval');
+const canvas=document.querySelector('canvas'), file=$('file');
+let session=0, loading, stream, mode;
+const cdn='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304';
+async function loadModel(){
+  const {FilesetResolver,FaceLandmarker}=await import(cdn+'/vision_bundle.mjs');
+  const vision=await FilesetResolver.forVisionTasks(cdn+'/wasm');
+  return FaceLandmarker.createFromOptions(vision,{
+    baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},
+    runningMode:'IMAGE',numFaces:2,minFaceDetectionConfidence:.55
+  });
+}
+
+function stop(){
+  stream?.getTracks().forEach(t=>t.stop());
+  stream=null;
+  video.srcObject=null;
+}
+function clearPhoto(){
+  canvas.width=canvas.height=0;
+  file.value='';
+}
+function clean(){
+  ++session;
+  stop();
+  clearPhoto();
+  $('story').replaceChildren();
+}
+function show(state,title,hint='',actions=[]){
+  mode=state;
+  $('title').textContent=title;
+  $('hint').textContent=hint;
+  $('frame').hidden=!['camera','check','analyze'].includes(state);
+  video.hidden=oval.hidden=state!=='camera';
+  canvas.hidden=!['check','analyze'].includes(state);
+  $('tips').hidden=state!=='tips';
+  $('result').hidden=state!=='result';
+  $('busy').hidden=!['waiting','analyze'].includes(state);
+  for(const b of $('controls').children)b.hidden=!actions.includes(b.id);
+  if(!panel.open)panel.showModal();
+  panel.scrollTop=0;
+  $('title').focus({preventScroll:true});
+}
+function failure(message){
+  stop();
+  clearPhoto();
+  show('error','다시 시도해 주세요',message,['again','other']);
+}
+function exit(){
+  clean();
+  panel.close();
+}
+$('guide').onclick=()=>show('tips','이용 안내');
+$('close').onclick=$('ok').onclick=$('reset').onclick=exit;
+panel.oncancel=e=>{e.preventDefault();exit()};
+panel.onclick=e=>{if(e.target===panel)exit()};
+window.addEventListener('pagehide',exit);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && (mode==='camera'||stream||mode==='waiting') && panel.open)exit();
+});
+
+async function openCamera(){
+  clean();
+  const current=session;
+  if(!navigator.mediaDevices?.getUserMedia)return failure('이 브라우저에서는 카메라를 열 수 없어요. 기본 브라우저로 열거나 사진을 선택해 주세요.');
+  show('waiting','카메라 연결 중','브라우저에서 카메라 사용을 허용해 주세요.',['other']);
+  try{
+    const next=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}}});
+    if(session!==current){next.getTracks().forEach(t=>t.stop());return}
+    stream=next;
+    stream.getVideoTracks()[0].onended=()=>{if(current===session)failure('카메라 연결이 끊어졌어요. 다시 연결하거나 사진을 선택해 주세요.')};
+    video.srcObject=stream;
+    $('shoot').disabled=true;
+    show('camera','얼굴을 맞춰 주세요','타원 안에 얼굴을 두고 정면을 바라봐 주세요.',['shoot','other']);
+    await video.play();
+    if(current===session)$('shoot').disabled=false;
+  }catch(e){
+    if(session!==current)return;
+    const errors={
+      NotAllowedError:'카메라 접근이 차단됐어요. 주소창의 사이트 설정에서 카메라를 허용하거나 사진을 선택해 주세요.',
+      NotFoundError:'연결된 카메라가 없어요. 카메라를 연결하거나 사진을 선택해 주세요.',
+      NotReadableError:'다른 앱이 카메라를 사용 중일 수 있어요. 그 앱을 닫거나 사진을 선택해 주세요.'
+    };
+    failure(errors[e.name]||'카메라를 켤 수 없어요. 다른 브라우저로 열거나 사진을 선택해 주세요.');
+  }
+}
+$('open').onclick=$('again').onclick=openCamera;
+function preview(source,w,h,mirror){
+  if(!w||!h)throw Error();
+  let sw=w,sh=h;
+  if(mirror){
+    const ratio=video.clientWidth/video.clientHeight;
+    sw=Math.min(w,h*ratio);
+    sh=Math.min(h,w/ratio);
+  }
+  const scale=Math.min(1,1280/Math.max(sw,sh));
+  canvas.width=Math.round(sw*scale);
+  canvas.height=Math.round(sh*scale);
+  const ctx=canvas.getContext('2d');
+  if(mirror){ctx.translate(canvas.width,0);ctx.scale(-1,1)}
+  ctx.drawImage(source,(w-sw)/2,(h-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
+  stop();
+  show('check','이 사진으로 볼까요?','눈, 코, 입과 턱선이 잘 보이는지 확인해 주세요.',['read','again','other']);
+}
+$('shoot').onclick=()=>{
+  try{preview(video,video.videoWidth,video.videoHeight,true)}
+  catch{failure('사진을 찍지 못했어요. 다시 시도해 주세요.')}
+};
+$('choose').onclick=$('other').onclick=()=>{
+  if(mode==='waiting'||mode==='camera')exit();
+  file.click();
+};
+file.onchange=async()=>{
+  const photo=file.files[0];
+  if(!photo)return;
+  clean();
+  const current=session;
+  if(photo.size>25*1024*1024)return failure('25MB 이하의 사진을 선택해 주세요.');
+  show('loading','사진을 여는 중');
+  const url=URL.createObjectURL(photo);
+  try{
+    const img=new Image();
+    img.src=url;
+    await img.decode();
+    if(current===session)preview(img,img.naturalWidth,img.naturalHeight,false);
+  }catch{
+    if(current===session)failure('이 사진을 열 수 없어요. JPG, PNG 또는 WebP 사진을 선택해 주세요.');
+  }finally{URL.revokeObjectURL(url)}
+};
+function render({title,hint,items}){
+  const rows=items.map(([name,detail,body])=>{
+    const article=document.createElement('article'), h=document.createElement('h3'), meta=document.createElement('small'), p=document.createElement('p');
+    meta.textContent=detail;
+    h.append(name,meta);
+    p.textContent=body;
+    article.append(h,p);
+    return article;
+  });
+  $('story').replaceChildren(...rows);
+  show('result',title,hint);
+}
+$('read').onclick=async()=>{
+  const current=session;
+  show('analyze','관상을 읽고 있어요','처음에는 분석 도구를 불러오는 데 시간이 걸릴 수 있어요.');
+  let timer;
+  try{
+    loading??=loadModel().catch(e=>{loading=null;throw e});
+    const model=await Promise.race([loading,new Promise((_,reject)=>{timer=setTimeout(reject,40000)})]);
+    if(current!==session)return;
+    const faces=model.detect(canvas).faceLandmarks;
+    const reading=interpret(faces,canvas.width,canvas.height);
+    clearPhoto();
+    if(reading.error)failure(reading.error);
+    else render(reading);
+  }catch{
+    if(current===session)show('check','분석을 완료하지 못했어요','인터넷 연결을 확인하고 다시 시도해 주세요. 계속 실패하면 최신 Chrome이나 Safari로 열어 주세요.',['read','again','other']);
+  }finally{clearTimeout(timer)}
+};
