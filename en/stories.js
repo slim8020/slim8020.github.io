@@ -3,7 +3,6 @@ export const chapters=[
   {
     "name": "Overall fortune",
     "area": "Face and jaw",
-    "source": "Encyclopedia of Korean Culture, “Gwansang” · The Five Mountains",
     "titles": [
       "Good fortune in group decisions",
       "Small successes lead to more work",
@@ -15,7 +14,6 @@ export const chapters=[
       "One achievement leads to another",
       "A bigger role after a long effort"
     ],
-    "tradition": "Traditional readers looked at the forehead, chin, cheekbones and nose together. This reading uses the outline of the face and jaw.",
     "axes": [
       [
         "Face height ÷ face width",
@@ -90,7 +88,6 @@ export const chapters=[
   {
     "name": "Connections",
     "area": "Eyebrows",
-    "source": "Gujin Tushu Jicheng, Arts, vol. 631 · Siblings",
     "titles": [
       "A familiar face becomes a friend",
       "A close friendship begins in private",
@@ -102,7 +99,6 @@ export const chapters=[
       "A friend who feels like family",
       "Good fortune through people you know"
     ],
-    "tradition": "Traditional readings linked the eyebrows to siblings. This story also includes close friends and coworkers.",
     "axes": [
       [
         "Brow span ÷ eye width",
@@ -177,7 +173,6 @@ export const chapters=[
   {
     "name": "Home and surroundings",
     "area": "Eyes",
-    "source": "Gujin Tushu Jicheng, Arts, vol. 631 · Fields and Houses",
     "titles": [
       "New comfort in familiar places",
       "A place to learn at home",
@@ -189,7 +184,6 @@ export const chapters=[
       "A chance to learn close to home",
       "Finding a space that suits you"
     ],
-    "tradition": "One traditional text connects the eyes with land and houses. Here the stories are about life at home and nearby.",
     "axes": [
       [
         "Inner eye gap ÷ mean eye width",
@@ -264,7 +258,6 @@ export const chapters=[
   {
     "name": "Prosperity",
     "area": "Nose",
-    "source": "Gujin Tushu Jicheng, Arts, vol. 631 · Wealth",
     "titles": [
       "Savings grow from steady work",
       "Regular income brings breathing room",
@@ -276,7 +269,6 @@ export const chapters=[
       "A partnership earns more",
       "One piece of work earns more than once"
     ],
-    "tradition": "The nose was traditionally linked with wealth. A photo cannot tell us your income or savings.",
     "axes": [
       [
         "Nose width ÷ inner eye gap",
@@ -351,7 +343,6 @@ export const chapters=[
   {
     "name": "Work and opportunity",
     "area": "Forehead and brows",
-    "source": "Gujin Tushu Jicheng, Arts, vol. 631 · Career and Life",
     "titles": [
       "Finding a problem others missed",
       "A skill becomes your specialty",
@@ -363,7 +354,6 @@ export const chapters=[
       "Recognition for bringing teams together",
       "Several offers arrive together"
     ],
-    "tradition": "Traditional readers associated the center of the forehead with work and the space between the brows with life in general.",
     "axes": [
       [
         "Upper forehead width ÷ face width",
@@ -438,7 +428,6 @@ export const chapters=[
   {
     "name": "Communication",
     "area": "Mouth and lips",
-    "source": "Shenxiang Quanbian, opening volume · The Five Offices",
     "titles": [
       "One question clears up confusion",
       "A written message helps a friendship",
@@ -450,7 +439,6 @@ export const chapters=[
       "Getting a group to take part",
       "Winning people over with words"
     ],
-    "tradition": "Traditional readers considered the outline of the mouth and the thickness of the lips. Here they inspire stories about conversation.",
     "axes": [
       [
         "Mouth width ÷ nose width",

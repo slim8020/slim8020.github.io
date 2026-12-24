@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {chapters as ko} from '../stories.js?v=8';
-import {chapters as en} from '../en/stories.js?v=8';
+import {chapters as ko} from '../stories.js?v=9';
+import {chapters as en} from '../en/stories.js?v=9';
 import {display} from './detail.js';
 
 function mockDocument(){
@@ -27,13 +27,14 @@ function check(english,chapters,positions,legacy=false){
   assert.doesNotMatch(JSON.stringify(articles),/undefined|월하관상|Wolha/);
   for(const [k,[group,i]] of positions.entries()){
     const c=chapters[group];
-    const [,title,feature,body,example,warning,sources]=articles[k].children;
+    const [,title,feature,body,example,warning,up]=articles[k].children;
     assert.equal(title.textContent,c.titles[i]);
     assert.equal(feature.textContent,c.features[0][Math.floor(i/3)]+' '+c.features[1][i%3]);
     assert.equal(body.textContent,c.lines[i]);
     assert.equal(example.textContent,c.examples[i]);
     assert.equal(warning.children[1].textContent,c.cautions[i]);
-    assert.equal(sources.tag,'details');
+    assert.equal(up.href,'#top');
+    assert.ok(!articles[k].children.some(el=>el.tag==='details'));
     assert.equal(overview.children[2].children[k].href,'#'+articles[k].id);
   }
   return overview.children[1].textContent;

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {interpret,bands} from './reading.js';
-import {chapters} from './stories.js?v=8';
+import {chapters} from './stories.js?v=9';
 
 // Synthetic frontal geometry. Only points read by the implementation need placement.
 function fixture(ratios=bands.map(([l,h])=>(l+h)/2)){

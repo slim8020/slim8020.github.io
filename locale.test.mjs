@@ -38,10 +38,11 @@ test('manual preferences, direct English links, disabled storage and invalid val
   assert.equal(visit('/?lang=en','Asia/Seoul','ko',undefined,true)[0],'/en/');
   assert.equal(visit('/?lang=unknown','America/Los_Angeles','ko','xx')[0],'/en/');
 });
-test('all English titles, readings, measurement labels and references are present',()=>{
+test('English and Korean stories have matching fields and omit source notes',()=>{
   assert.equal(en.length,ko.length);
   for(const [i,unit] of en.entries()){
     assert.deepEqual(Object.keys(unit).sort(),Object.keys(ko[i]).sort());
+    assert.ok(!('source' in unit || 'tradition' in unit));
     assert.equal(unit.axes.length,2);
     unit.axes.forEach(axis=>assert.equal(axis.length,4));
     assert.equal(unit.titles.length,9);

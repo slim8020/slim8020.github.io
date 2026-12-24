@@ -1,5 +1,5 @@
-import {chapters as ko} from '../stories.js?v=8';
-import {chapters as en} from '../en/stories.js?v=8';
+import {chapters as ko} from '../stories.js?v=9';
+import {chapters as en} from '../en/stories.js?v=9';
 import {combine} from './summary.js?v=8';
 
 function readOnce(){
@@ -50,15 +50,13 @@ export function display(data){
     const feature=first[Math.floor(index/3)]+' '+second[index%3];
     const caution=node('div',null,'caution');
     caution.append(node('h3',t('조심할 점','What to watch for')),node('p',chapter.cautions[index]));
-    const ref=node('details');
-    ref.append(node('summary',t('옛 관상에서 본 부위와 출처','Traditional meaning and source')),node('p',chapter.tradition),node('small',chapter.source));
     const up=node('a',t('종합 풀이로 ↑','Back to overview ↑'),'up');
     up.href='#top';
-    section.append(node('small',chapter.name+' · '+chapter.area),node('h2',title),node('p',feature,'feature'),
-      node('p',chapter.lines[index]),node('p',chapter.examples[index]),caution,ref,up);
+    section.append(node('small',chapter.name),node('h2',title),node('p',feature,'feature'),
+      node('p',chapter.lines[index]),node('p',chapter.examples[index]),caution,up);
     holder.append(section);
   });
-  document.getElementById('note').textContent=t('이 탭을 닫으면 원래 화면에서 측정값을 확인하거나 대표 풀이를 공유할 수 있어요.','Close this tab to see the measurements or share your story.');
+  document.getElementById('note').textContent=t('이 탭을 닫으면 원래 화면에서 대표 풀이를 공유할 수 있어요.','Close this tab to share your story.');
   const home=document.getElementById('home');
   home.textContent=t('처음으로','Home');
   home.href=english?'/en/':'/ko/';

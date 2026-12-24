@@ -1,6 +1,6 @@
-import {interpret} from './reading.js?v=8';
+import {interpret} from './reading.js?v=9';
 import {english,t} from './language.js';
-import {chapters as stories} from './en/stories.js?v=8';
+import {chapters as stories} from './en/stories.js?v=9';
 
 for(const link of document.querySelectorAll('a[hreflang]')){
   link.addEventListener('click',()=>{
@@ -166,15 +166,14 @@ function render({title,hint,items,count}){
   $('count').textContent=english
     ? 'In focus · '+items[0].name+' | '+count+' of 6 areas read'
     : '대표 풀이 · '+items[0].name+'  |  '+count+'개 부위 풀이'+(count<6?' · '+(6-count)+'개 보류':'');
-  const rows=items.map(({name,area,reason,metrics,body,source,tradition,example,caution})=>{
+  const rows=items.map(({name,reason,title:heading,body,example,caution})=>{
     const article=document.createElement('article'), h=element('h3',name);
-    h.append(element('small',area));
     article.append(h);
     if(reason){
       article.append(element('p',t('풀이 보류 · ',"Skipped · ")+reason));
       return article;
     }
-    article.append(element('strong',metrics.map(m=>m.word).join(' · ')));
+    article.append(element('strong',heading));
     for(const text of [body!==hint?body:'',example,t('조심할 점 · ','What to watch for · ')+caution]){
       if(!text)continue;
       const line=element('p',text);
@@ -182,14 +181,6 @@ function render({title,hint,items,count}){
       line.hidden=true;
       article.append(line);
     }
-    const details=document.createElement('details');
-    details.append(element('summary',t('사진에서 잰 비율과 문헌 근거',"Measurements and sources")));
-    const dl=document.createElement('dl');
-    for(const {label,value} of metrics)dl.append(element('dt',label),element('dd',value));
-    details.append(dl);
-    if(metrics.some(m=>m.border))details.append(element('p',t('구간 경계에 가까운 값이 있어 촬영 각도에 따라 풀이가 달라질 수 있어요.',"A measurement falls near a cutoff. A different camera angle could change this reading.")));
-    details.append(element('p',tradition),element('cite',source));
-    article.append(details);
     return article;
   });
   $('story').replaceChildren(...rows);
@@ -255,7 +246,7 @@ function prepareShare(result){
   message.value=caption+'\n'+siteUrl;
   $('feedback').textContent='';
   $('send').hidden=typeof navigator.share!=='function';
-  $('shareInfo').textContent=(result?'얼굴 사진과 측정값은 공유되지 않아요. ':'')+
+  $('shareInfo').textContent=(result?'얼굴 사진과 얼굴 정보는 공유되지 않아요. ':'')+
     ($('send').hidden?'아래 문구를 복사해 카카오톡 대화방에 붙여넣어 주세요.':'공유창에서 카카오톡을 선택하거나 아래 문구를 복사해 주세요.');
   sharePanel.showModal();
   sharePanel.scrollTop=0;
