@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chapters as ko} from '../stories.js?v=9';
 import {chapters as en} from '../en/stories.js?v=9';
+import {chapters as es} from '../es/stories.js?v=11';
 import {display} from './detail.js';
 
 function mockDocument(){
@@ -19,7 +20,7 @@ function check(english,chapters,positions,legacy=false){
   const titles=positions.map(([group,i])=>chapters[group][legacy?'legacyTitles':'titles'][i]);
   const doc=globalThis.document=mockDocument();
   globalThis.location={hostname:'moon.noleunja.com'};
-  display({english,titles});
+  display({english,spanish:chapters===es,titles});
   assert.equal(doc.head.children.length,1);
   assert.match(doc.head.children[0].src,/adsbygoogle/);
   const [, ...sections]=doc.getElementById('chapters').children;
@@ -73,4 +74,13 @@ test('direct access and invalid selections do not trigger ads',()=>{
   globalThis.document=mockDocument();
   for(const titles of [[],[ko[0].titles[0],ko[0].titles[1],ko[1].titles[2]],['x','y','z']])display({english:false,titles});
   assert.equal(document.head.children.length,0);
+});
+
+test('Spanish readings keep all 54 stories, summaries and home links in Spanish',()=>{
+  for(let i=0;i<9;i++){
+    const summary=check(false,es,es.map((_,group)=>[group,i]));
+    assert.ok(summary.startsWith(es[0].lines[i]));
+    assert.equal(document.documentElement.lang,'es');
+    assert.equal(document.getElementById('home').href,'/es/');
+  }
 });

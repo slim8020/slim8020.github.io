@@ -14,7 +14,7 @@ function visit(path,zone,language='ko-KR',saved,blocked=false){
     const data={URL,location,localStorage,navigator:{language},
       history:{replaceState:(_,__,value)=>{href=value;location.href=value}},
       Intl:{DateTimeFormat:()=>({resolvedOptions:()=>({timeZone:zone})})},
-      document:{documentElement:{lang:new URL(href).pathname.startsWith('/en/')?'en':'ko'}}};
+      document:{documentElement:{lang:new URL(href).pathname.match(/^\/(en|es)\//)?.[1] || 'ko'}}};
     vm.runInNewContext(script,data);
     if(href===location.href)return [new URL(href).pathname+new URL(href).search,saved];
   }
@@ -50,4 +50,11 @@ test('English and Korean stories have matching fields and omit source notes',()=
     assert.doesNotMatch(JSON.stringify(unit),/[가-힣]/);
   }
   for(const k of ['titles','lines'])assert.equal(new Set(en.flatMap(c=>c[k])).size,54);
+});
+
+test('Spanish language preference and stable links',()=>{
+  assert.equal(visit('/','America/Mexico_City','es-MX')[0],'/es/');
+  assert.equal(visit('/es/','Asia/Seoul','ko','ko')[0],'/es/');
+  assert.equal(visit('/en/','Europe/Madrid','es','es')[0],'/en/');
+  assert.deepEqual(visit('/?lang=es','Asia/Seoul'),['/es/','es']);
 });

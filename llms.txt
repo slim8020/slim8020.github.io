@@ -6,3 +6,4 @@
 
 - [한국어 관상 테스트](https://moon.noleunja.com/ko/): 정면 사진으로 보는 여섯 주제의 창작 풀이
 - [Korean face reading in English](https://moon.noleunja.com/en/): Try gwansang, explore a featured story and open the full reading.
+- [Lectura facial coreana en español](https://moon.noleunja.com/es/): Descubre el gwansang con una foto y explora seis temas.

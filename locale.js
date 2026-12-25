@@ -1,8 +1,8 @@
 // Run before the first paint. Only an explicit choice is persisted.
 (function () {
-  const en = document.documentElement.lang === 'en';
+  const current = document.documentElement.lang;
   const url = new URL(location.href);
-  const valid = value => value === 'ko' || value === 'en';
+  const valid = value => value === 'ko' || value === 'en' || value === 'es';
   const request = url.searchParams.get('lang');
   const key = 'wolha.language';
   let saved;
@@ -12,20 +12,21 @@
   } catch { /* Private browsing may disable storage. */ }
 
   function regionalDefault() {
+    const language = navigator.languages?.[0] || navigator.language || '';
+    if (/^es(?:-|$)/i.test(language)) return 'es';
     let zone;
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
     if (zone && !/^(?:Etc\/)?(?:GMT|UTC)$/i.test(zone))
       return zone === 'Asia/Seoul' || zone === 'ROK' ? 'ko' : 'en';
-    return /^ko(?:-|$)/i.test(navigator.languages?.[0] || navigator.language || '') ? 'ko' : 'en';
+    return /^ko(?:-|$)/i.test(language) ? 'ko' : 'en';
   }
-  // Regional selection is only for the landing URL. Both permalink paths are stable.
-  const fixed = url.pathname.startsWith('/ko/') ? 'ko' : en ? 'en' : null;
+  const fixed = url.pathname.match(/^\/(ko|en|es)\//)?.[1];
   const target = valid(request) ? request : fixed || (valid(saved) ? saved : regionalDefault());
-  if ((target === 'en') !== en) {
-    url.pathname = target === 'en' ? '/en/' : '/';
-    if (target === 'en' || saved === target) url.searchParams.delete('lang');
+  if (target !== current) {
+    url.pathname = target === 'ko' ? '/' : '/' + target + '/';
+    if (target !== 'ko' || saved === target) url.searchParams.delete('lang');
     location.replace(url.href);
-  } else if (valid(request) && (en || saved === target)) {
+  } else if (valid(request) && (current !== 'ko' || saved === target)) {
     url.searchParams.delete('lang');
     history.replaceState(null, '', url.href);
   }

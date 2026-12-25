@@ -88,19 +88,19 @@ video{transform:scaleX(-1);object-fit:cover;aspect-ratio:1;width:min(100%,42svh)
 @media(max-width:540px){.wrap{padding:24px 20px}h2{font-size:23px}.mini{width:32px}}
 .language{display:inline-flex;align-items:center;justify-content:center;color:#fff1d8;text-decoration:none;font-size:15px;padding:8px 5px;text-shadow:0 1px 5px #071329}
 .language:hover{text-decoration:underline;text-underline-offset:4px}
-html[lang=en]{--serif:Georgia,"Times New Roman",serif}
-html[lang=en] body{word-break:normal}
-html[lang=en] .brand{letter-spacing:.02em;font-size:30px}
-html[lang=en] h1{font-size:clamp(45px,min(4.65vw,8.3vh),94px);font-weight:500;letter-spacing:-.04em;line-height:1.08}
-html[lang=en] .kicker{font:600 13px/1.5 system-ui;letter-spacing:.2em}
-html[lang=en] .lead{max-width:clamp(300px,29vw,450px);letter-spacing:0;line-height:1.6}
-html[lang=en] :is(button,dialog p,h2,h3,.privacy){letter-spacing:0}
-html[lang=en] #story h3{display:block}
-html[lang=en] .privacy{max-width:435px;font-size:13px}
+html:is([lang=en],[lang=es]){--serif:Georgia,"Times New Roman",serif}
+html:is([lang=en],[lang=es]) body{word-break:normal}
+html:is([lang=en],[lang=es]) .brand{letter-spacing:.02em;font-size:30px}
+html:is([lang=en],[lang=es]) h1{font-size:clamp(45px,min(4.65vw,8.3vh),94px);font-weight:500;letter-spacing:-.04em;line-height:1.08}
+html:is([lang=en],[lang=es]) .kicker{font:600 13px/1.5 system-ui;letter-spacing:.2em}
+html:is([lang=en],[lang=es]) .lead{max-width:clamp(300px,29vw,450px);letter-spacing:0;line-height:1.6}
+html:is([lang=en],[lang=es]) :is(button,dialog p,h2,h3,.privacy){letter-spacing:0}
+html:is([lang=en],[lang=es]) #story h3{display:block}
+html:is([lang=en],[lang=es]) .privacy{max-width:435px;font-size:13px}
 @media(max-width:760px),(max-aspect-ratio:4/5){
-  html[lang=en] .brand{font-size:24px}
-  html[lang=en] h1{font-size:clamp(36px,10.4vw,54px)}
-  html[lang=en] .lead{margin:auto;max-width:350px}
+  html:is([lang=en],[lang=es]) .brand{font-size:24px}
+  html:is([lang=en],[lang=es]) h1{font-size:clamp(36px,10.4vw,54px)}
+  html:is([lang=en],[lang=es]) .lead{margin:auto;max-width:350px}
   .language{font-size:14px}
 }
 @media(max-width:480px){
@@ -108,15 +108,15 @@ html[lang=en] .privacy{max-width:435px;font-size:13px}
   header{width:92%}
   .help{padding:0;gap:0;justify-content:center;width:36px;height:36px;font-size:0}
   .help svg{width:20px;height:20px}
-  html[lang=en] .privacy{font-size:12px}
+  html:is([lang=en],[lang=es]) .privacy{font-size:12px}
 }
 @media(max-width:360px){
   .brand{font-size:17px;gap:3px}.brand img{width:26px}
   .language{padding-inline:2px;font-size:13px}
 }
-html[lang=en] .talk{background:#101e36;color:var(--gold);border:1px solid #f9d59588}
-html[lang=en] .talk:hover{background:#253857}
-html[lang=en] .talk svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+html:is([lang=en],[lang=es]) .talk{background:#101e36;color:var(--gold);border:1px solid #f9d59588}
+html:is([lang=en],[lang=es]) .talk:hover{background:#253857}
+html:is([lang=en],[lang=es]) .talk svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #notice:not(:empty){position:fixed;z-index:3;bottom:30px;left:50%;transform:translateX(-50%);color:#121b2d;background:var(--gold);padding:10px 20px;border-radius:30px;white-space:nowrap;font-weight:600}
 #result #notice:not(:empty){position:static;transform:none;display:block;margin-top:12px}
 .about{width:min(88%,1090px);margin:auto;padding:70px 0 45px;display:grid;grid-template-columns:1.2fr 1fr;gap:8%;line-height:1.85;color:#d0d8e7}
@@ -128,10 +128,21 @@ footer{padding:24px 0 38px;display:flex;gap:26px;justify-content:center;color:va
 #extras p{font-size:13px;color:#bfcadf;margin:10px 0}
 #extras a,.folio a{color:var(--gold);text-underline-offset:3px}
 .folio{max-width:670px;padding:45px 24px 80px;margin:auto;text-align:center}
-.folio h1,html[lang=en] .folio h1{font:600 32px/1.45 var(--serif);letter-spacing:-.03em;color:var(--gold)}
+.folio h1,html:is([lang=en],[lang=es]) .folio h1{font:600 32px/1.45 var(--serif);letter-spacing:-.03em;color:var(--gold)}
 .folio article{text-align:left;padding:23px 0;border-top:1px solid #ecc88a44}
 .folio h2{font-size:21px;margin:6px 0 10px}
 .folio p{line-height:1.9;color:#e3e6ee}
 .folio small{color:#dfc59b}
 .folio .note{margin:24px auto}
 @media(max-width:820px){.about{grid-template-columns:1fr;gap:23px;padding:40px 0;font-size:15px}.about h2,.about h3{font-size:21px}}
+
+@media (max-width: 520px) {
+  header .language { font-size: 12px; padding: 8px 2px; }
+  header .tools { gap: 5px; }
+  header .brand img { display: none; }
+}
+@media (max-width: 360px) {
+  header .brand, html:is([lang=en],[lang=es]) header .brand { font-size: 16px; }
+  header .tools { gap: 3px; }
+  header .help, header .talk { width: 32px; height: 32px; }
+}
