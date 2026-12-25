@@ -1,5 +1,5 @@
 import {t,english,spanish} from './language.js?v=11';
-import {chapters as ko} from './stories.js?v=9';
+import {chapters as ko} from './stories.js?v=12';
 import {chapters as en} from './en/stories.js?v=9';
 import {chapters as es} from './es/stories.js?v=11';
 export const chapters = spanish ? es : english ? en : ko;

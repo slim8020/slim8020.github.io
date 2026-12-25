@@ -1,4 +1,4 @@
-import {interpret,chapters as stories} from './reading.js?v=11';
+import {interpret,chapters as stories} from './reading.js?v=12';
 import {english,spanish,t} from './language.js?v=11';
 const linkSharing = english || spanish;
 

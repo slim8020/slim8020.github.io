@@ -1,4 +1,4 @@
-import {chapters as ko} from '../stories.js?v=9';
+import {chapters as ko} from '../stories.js?v=12';
 import {chapters as en} from '../en/stories.js?v=9';
 import {chapters as es} from '../es/stories.js?v=11';
 import {combine} from './summary.js?v=8';
@@ -39,7 +39,7 @@ export function display(data){
   const nav=node('nav');
   nav.setAttribute('aria-label',t('부위별 풀이 바로가기','Jump to a reading', "Ir a un tema"));
   overview.append(node('h2',t('종합 관상 풀이','Your reading at a glance', "Resumen de tu lectura")),node('p',combine(chosen,english || spanish)),nav);
-  holder.append(node('p',t('사진에서 확인한 특징으로 지은 재미용 풀이예요. 실제 성격이나 미래를 알 수는 없어요.','These stories are for fun. A photo cannot tell your personality or future.', "Estas historias son solo para divertirse. Una foto no revela tu personalidad ni predice el futuro."),'context'),overview);
+  holder.append(node('p',t('사진 속 얼굴의 특징을 바탕으로 이야기를 만들었어요. 재미로만 즐겨 주세요. 실제 성격이나 미래를 알 수는 없어요.','These stories are for fun. A photo cannot tell your personality or future.', "Estas historias son solo para divertirse. Una foto no revela tu personalidad ni predice el futuro."),'context'),overview);
   const overall=chosen.find(row=>row.group===0);
   const ordered=overall?[overall,...chosen.filter(row=>row!==overall)]:chosen;
   ordered.forEach(({chapter,index,group})=>{
