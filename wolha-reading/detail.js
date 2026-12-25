@@ -34,11 +34,14 @@ export function display(data){
   const holder=document.getElementById('chapters');
   holder.replaceChildren();
   const overview=node('section',null,'overview');
+  overview.id='overview';
   const nav=node('nav');
   nav.setAttribute('aria-label',t('부위별 풀이 바로가기','Jump to a reading'));
   overview.append(node('h2',t('종합 관상 풀이','Your reading at a glance')),node('p',combine(chosen,english)),nav);
   holder.append(node('p',t('사진에서 확인한 특징으로 지은 재미용 풀이예요. 실제 성격이나 미래를 알 수는 없어요.','These stories are for fun. A photo cannot tell your personality or future.'),'context'),overview);
-  chosen.forEach(({chapter,index,group})=>{
+  const overall=chosen.find(row=>row.group===0);
+  const ordered=overall?[overall,...chosen.filter(row=>row!==overall)]:chosen;
+  ordered.forEach(({chapter,index,group})=>{
     const section=document.createElement('article');
     section.id='reading-'+group;
     const title=chapter.titles[index];
@@ -50,11 +53,13 @@ export function display(data){
     const feature=first[Math.floor(index/3)]+' '+second[index%3];
     const caution=node('div',null,'caution');
     caution.append(node('h3',t('조심할 점','What to watch for')),node('p',chapter.cautions[index]));
-    const up=node('a',t('종합 풀이로 ↑','Back to overview ↑'),'up');
-    up.href='#top';
+    const direction=group===0?' ↓':' ↑';
+    const up=node('a',t('종합 풀이로','Go to overview')+direction,'up');
+    up.href='#overview';
     section.append(node('small',chapter.name),node('h2',title),node('p',feature,'feature'),
       node('p',chapter.lines[index]),node('p',chapter.examples[index]),caution,up);
-    holder.append(section);
+    if(group===0)holder.insertBefore(section,overview);
+    else holder.append(section);
   });
   document.getElementById('note').textContent=t('이 탭을 닫으면 원래 화면에서 대표 풀이를 공유할 수 있어요.','Close this tab to share your story.');
   const home=document.getElementById('home');

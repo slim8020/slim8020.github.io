@@ -8,6 +8,7 @@ function mockDocument(){
   const nodes={};
   function createElement(tag){
     return {tag,children:[],append(...items){this.children.push(...items)},
+      insertBefore(item,next){this.children.splice(this.children.indexOf(next),0,item)},
       replaceChildren(){this.children=[]},setAttribute(k,v){this[k]=v}};
   }
   const find=id=>nodes[id]??=createElement(id);
@@ -21,11 +22,16 @@ function check(english,chapters,positions,legacy=false){
   display({english,titles});
   assert.equal(doc.head.children.length,1);
   assert.match(doc.head.children[0].src,/adsbygoogle/);
-  const [,overview,...articles]=doc.getElementById('chapters').children;
+  const [, ...sections]=doc.getElementById('chapters').children;
+  const overall=positions.find(([group])=>group===0);
+  const [overview]=sections.splice(overall?1:0,1);
+  assert.equal(overview.id,'overview');
+  const articles=sections;
   assert.equal(articles.length,titles.length);
   assert.equal(overview.children[2].children.length,titles.length);
   assert.doesNotMatch(JSON.stringify(articles),/undefined|월하관상|Wolha/);
-  for(const [k,[group,i]] of positions.entries()){
+  const ordered=overall?[overall,...positions.filter(pair=>pair!==overall)]:positions;
+  for(const [k,[group,i]] of ordered.entries()){
     const c=chapters[group];
     const [,title,feature,body,example,warning,up]=articles[k].children;
     assert.equal(title.textContent,c.titles[i]);
@@ -33,7 +39,8 @@ function check(english,chapters,positions,legacy=false){
     assert.equal(body.textContent,c.lines[i]);
     assert.equal(example.textContent,c.examples[i]);
     assert.equal(warning.children[1].textContent,c.cautions[i]);
-    assert.equal(up.href,'#top');
+    assert.equal(up.href,'#overview');
+    assert.ok(up.textContent.endsWith(group===0?'↓':'↑'));
     assert.ok(!articles[k].children.some(el=>el.tag==='details'));
     assert.equal(overview.children[2].children[k].href,'#'+articles[k].id);
   }
@@ -60,6 +67,7 @@ test('reviewed sample omits eyes and uses the five observed pairs',()=>{
   assert.match(summary,/기술/);
   assert.doesNotMatch(summary,/눈꼬리|터전운/);
   check(true,en,[[3,4],[4,0],[0,3]]);
+  check(true,en,[[3,4],[4,0],[5,3]]);
 });
 test('direct access and invalid selections do not trigger ads',()=>{
   globalThis.document=mockDocument();

@@ -12,6 +12,7 @@
 .folio .overview a{display:grid;grid-template-columns:4.5em 1fr auto;gap:8px;align-items:center;padding:12px 0;text-decoration:none;color:#f1f2f8;font-size:15px;line-height:1.5}
 .folio .overview a+a{border-top:1px solid #dfc59b22}
 .folio .overview a::after{content:"↓";color:var(--gold)}
+.folio .overview a[href="#reading-0"]::after{content:"↑"}
 .folio .overview a:hover{text-decoration:underline}
 .folio .overview a span{color:var(--gold);font-weight:600}
 .folio .caution{border-left:2px solid #efc888;padding:2px 15px;margin:20px 0 10px;background:#efc8880a}
